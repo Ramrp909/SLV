@@ -24,7 +24,8 @@ User = get_user_model()
 
 
 def pytest_collection_modifyitems(config, items):
-    """Promote tests carrying the project ``db`` marker to ``django_db``.
+    """Promote tests carrying the project ``db`` marker to ``django_db`` and
+    enforce that every collected test carries exactly one kind marker.
 
     The project ``db`` marker is a category label meaning "needs the database".
     pytest-django gates database access behind its own ``django_db`` marker
@@ -32,10 +33,28 @@ def pytest_collection_modifyitems(config, items):
     ``db`` marker still require the test database to be set up. Promote them
     here so the ``db`` fixture used by the shared conftest fixtures works.
     Tests without the ``db`` marker (pure unit tests) get no database access.
+
+    Every collected test must carry exactly one of the kind markers
+    (unit, db, api, concurrency, acceptance); otherwise a ``UsageError`` is
+    raised so a mis-marked or unmarked test cannot silently run without a
+    database (or with the wrong one).
     """
     for item in items:
         if item.get_closest_marker("db") is not None:
             item.add_marker(pytest.mark.django_db)
+
+    kind_markers = {"unit", "db", "api", "concurrency", "acceptance"}
+    unmarked = []
+    for item in items:
+        names = {m.name for m in item.iter_markers() if m.name in kind_markers}
+        if len(names) != 1:
+            unmarked.append(item.nodeid)
+    if unmarked:
+        raise pytest.UsageError(
+            "Every collected test must carry exactly one kind marker "
+            "(unit, db, api, concurrency, acceptance). "
+            "Tests missing a marker or carrying more than one:\n  " + "\n  ".join(sorted(unmarked))
+        )
 
 
 OWNER_USERNAME = "test_owner"

@@ -4,6 +4,7 @@ import json
 import re
 from io import StringIO
 
+import pytest
 from django.conf import settings
 from django.core.management import call_command
 from django.http import HttpRequest, JsonResponse
@@ -13,6 +14,9 @@ from drf_spectacular.generators import SchemaGenerator
 
 from common.errors import INTERNAL_ERROR
 from config.urls import api_500_view
+
+pytestmark = pytest.mark.db
+
 
 OPENAPI_PATH = settings.BASE_DIR.parent / "docs" / "openapi.json"
 

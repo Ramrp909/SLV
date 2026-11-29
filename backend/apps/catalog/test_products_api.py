@@ -3,6 +3,7 @@
 from decimal import Decimal
 from unittest.mock import patch
 
+import pytest
 from common.errors import (
     DUPLICATE_PRODUCT_CODE,
     GST_RATE_NOT_APPROVED,
@@ -23,6 +24,9 @@ from apps.catalog.services import (
     has_stock_history,
 )
 from apps.core.models import AuditLog, GstRate
+
+pytestmark = pytest.mark.api
+
 
 User = get_user_model()
 

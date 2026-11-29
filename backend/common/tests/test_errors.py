@@ -9,9 +9,13 @@ constant value is found in production code (apps/ or common/, excluding
 import re
 from pathlib import Path
 
+import pytest
 from django.test import TestCase
 
 from common import errors
+
+pytestmark = pytest.mark.unit
+
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent  # backend/
 SCAN_DIRS = [BACKEND_DIR / "apps", BACKEND_DIR / "common"]

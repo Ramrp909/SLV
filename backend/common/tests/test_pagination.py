@@ -1,10 +1,13 @@
 """Tests for pagination.py."""
 
+import pytest
 from django.test import TestCase
 from rest_framework.request import Request
 from rest_framework.test import APIRequestFactory
 
 from common.pagination import StandardPagination
+
+pytestmark = pytest.mark.unit
 
 
 class TestStandardPagination(TestCase):

@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 
+import pytest
 from common.errors import METHOD_NOT_ALLOWED, VALIDATION_ERROR
 from django.contrib.auth import get_user_model
 from django.db import connection
@@ -14,6 +15,9 @@ from rest_framework.test import APIClient
 from apps.catalog.models import Company, PackUnit, Product
 from apps.catalog.selectors import missing_for_billing
 from apps.core.models import GstRate
+
+pytestmark = pytest.mark.api
+
 
 User = get_user_model()
 

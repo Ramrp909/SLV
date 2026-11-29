@@ -5,6 +5,7 @@ Rows are created per test in setUp so they roll back and never pollute the
 shared test database.
 """
 
+import pytest
 from django.test import TestCase
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, serializers
@@ -13,6 +14,8 @@ from rest_framework.test import APIRequestFactory
 
 from apps.core.models import GstRate
 from common.pagination import StandardPagination
+
+pytestmark = pytest.mark.api
 
 
 class _RateSerializer(serializers.ModelSerializer):

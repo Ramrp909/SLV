@@ -1,0 +1,1905 @@
+{
+  "classes": {
+    "0110c0c84f09bc7cc424e622a89de1486abc5b3b74b84368806f6ebb5524e24b": {
+      "file": "apps/core/tests.py",
+      "lineno": 120,
+      "name": "TestGstRateModel"
+    },
+    "02bea142b39675f2d81333bbab584cb4edb02ead95c6382366b750f12c039664": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 553,
+      "name": "TestProductLabels"
+    },
+    "04b89e1060925ad78945dd2b0cba729d3972fba6bf1311926a5402f8ceac2fe0": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 108,
+      "name": "TestCosting"
+    },
+    "0876d367b3de9b0ac3f17436cda25feac95eaaa9b74ce07b43c94e0a5975f659": {
+      "file": "apps/core/tests.py",
+      "lineno": 481,
+      "name": "TestAppSettingsDatabaseCheckConstraint"
+    },
+    "0aa9366c1ef021591274a2142e76c5b9c172ca738c8201d89d78dac422ba255f": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 708,
+      "name": "TestProductBillingReady"
+    },
+    "0ba68e3d674e2d31acfcef79661b4a09aa3843ad81e4f09363c7292e2f5ab64b": {
+      "file": "common/tests/test_money.py",
+      "lineno": 31,
+      "name": "TestQ2"
+    },
+    "0dc2250c8510879e5abaaf0503062648b3bb08c4444a04d2c986276f8a6ba78a": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 1234,
+      "name": "TestCompanyRoutesReverseResolve"
+    },
+    "10710a39d6e12fca2ae6382bd3a723c7208fa53e869de41630f6bea6a94cb5ac": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 856,
+      "name": "TestProductSuggest"
+    },
+    "13d57a3826e991ca3e3ded749baa002504f74025e38dcdd8a8260dfd8e3ff368": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 586,
+      "name": "TestProductPackSizeAndUnit"
+    },
+    "148166ae24c508219f28424ebf58d1cd2f2b1e73ed18c713c18d39d863cd4581": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 334,
+      "name": "TestReadinessList"
+    },
+    "16465a8e0ae0b6197963dad6afa3da584b8c6ccda6510a336342827462476aec": {
+      "file": "apps/core/tests.py",
+      "lineno": 894,
+      "name": "TestNextNumberRollback"
+    },
+    "1d8223f0396c8aaa22c042db23098edd69f4c46014bab8cd7c4a16e82708783b": {
+      "file": "apps/core/tests.py",
+      "lineno": 566,
+      "name": "TestNumberSeriesModel"
+    },
+    "20c826496cf0d2c00023d59fef2d42800bb27463ae650d86ee483bcfa9f7b89c": {
+      "file": "apps/core/tests.py",
+      "lineno": 2381,
+      "name": "TestNoTestRoutesInProduction"
+    },
+    "23585a204c8aac94778e67e4fb4b3e5d0b292c31dd74ff1662171985deb39ec7": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 1461,
+      "name": "TestNoGstOrHsnInStockApp"
+    },
+    "243779a9ba229f89f23fa3c2cba7b8546199d50688fc4ae12c9b00e1da945eed": {
+      "file": "apps/core/tests.py",
+      "lineno": 978,
+      "name": "TestNextNumberCustomFYStartMonth"
+    },
+    "256bde6ec4f8d77a136623bc3ae0bf8b6722f6072488ca69fecd10e28031ad8b": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 488,
+      "name": "TestAuditLogAPI"
+    },
+    "2ac818a4957e3101af2062f1661811499ff34acb89248141fb2d535d14631e10": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 931,
+      "name": "TestLostUpdateProtection"
+    },
+    "2b85c429253bf20bbf1fd3f5ac5dbcc0cc49aabe87f79db24eb594f3d4271e6f": {
+      "file": "apps/core/tests.py",
+      "lineno": 359,
+      "name": "TestGstRatesAPI"
+    },
+    "2cd0d072be4daae6e25247fc7483cfd397e41c5b4f52b65023cf9b5e1c86359a": {
+      "file": "common/tests/test_exceptions.py",
+      "lineno": 104,
+      "name": "TestExtendedExceptionHandler"
+    },
+    "2f4c722b6817f358af9e62cb62125992c913f7493a2bdc3d11fa37d984864e2f": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 45,
+      "name": "TestHandler500"
+    },
+    "384579d37f4e2d5931d2593ecbb05b3245f1a010874fc040c04ed5ce93e441eb": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 143,
+      "name": "TestAuditLogTrigger"
+    },
+    "3ae25f9c9b5c34c19ed98fe7411038f18691817781f2617f1c575b167ff57d09": {
+      "file": "apps/core/tests.py",
+      "lineno": 931,
+      "name": "TestNextNumberConcurrencyNewFY"
+    },
+    "3c638f532ba09de2642a551e3e82df050e39720e6d8943f578491efd99c2aa1e": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 1036,
+      "name": "TestProductSearchWildcards"
+    },
+    "3d1e9121889f8a9e52904776a75d88b92740741f5cba03170ab95bb3fc7c6fff": {
+      "file": "apps/core/tests.py",
+      "lineno": 309,
+      "name": "TestAppSettingsSerializerValidation"
+    },
+    "4627d0d3f15c2f1ae0d0bb6a4e4575fdcf438110933281c32ffd007db20f594a": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 93,
+      "name": "TestCompanyCreate"
+    },
+    "46b83df289f7a3f3b8afcd1f780fbc0f710bc45c71f9ee299b3ccbf435a7be1d": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 645,
+      "name": "TestProductPricesAndGst"
+    },
+    "48537ae45743a14894155068824010614281cd2ec0fba64e0574762c1890ff76": {
+      "file": "apps/core/tests.py",
+      "lineno": 1188,
+      "name": "TestComputeRequestHash"
+    },
+    "493c8bea242989ec7138f5f7657fd341a2f178e9a3cfaea3d42ae94dd24c9192": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 559,
+      "name": "TestReadinessEquivalence"
+    },
+    "4b3c03ae960efd155ea32ee49596270baf8676c3b934467df5655f0684136fe4": {
+      "file": "apps/core/tests.py",
+      "lineno": 1325,
+      "name": "TestRealLockNotAvailable"
+    },
+    "4b8221220be999ee3e9a1d99e7251c763dbee2941ad5d37f1f5ebb04ef90b0d0": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 596,
+      "name": "TestStockServiceEntryRequirement"
+    },
+    "506dfbee2db8c98a3d2193e385f7b56ccd73f75943469a93245a2c8c9cb6743a": {
+      "file": "common/tests/test_pagination.py",
+      "lineno": 10,
+      "name": "TestStandardPagination"
+    },
+    "5678764a786d2cb828cc9ff56d55d6452cd11cd16b05346be69b1dc5c09210dd": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 46,
+      "name": "TestValidators"
+    },
+    "582ca1f5749b3268b326afedcd3af0d56f45569cca1f29d1f1a281fafb475ad0": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 83,
+      "name": "TestCatalogAuthentication"
+    },
+    "590bb7d51496aee1f660c265e589c0700b656bbd672b9d1b590eef1b14edeaf1": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 634,
+      "name": "TestWiredActions"
+    },
+    "5a18186d12264e49804f8d9f8ef807605bbdc1abe2e9aed1e2df865f3a8744f1": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 614,
+      "name": "TestStockServiceOpensAndSales"
+    },
+    "5a5fef0631c051372390c558e59bbc2a1032fc4814310c44937be50f13160565": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 634,
+      "name": "TestReadinessSummary"
+    },
+    "5b15430f66a686801812b13a6f1bd9ac5855616cad5a14e405eb0c68391891a9": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 1374,
+      "name": "TestProductActivateDeactivateNoAudit"
+    },
+    "5b3913ba159f6534bb4582bec3af920cab8420c14563dd029151a684f3e44eca": {
+      "file": "apps/stock/test_costing_concurrency.py",
+      "lineno": 40,
+      "name": "TestConcurrentPurchases"
+    },
+    "607d53f844e46a4d5f9d57812a400e13a4b5df73979ae7f8450a64e44f4ae497": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 289,
+      "name": "TestCompanyDeactivateActivate"
+    },
+    "615558bdcbeb59b0999c5af817a2bc049afe84aecc5985e95abefa6257291c87": {
+      "file": "common/tests/test_money.py",
+      "lineno": 53,
+      "name": "TestQ4"
+    },
+    "63597869986fed3cf46d8e3447c7ecf16884821fb368024cddc7e9d02ad62deb": {
+      "file": "apps/core/tests.py",
+      "lineno": 1854,
+      "name": "TestIdempotencyConcurrency"
+    },
+    "63e697f7fcbabf1ae92025e5e0d476ac258e03a78e9d08a49bd947febd6a3ce4": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 483,
+      "name": "TestProductCode"
+    },
+    "67bc7426e30cb93bded95a2743e7ba97d850dc9a1d6507bbd127536b3d78c67a": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 117,
+      "name": "TestCatalogMethodNotAllowed"
+    },
+    "68e0a382b963844ffa104f5f3bda031b134172c80e59c68e7ee25cdf118af18e": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 331,
+      "name": "TestCompanyAudit"
+    },
+    "6d482b264410da4fd535bfa5c175696e2c8d97a70298b4e480a508b85a7d38f3": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 742,
+      "name": "TestCatalogRoutes"
+    },
+    "6df018bca673e08f3fdb4578a73aa2db2cf303e256b734b6959a0da64db9d323": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 853,
+      "name": "TestProductDisplayName"
+    },
+    "723c9f2e50f4e03697ba121e92d83d7f6f197379a2ba21f53102fa47929ed0d0": {
+      "file": "apps/core/tests.py",
+      "lineno": 2246,
+      "name": "TestOpenApiParameter"
+    },
+    "76e3eebc39c5ef9fd7c86f947366ff199b131b9a9df6e96a0229addbb81b39ef": {
+      "file": "apps/core/tests.py",
+      "lineno": 2258,
+      "name": "TestIdempotencyModel"
+    },
+    "79fc4e1722119fc02770e474e9664eac2de8aa1972bed9e52774c068c6b9227f": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 1134,
+      "name": "TestProductTrigramIndexes"
+    },
+    "7cd846ff00d10c468b5e25a2e99e74b74366bd048b1c4f736d5067d0fd5864d6": {
+      "file": "apps/core/tests.py",
+      "lineno": 469,
+      "name": "TestAppSettingsDatabaseConstraint"
+    },
+    "7d3242358d4a015513095ce0654e59d44537a440c0aefef9f810e29c42513919": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 85,
+      "name": "TestProductAuth"
+    },
+    "7ef93d14cc9b9611c1124edb415c3afba2123baba07a62ac2c7ff8bfb6ffd8bb": {
+      "file": "apps/core/tests.py",
+      "lineno": 1967,
+      "name": "TestIdempotencyLockTimeout"
+    },
+    "811ee92226276bc75f06c688588949a4271b6bfb016ea957858b17e990fe3ec2": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 647,
+      "name": "TestProductList"
+    },
+    "826d22a6ed524795a00a0ad15bea3d6ef5faee761fd5c9f8d82142dce9e593ae": {
+      "file": "common/tests/test_money.py",
+      "lineno": 63,
+      "name": "TestQ3"
+    },
+    "87011439c0bc47a43da1be201a98876b4452a9ae6f7c851dcd65a92fefa016e0": {
+      "file": "common/tests/test_money.py",
+      "lineno": 79,
+      "name": "TestSafeSum"
+    },
+    "89dc618d9e1ea21a8ccd5a2ccb6a1bbc5bff7dc087c18de8ae400be10ae30a30": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 407,
+      "name": "TestProductDetail"
+    },
+    "8a48824fd728c8a605866ac16e7a7813889cfc8d5755d80e70e4b0107b74330a": {
+      "file": "apps/accounts/tests.py",
+      "lineno": 467,
+      "name": "TestAuthEndpointsProduction"
+    },
+    "8b99a5b84c2bc7338f90aabd6c2d24e943f4464f9bd17b2084d24b0532ef04a2": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 709,
+      "name": "TestCatalogQueryCounts"
+    },
+    "8c0407af78a3f52cd02af1588c7c59c39005832a28d93f61956d83cff30289ce": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 781,
+      "name": "TestProductLookup"
+    },
+    "8e6383843483f66c12db8940b105f8117b987c4d3bab3cecd3d0cb497b3f98af": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 833,
+      "name": "TestProductCustomFields"
+    },
+    "96e0b920b14c0c5ef72934126fb26c0791189fd8106f1d82817546104f0a4b96": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 786,
+      "name": "TestProductHsn"
+    },
+    "97be78b2f3988b0d44febba50edcedc6a8c71d68d29ab2d47794838910a739fa": {
+      "file": "apps/core/tests.py",
+      "lineno": 2299,
+      "name": "TestIdempotencyErrorPropagation"
+    },
+    "9946edd259c3fe47e64a21477e0676a683b528587ea53afb9641111d9bf302c0": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 823,
+      "name": "TestProductStockFieldsReadOnly"
+    },
+    "9aa2cf8b371f376b96979193b28641bcc3f1fcc5acdc5913d5eb054107d6377d": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 812,
+      "name": "TestProductMinStock"
+    },
+    "9dca55229884f52ebf1c410754073511bd3ce6530e22a21e30217249be9c6d64": {
+      "file": "apps/core/tests.py",
+      "lineno": 1642,
+      "name": "TestIdempotencyDecoratorAudit"
+    },
+    "9e93e008ff0fd2dbeb74bff2ee5380d32e51d4e88ce542ec6399fdd4989a7132": {
+      "file": "apps/core/tests.py",
+      "lineno": 1686,
+      "name": "TestIdempotencyDecimalStorage"
+    },
+    "9ffc3f837976dd4b6648f7691541ee2e056b44047a1bf837fb7df903548ba79e": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 534,
+      "name": "TestProductPackChange"
+    },
+    "a225e63e452de35dcc633a50956320d1f23baf36108069c84af71dc241734d51": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 272,
+      "name": "TestStockMovementAppendOnly"
+    },
+    "a22b652c7067491cb806db2eec13712640531ddef67ed06a59013209f810ccaa": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 889,
+      "name": "TestHasStockHistoryWithMovement"
+    },
+    "a39012af801025355a94d6e86907bc7779c446b892de191d15f4eadc2840a8fa": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 67,
+      "name": "TestExportOpenApi"
+    },
+    "a4ea5c55778775ccdc827d1880fb0a94eca48a8f578864ced6adca4d7db6120c": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 934,
+      "name": "TestProductService"
+    },
+    "a74ca6e8e93f9e752165e995b410affacc02b8f2f0b24a70e933b188dedfa099": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 389,
+      "name": "TestCompanyAuthentication"
+    },
+    "a9344824d26472bba0b78e4bba69a08e1bda6ad2f495c58c09b12bf1fd81ef86": {
+      "file": "apps/core/tests.py",
+      "lineno": 1138,
+      "name": "TestFirstEverINVRule"
+    },
+    "ab2fa2d653b2ef194e57b72d9568cbd3adefdcc231d4ebb56aa09d0fcee12ba2": {
+      "file": "common/tests/test_api_conventions.py",
+      "lineno": 38,
+      "name": "TestApiConventions"
+    },
+    "aedf02299108781c25960e79f682b0a6473cd3dff55650f24cd09b3b81d3b008": {
+      "file": "apps/core/tests.py",
+      "lineno": 853,
+      "name": "TestNextNumberFinancialYearBoundary"
+    },
+    "afb1708b6cd617c194174ab37fa0c62f0d0280de786f7d5ff067f1892a7299b9": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 446,
+      "name": "TestProductRequiredFields"
+    },
+    "b0b10c0a1927d5ab6a313300814ad73dad72cf4f73f49cbaa53d097270898004": {
+      "file": "common/tests/test_exceptions.py",
+      "lineno": 23,
+      "name": "TestCustomExceptionHandler"
+    },
+    "b3c6239948d1a207b4a2a82473876823e10ac468ee8b515153a88da8e7905141": {
+      "file": "apps/core/tests.py",
+      "lineno": 169,
+      "name": "TestGstRateValidators"
+    },
+    "b52c01948a4140e32382f9ca1036bc10165af4e0d7375788ebf5f0123715d21d": {
+      "file": "apps/core/tests.py",
+      "lineno": 1111,
+      "name": "TestNextNumberRetryLimit"
+    },
+    "b9de5f63f7a52cc4414e8dc35973ed7e010af69f1227378b6d56e68a52b72e1b": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 970,
+      "name": "TestNoAuditEntriesByStockService"
+    },
+    "ba4b406f58fd5a834e0d36457cff23851b99c9029d1ae73473ad49ee1d081d7d": {
+      "file": "apps/core/tests.py",
+      "lineno": 1400,
+      "name": "TestIdempotencyDecoratorBasic"
+    },
+    "bbb81307ca5d33944b3262be4a64c94d65be8b5d856d6f9e70085c50ce33ebe2": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 190,
+      "name": "TestAuditService"
+    },
+    "be3c24e7208bcef73ff8113bbe103795b0ab6cac4c66c8191f35e64825245da1": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 163,
+      "name": "TestCompanyList"
+    },
+    "be4510460d17ffee101171d33ecf5f8ba04ef32b858f945e3525cd8ea2f3abde": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 126,
+      "name": "TestProductCreate"
+    },
+    "bece8280bab51e9f92cc4adff4dd718925ca047674a583b863bef2bcf5f0ee37": {
+      "file": "common/tests/test_money.py",
+      "lineno": 10,
+      "name": "TestD"
+    },
+    "c1a11b13074542844e252ffd57ff8245bb37d05d33ce7baf8153e4bf23fe6b0e": {
+      "file": "common/tests/test_api_conventions.py",
+      "lineno": 106,
+      "name": "TestPaginationDefaults"
+    },
+    "c2e6de72c14edfa791b262f95f15318e620f5d079cd7906aa3d15370f152bca2": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 735,
+      "name": "TestStockServiceBatch"
+    },
+    "c4a80e1b6241a602c7f2de7876740b9c63c15ee055e80b7fa6665824d9426ff6": {
+      "file": "apps/core/tests.py",
+      "lineno": 806,
+      "name": "TestNextNumberConcurrency"
+    },
+    "c901da64199b49b9e2ae832852cc951e2b9551b75357f2b04444c1fb3cefba4f": {
+      "file": "apps/core/tests.py",
+      "lineno": 769,
+      "name": "TestNextNumberOutsideTransaction"
+    },
+    "cc2e01860e9eb25fe70ca2d7bf86ff1e3e0b53b0a3e4e550a1bc4a00037b3cca": {
+      "file": "apps/core/tests.py",
+      "lineno": 39,
+      "name": "TestAppSettingsModel"
+    },
+    "cdf0b52a2725de89462109d32320f02117fa013726a74540c4452c95f80cd8b1": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 1094,
+      "name": "TestProductPrecision"
+    },
+    "d1429c6a57683b89021ecc599efaf0041b15ceda0f961f86fed615a44f64b2e8": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 897,
+      "name": "TestProductDeactivateActivate"
+    },
+    "d2fe305111a62bc754d22611b19aecf6c92bbbd0d1edf663d386b89362116ff9": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 77,
+      "name": "TestRouteCoverage"
+    },
+    "d5786399c8aaa9b22c85fe7864fdb17cec98363675987e682452edd89a82402e": {
+      "file": "common/tests/test_exceptions.py",
+      "lineno": 88,
+      "name": "TestDecimalInResponse"
+    },
+    "d60ebc47221d7c258d606c6e0062fc752470c35dfe214185961d34a7958a7e83": {
+      "file": "apps/stock/test_costing_concurrency.py",
+      "lineno": 88,
+      "name": "TestMixedPurchaseSaleThreads"
+    },
+    "d79c31683ff28a79ccb7c7a33a1ac7f2418bd47ff02b29d72a9fc9c50b5692d0": {
+      "file": "apps/core/tests.py",
+      "lineno": 1029,
+      "name": "TestNextNumberPrefixValidation"
+    },
+    "d7d03b832f58dead60e572c7c615dd6aeba69f636b84f6adf0f53845ef844123": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 1154,
+      "name": "TestCompanyService"
+    },
+    "daa852059c6796dc66aaee013ffcd0d33efce84d6a1350e0a9c28e38455ed698": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 138,
+      "name": "TestCompaniesList"
+    },
+    "dada2036b8d5b35b16c4c19c9872f9753708fc8bce3aafd2bd2220417d42bda1": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 229,
+      "name": "TestCompanyDetail"
+    },
+    "db06a0041abdef6dcc2b49e13ccf40f5ecff93d997fbae437c74eae5ddaff3c1": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 955,
+      "name": "TestProductDeactivate"
+    },
+    "dc000da92f5844659cceb3b61d8b69e3d28c7f2df4ffc19da569ef8d516e04b6": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 1001,
+      "name": "TestProductDbConstraints"
+    },
+    "dd505feac57ce735905524df165331566de7443c39409d5ff1fdf02f4fd92465": {
+      "file": "apps/core/tests.py",
+      "lineno": 493,
+      "name": "TestSpectacularSchema"
+    },
+    "de9db530e3bf92ccf8f0d76947950f41ead646cbece9c22d6393d561dfc5f8e4": {
+      "file": "apps/accounts/tests.py",
+      "lineno": 50,
+      "name": "TestLoginAttemptModel"
+    },
+    "df6ef9d13ada78057debd1d8138d8d2cf9b04ce9a4453b88812cbfba55873b83": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 120,
+      "name": "TestStockMovementModel"
+    },
+    "df897745098aea81ae64896e04ece7026689c9de40e003d9c53c7a11f2e45450": {
+      "file": "apps/core/tests.py",
+      "lineno": 1251,
+      "name": "TestAdvisoryLockKey"
+    },
+    "e10cd91fef6f5227a8ea2515532ff3a3c620e9794363cd53834ea02901a4e024": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 107,
+      "name": "TestAuditLogQuerysetBlocking"
+    },
+    "e24f58d005d7c5036ad9a5a9aebaa83c4a867872f670794f2ee1ee2f949859af": {
+      "file": "apps/core/tests.py",
+      "lineno": 1785,
+      "name": "TestPurgeIdempotencyKeysCommand"
+    },
+    "e286b6f41cb21b23d63cabb48d9550844d70356001a08239e5963dc738b29bcc": {
+      "file": "apps/accounts/tests.py",
+      "lineno": 16,
+      "name": "TestCreateOwnerCommand"
+    },
+    "e57312a92b425a0edef44536568e97c6841031daf07d07414924dc3320219522": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 829,
+      "name": "TestStockServiceDeadlockSafe"
+    },
+    "e590656a389353fd66d2fca2a681e357822ee8ddbf6a892a9f8f70dec77f5f57": {
+      "file": "apps/core/tests.py",
+      "lineno": 208,
+      "name": "TestSettingsAPI"
+    },
+    "e6bceae33ce9da63e8221e925c209575c08852c0fd27eb28877860bdc2bef1db": {
+      "file": "apps/accounts/tests.py",
+      "lineno": 73,
+      "name": "TestAuthEndpoints"
+    },
+    "ea7dfb128b5ae6d807733e870c1d8f37e832d26d47e1bd2e320af1609a3b39c3": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 1352,
+      "name": "TestNoNowInStockApp"
+    },
+    "eb09e410817d211550c52daa4f1f6b82bb42150d0c9aa4c79969eeae91853bf3": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 36,
+      "name": "TestErrorCodeLiterals"
+    },
+    "eb3f23249400bc90c67513132e3e4620d67f074e4043bcd215e724110a9c0a37": {
+      "file": "apps/core/tests.py",
+      "lineno": 1726,
+      "name": "TestIdempotencyDifferentUsers"
+    },
+    "ebb4b870aed88bcc0fba6464409bd19c23d8933d1f13bb413dc615891f27a352": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 362,
+      "name": "TestStockServiceValidation"
+    },
+    "f1ffd2fb00e6b93cce7dc4007dd5958a9e011bbe5e6a4f0f95a8dc5f54e54ef6": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 984,
+      "name": "TestStockFieldWriteScan"
+    },
+    "f36e8e92799153f3e39c6e8c33be91e64dfd69ef04bec6b9b579ad4e75c0318b": {
+      "file": "apps/core/tests.py",
+      "lineno": 603,
+      "name": "TestNextNumberService"
+    },
+    "f438e2dcc1ecd5bc7d67571ab549b8079ff8dda27be96080a5219edc00f3b829": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 770,
+      "name": "TestSpectacularAuditLog"
+    },
+    "f924347ca08d22b27399a0323348cbca899bad2084298117fcaf1a011c716f62": {
+      "file": "apps/core/test_audit.py",
+      "lineno": 21,
+      "name": "TestAuditLogModel"
+    },
+    "f98073c01e2a2268b6f98279079f1eed91695c7f9a3fc94c4c107941466e4250": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 895,
+      "name": "TestProductDuplicateVariants"
+    }
+  },
+  "expected_changes": {
+    "TestNoGstOrHsnInStockApp": {
+      "kind": "class",
+      "new_hash": "763bec8c8b8c0100af118ee3f5b1db371919f7b0a1362c313136437250e3788e",
+      "old_hash": "23585a204c8aac94778e67e4fb4b3e5d0b292c31dd74ff1662171985deb39ec7",
+      "reason": "the self-scan excluded the deleted file name test_stock_service.py; now excludes test_stock_costing_unit.py"
+    }
+  },
+  "helpers": {
+    "0009493651fbee2ed9d7d270707d75133c0cd4eb1a377741fc9ae1b5a19f0024": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 22,
+      "name": "READINESS_SUMMARY_URL"
+    },
+    "004e83d2d134cec0287acf445e20120bb9b6c73d0a867bf41e3da178653a0bb3": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 24,
+      "name": "LIST_URL"
+    },
+    "0198108a897d27fef4d324eef2149230945edca6207788cef0f7b20bfe59bdaf": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 20,
+      "name": "_collect_routes"
+    },
+    "057a502a09c075763b99b01d859830845f3e0a865a72a7d68230c69e8a0ebd75": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 34,
+      "name": "_company_payload"
+    },
+    "061e7c5447f29d95ba6b13156eaeb6cf7f126b0cfa8019fc5fe2dcc86cec5441": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 45,
+      "name": "PURCHASE"
+    },
+    "1619cee8990e7402307da3b37656d6a111c8576f9deb03677fad3c473319fe7f": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 56,
+      "name": "_product"
+    },
+    "19bbf82b61fcbc0e66569db8b4528f5cc7a50e3266f4884b0ea4ef9e02cb634e": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 16,
+      "name": "_should_fail"
+    },
+    "1b792b623f64deea0876521f7018fb8a6b9d516f79d154db133f7c29af16ea5c": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 22,
+      "name": "_float_violations"
+    },
+    "1cd629e85f166856e9b7fae8d4fcbfe98c0bc6bb4c1733dcd12c201bf77aeba1": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 28,
+      "name": "MAX_QTY"
+    },
+    "2019114df465113bda31b96b536f0c7582087b85c6d4a2f6962ea22f60fd447c": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 81,
+      "name": "_activate_url"
+    },
+    "2072a25d6028c5bd8d50742e97e029059fcdaf016863e23294eec94f1bef2a7a": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 41,
+      "name": "_gst_rate"
+    },
+    "2433bb7046f7a40355fa53222794d85a1cb06f8d42984d71ad5fe35a4ada255c": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 35,
+      "name": "_route_to_openapi_path"
+    },
+    "24dac4304c3980ee99570023a85581d3916a83123ce339f50216eb7432acd808": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 55,
+      "name": "_iter_stock_files"
+    },
+    "2526f2ba13e89ee0c5c902d38375c1df26a8dc3fa0bf8bb6c3093a087e474070": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 30,
+      "name": "LOOKUP_URL"
+    },
+    "2869f1be9cd8e929e0d493c13e7d490ad2c84564274e09e85d1e95d79cc61bb2": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 17,
+      "name": "STOCK_DIR"
+    },
+    "2c2a51126623ea45c2caa50e5d7fd007faae35320f9b09fb9a20434d24878932": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 77,
+      "name": "_deactivate_url"
+    },
+    "2cd4f4cf57780e10b12313b9e63e1dfd869eba4d142400625aade9e776f9e113": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 29,
+      "name": "MAX_COST"
+    },
+    "322022cf9d3edf1e3ab72f7ab8cd052528169e738a9066ebbe0c629fcdef06fc": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 37,
+      "name": "_lock_started"
+    },
+    "3aa39fdc71083e54adf8213aa265995c7dac6110a80aff9ffe3d69a635f9a9e0": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 24,
+      "name": "_is_excluded"
+    },
+    "3c0d7320854817eff23957acd8f23a5e31ce6b5d708f36756dc7c45d6f1f42e9": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 31,
+      "name": "SUGGEST_URL"
+    },
+    "3ef6fd0aa81fa96eecd3e01df541204d6367aac6a51fc0c519e3d8aed5fd4b61": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 34,
+      "name": "_company"
+    },
+    "43ba2216699c55dde74758b36197480a2a3ab4ef0021a87597aba26cbb70083f": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 86,
+      "name": "_movement"
+    },
+    "4440460a7c8036ef64998efcee522215b15d76899ed990769d6348f5f3e791cb": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 61,
+      "name": "_product"
+    },
+    "447af1b5e6b68788112b78f4c4082ecf88960d95133c980d64a48788a78971f1": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 26,
+      "name": "_lock_holder_thread"
+    },
+    "4585b450c06d5da0d786956d6a29bbb508ab468a034c796c07b33f1003edc7fb": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 30,
+      "name": "_different_lock_key"
+    },
+    "4baa1c1883f7cd54abf7b94e4ebaf7a29cb7ccdc73170251966feab30a44bdf6": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 73,
+      "name": "_detail_url"
+    },
+    "4bc8399f73b5a7c714d8f303febbb61cd2aafb457ae64058a8e065a61c834f8a": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 48,
+      "name": "PURCHASE_RETURN"
+    },
+    "4f412714b4da5b099c68338fe65d07091c476951f15aa9405d78f8ce529f6853": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 43,
+      "name": "_reset_test_flags"
+    },
+    "5564f18bbbabadc088811ff434cb70b627f130d1cca728dbc73f8dd2f4a93701": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 20,
+      "name": "COMPANIES_URL"
+    },
+    "596b26e994874da6e94f82eef7e3dda4d0be1e6aac424be132bf4bffd1509c4b": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 41,
+      "name": "_company"
+    },
+    "605fb1609f59a9f6675d5564d72e61a509a809fa6e2e99766af2323cc259eb97": {
+      "file": "apps/catalog/tests.py",
+      "lineno": 1148,
+      "name": "_audit_user"
+    },
+    "607e5710f56e95f8998d710892b24921c7fb438b4b163a6a2364ae2ff0a6c018": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 43,
+      "name": "SALE"
+    },
+    "616d74e2a9e70450a931ca2a6a74bbf52c1521cfa2ef0c6089c986de6c1013e9": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 40,
+      "name": "_normalize_path"
+    },
+    "65c32b0f2e1a5e15ba7f799414f4233fc2255a7991eb577f5f13a3a0720c2cab": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 17,
+      "name": "SCAN_DIRS"
+    },
+    "6842edcd31b222c6cffb01c0f7bd4ba219d9b2d947c8b88b2911daac35117f3a": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 18,
+      "name": "_raise_operational_error"
+    },
+    "6883c93745fc092a22d8dfc9ae0067968cc34a3be682bb7fae43729d2f0eb695": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 25,
+      "name": "_lock_held"
+    },
+    "68bd1ea27476b8eb7ad9b6d6dd90feadfe07eb4aa56b5918b4d5ad12dc0d504d": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 55,
+      "name": "_assert_row_matches_last_movement"
+    },
+    "6d2cff5b66ce8486294b02d566fc46d7ab79c3559892de58a9447c59f2a0ce1c": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 21,
+      "name": "CODE_VALUES"
+    },
+    "773b88b7b89604e2e49db5fd8fb890032124f5793f2bade0496f385abdbe877f": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 18,
+      "name": "SELF"
+    },
+    "7bc3ceb5c8798960caaaf4951cee251db24cfa308c01598f0daa052b5c4c28ee": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 251,
+      "name": "urlpatterns"
+    },
+    "7d3c273bf00da32f13696dcbd53765947f7ecff72135446cebc9b28f45b8ebee": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 21,
+      "name": "READINESS_URL"
+    },
+    "7e60c117554e99b6845df57fb74f0ba965c3192bd136760d0bd2ba6b930d8b46": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 47,
+      "name": "CANCEL_REVERSAL"
+    },
+    "80da83a14cd65b5976e74d828cc19eeb08c99276f78ceaf7a934baa2582c6146": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 18,
+      "name": "User"
+    },
+    "80ff7d9adbd2a0b31a1311277be2259dae676e5d428ea62eb476e3b2367fb8fb": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 30,
+      "name": "ZERO"
+    },
+    "826266076d9840ffb0c94718342fc8b261a2706fca939190e01a16ad7804cc0f": {
+      "file": "apps/core/tests.py",
+      "lineno": 1183,
+      "name": "_canonical_json"
+    },
+    "828dc0f84820c43852cbbf68395aa54b9d399b4fbe61ee087ec9756f99870747": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 31,
+      "name": "_wait_on_different_lock"
+    },
+    "84a9fabece3bf901e93019c6ef550ac808b71cc07154cbfcdea8fb844deed956": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 51,
+      "name": "_last_movement"
+    },
+    "85dc11a1cf9e0f66be82527af26af4610d4a4cf894ca8df1089651f592bc540e": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 20,
+      "name": "_wait_before_write"
+    },
+    "8c7b2218e5fe3e0b1ffdec5e6b92d5f6d265990b206a157254249d5109d02f90": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 19,
+      "name": "_raise_database_error"
+    },
+    "8e20b226d83523df4e21383d9f5f48dc746c6b5a427f466742f258f8d2a916bf": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 54,
+      "name": "_company"
+    },
+    "8eaf0622b6f95044898fc4d4fd4d1085a98f206919d00e24c8414622f51cb9e2": {
+      "file": "apps/stock/test_costing_concurrency.py",
+      "lineno": 28,
+      "name": "_movement"
+    },
+    "91f83ed70f612526c10070de222f41adfe197d9628021797f389143db71ff44e": {
+      "file": "apps/catalog/test_products_api.py",
+      "lineno": 29,
+      "name": "LIST_URL"
+    },
+    "9fe9235eb84aeacebb145ad6363b7d4013b9318b9ac70e545ce3fc750cec2b48": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 49,
+      "name": "ADJ_IN"
+    },
+    "a0356f029c83015df4c4665fb24f047cbcb4cbe86cd7208a7e6670d968b989f1": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 23,
+      "name": "PRODUCT_LIST_URL"
+    },
+    "a4b50becd43e89e55b32531df64ad1060be7c2d46ee42aafd7c8a6b857b4898f": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 38,
+      "name": "_lock_release"
+    },
+    "ac283596bfb318ecbeb916d15d6bee430f5dadc855ccaefe1471df36d839d63f": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 16,
+      "name": "BACKEND_DIR"
+    },
+    "b3fef9d20582a3865a6a5a2e272da5d380035a9dd50ffac9f5744037ffa9f818": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 42,
+      "name": "OPENING"
+    },
+    "b8361ff601fe1225f88a55f82a06ad4a089759d54614313d286c29009b50d51e": {
+      "file": "apps/stock/test_costing_concurrency.py",
+      "lineno": 25,
+      "name": "TODAY"
+    },
+    "c4837c73e0f297af7e5e398dfbcf54013802d73414efb4bf9eb76641737ab66a": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 49,
+      "name": "_product"
+    },
+    "d0d09f2496dbb954f1396d1cf76117e4f1474669923c913e29435ce252782fa4": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 62,
+      "name": "_assert_ledger_verifies"
+    },
+    "d3355bc30c98494307d21232352581213b8fa1db8a9ba6037dd70bbd5bbedbb5": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 21,
+      "name": "_release_immediately"
+    },
+    "d5a5e8d35168274fe33204bcca0e4ce0cfdcc0c412d725beb6a8e68824dbba0d": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 33,
+      "name": "_movement"
+    },
+    "daa4ed134364c7e40ab193d6b09c4201d52433d7681fb8a94e812fd834678caf": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 27,
+      "name": "_auth_client"
+    },
+    "e44dfdddec3f260a02139b94e8e88ccad2a8e4238d65d3f7540295c274cd7770": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 46,
+      "name": "SALE_RETURN"
+    },
+    "ea01f94cb055ab37aaeb8ffb23e91b518d10b40a78e8e45f5f788de0513a45f9": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 40,
+      "name": "_lock_handler_lock"
+    },
+    "eb4dcf96a299a82cda82dcb9e29aae9e63b3d22f3c4e4a86d9b59e1cf698594f": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 17,
+      "name": "_should_raise"
+    },
+    "f06d7c60202860ebd57303b34e8966d0a99822d9035fb3ecbbfc7d09b16e5afa": {
+      "file": "apps/catalog/test_catalog_api.py",
+      "lineno": 24,
+      "name": "COMPANY_LIST_URL"
+    },
+    "f2fb8ef57b4609e6d19eb80ed1b723d3c8b7e2688198004940860eab1fb5ae14": {
+      "file": "common/tests/test_errors.py",
+      "lineno": 19,
+      "name": "_STRING_RE"
+    },
+    "f50f428385af4da5f12f92abac904891160fd2cbef325520047e0bd58667957a": {
+      "file": "apps/stock/test_stock_service.py",
+      "lineno": 44,
+      "name": "ADJ_OUT"
+    },
+    "f63906b1b72bc092dfc314f3257fd4766a01b6ef5ebc847f9ee886eeba695181": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 19,
+      "name": "REPO_ROOT"
+    },
+    "fbe6a19e4535bd03894f4bb590536216c2b1874ca95a678f665a333a6f84ee8f": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 26,
+      "name": "_settings"
+    },
+    "fcf455eaac7ccf0fc2f1250b567e8f629a96e7a979b1d930d04735d3614d7917": {
+      "file": "apps/core/test_urls.py",
+      "lineno": 39,
+      "name": "_lock_handler_calls"
+    },
+    "fd6a78e32dc2e8665e465d18cc1e66a55e1a6f518f422f0e294c0506229683a4": {
+      "file": "common/tests/test_openapi.py",
+      "lineno": 17,
+      "name": "OPENAPI_PATH"
+    }
+  },
+  "pathless_ids": [
+    "::TestAdvisoryLockKey::test_lock_key_different_user_different_lock_key",
+    "::TestAdvisoryLockKey::test_lock_key_independent_of_python_hashseed",
+    "::TestAdvisoryLockKey::test_lock_key_matches_fixed_expected",
+    "::TestAdvisoryLockKey::test_lock_key_same_user_same_key_same_lock_key",
+    "::TestAdvisoryLockKey::test_postgres_sqlstate_detects_sqlstate",
+    "::TestAdvisoryLockKey::test_postgres_sqlstate_walks_cause_chain",
+    "::TestApiConventions::test_decimal_fields_come_back_as_strings",
+    "::TestApiConventions::test_django_filter",
+    "::TestApiConventions::test_ordering_ascending",
+    "::TestApiConventions::test_ordering_descending",
+    "::TestApiConventions::test_page_2",
+    "::TestApiConventions::test_page_and_page_size",
+    "::TestApiConventions::test_page_size_capped_at_100",
+    "::TestApiConventions::test_search",
+    "::TestAppSettingsDatabaseCheckConstraint::test_database_constraint_prevents_id_not_one",
+    "::TestAppSettingsDatabaseConstraint::test_service_constraint_prevents_second_row",
+    "::TestAppSettingsModel::test_defaults_match_section_7_3",
+    "::TestAppSettingsModel::test_get_settings_helper",
+    "::TestAppSettingsModel::test_get_settings_returns_existing",
+    "::TestAppSettingsModel::test_second_settings_row_fails_service_level",
+    "::TestAppSettingsModel::test_single_settings_row_exists_after_migrate",
+    "::TestAppSettingsSerializerValidation::test_put_invoice_prefix_5_chars_rejected",
+    "::TestAppSettingsSerializerValidation::test_put_invoice_prefix_with_slash_rejected",
+    "::TestAppSettingsSerializerValidation::test_put_valid_invoice_prefix_accepted_and_uppercased",
+    "::TestAuditLogAPI::test_delete_returns_405",
+    "::TestAuditLogAPI::test_filter_by_action",
+    "::TestAuditLogAPI::test_filter_by_date_from",
+    "::TestAuditLogAPI::test_filter_by_date_to",
+    "::TestAuditLogAPI::test_filter_by_entity_id",
+    "::TestAuditLogAPI::test_filter_by_entity_type",
+    "::TestAuditLogAPI::test_get_audit_log_newest_first",
+    "::TestAuditLogAPI::test_get_audit_log_requires_auth",
+    "::TestAuditLogAPI::test_get_audit_log_returns_paginated",
+    "::TestAuditLogAPI::test_patch_returns_405",
+    "::TestAuditLogAPI::test_post_returns_405",
+    "::TestAuditLogAPI::test_put_returns_405",
+    "::TestAuditLogAPI::test_search_on_summary",
+    "::TestAuditLogModel::test_audit_log_creation",
+    "::TestAuditLogModel::test_audit_log_delete_raises",
+    "::TestAuditLogModel::test_audit_log_indexes_exist",
+    "::TestAuditLogModel::test_audit_log_nullable_fields",
+    "::TestAuditLogModel::test_audit_log_save_raises_on_existing",
+    "::TestAuditLogQuerysetBlocking::test_queryset_bulk_update_blocked",
+    "::TestAuditLogQuerysetBlocking::test_queryset_delete_blocked",
+    "::TestAuditLogQuerysetBlocking::test_queryset_update_blocked",
+    "::TestAuditLogTrigger::test_raw_sql_delete_blocked",
+    "::TestAuditLogTrigger::test_raw_sql_update_blocked",
+    "::TestAuditLogTrigger::test_truncate_allowed",
+    "::TestAuditService::test_record_actor_username_truncated_to_150",
+    "::TestAuditService::test_record_basic",
+    "::TestAuditService::test_record_date_serialized_as_string",
+    "::TestAuditService::test_record_decimal_serialized_as_string",
+    "::TestAuditService::test_record_in_transaction_rolls_back",
+    "::TestAuditService::test_record_redacts_case_insensitive",
+    "::TestAuditService::test_record_redacts_in_lists",
+    "::TestAuditService::test_record_redacts_nested",
+    "::TestAuditService::test_record_redacts_password_fields",
+    "::TestAuditService::test_record_summary_truncated_to_500",
+    "::TestAuditService::test_record_uses_remote_addr_not_xff",
+    "::TestAuditService::test_record_uuid_serialized_as_string",
+    "::TestAuditService::test_record_without_actor",
+    "::TestAuditService::test_record_without_request",
+    "::TestAuthEndpoints::test_change_password_requires_old_password",
+    "::TestAuthEndpoints::test_change_password_success_invalidates_refresh_tokens",
+    "::TestAuthEndpoints::test_change_password_with_wrong_old_password_fails",
+    "::TestAuthEndpoints::test_health_endpoint_public",
+    "::TestAuthEndpoints::test_health_with_trailing_slash_works",
+    "::TestAuthEndpoints::test_health_without_trailing_slash_returns_404",
+    "::TestAuthEndpoints::test_lockout_survives_fresh_request",
+    "::TestAuthEndpoints::test_login_lockout_after_five_failures",
+    "::TestAuthEndpoints::test_login_nonexistent_user_gives_generic_error",
+    "::TestAuthEndpoints::test_login_success_returns_access_token_and_sets_cookie",
+    "::TestAuthEndpoints::test_login_throttle_applied",
+    "::TestAuthEndpoints::test_login_with_trailing_slash_works",
+    "::TestAuthEndpoints::test_login_without_trailing_slash_returns_404",
+    "::TestAuthEndpoints::test_login_wrong_password_gives_generic_error",
+    "::TestAuthEndpoints::test_logout_clears_cookie_and_blacklists_token",
+    "::TestAuthEndpoints::test_me_returns_401_without_token",
+    "::TestAuthEndpoints::test_me_returns_username_with_token",
+    "::TestAuthEndpoints::test_no_password_reset_route_exists",
+    "::TestAuthEndpoints::test_no_register_route_exists",
+    "::TestAuthEndpoints::test_other_endpoints_return_401_without_token",
+    "::TestAuthEndpoints::test_refresh_fails_with_token_in_body",
+    "::TestAuthEndpoints::test_refresh_fails_without_header",
+    "::TestAuthEndpoints::test_refresh_works_with_cookie_and_header",
+    "::TestAuthEndpoints::test_used_refresh_token_rejected",
+    "::TestAuthEndpointsProduction::test_refresh_cookie_secure_in_production",
+    "::TestCatalogAuthentication::test_endpoints_require_authentication",
+    "::TestCatalogMethodNotAllowed::test_write_methods_return_405",
+    "::TestCatalogQueryCounts::test_companies_constant_queries",
+    "::TestCatalogQueryCounts::test_readiness_constant_queries",
+    "::TestCatalogQueryCounts::test_summary_constant_queries",
+    "::TestCatalogRoutes::test_missing_trailing_slash_returns_404",
+    "::TestCatalogRoutes::test_new_routes_resolve",
+    "::TestCatalogRoutes::test_product_and_company_route_names_unchanged",
+    "::TestCompaniesList::test_company_with_no_products_shows_zeros",
+    "::TestCompaniesList::test_counts_for_mixed_products",
+    "::TestCompaniesList::test_decimal_counts_are_integers",
+    "::TestCompaniesList::test_default_hides_inactive_companies",
+    "::TestCompaniesList::test_inactive_products_do_not_count_in_product_count",
+    "::TestCompaniesList::test_include_inactive_shows_inactive_companies",
+    "::TestCompaniesList::test_invalid_boolean_params",
+    "::TestCompaniesList::test_is_active_filter",
+    "::TestCompaniesList::test_is_local_filter",
+    "::TestCompaniesList::test_ordering_by_name",
+    "::TestCompaniesList::test_ordering_by_not_billing_ready_count",
+    "::TestCompaniesList::test_ordering_by_product_count",
+    "::TestCompaniesList::test_ordering_invalid_field",
+    "::TestCompaniesList::test_page_size_capped_at_100",
+    "::TestCompaniesList::test_pagination",
+    "::TestCompaniesList::test_search_case_insensitive_on_name",
+    "::TestCompanyAudit::test_activate_writes_company_activated_entry",
+    "::TestCompanyAudit::test_create_writes_one_company_created_entry",
+    "::TestCompanyAudit::test_deactivate_writes_company_deactivated_entry",
+    "::TestCompanyAudit::test_update_writes_one_company_updated_entry_with_before_after",
+    "::TestCompanyAuthentication::test_endpoints_require_authentication",
+    "::TestCompanyCreate::test_create_with_all_fields",
+    "::TestCompanyCreate::test_create_with_only_name",
+    "::TestCompanyCreate::test_duplicate_name_database_level_bulk_create",
+    "::TestCompanyCreate::test_duplicate_name_differing_by_case_rejected",
+    "::TestCompanyCreate::test_duplicate_name_differing_by_spaces_rejected",
+    "::TestCompanyCreate::test_gstin_lowercase_uppercased_on_save",
+    "::TestCompanyCreate::test_invalid_gstin_rejected",
+    "::TestCompanyCreate::test_missing_required_name_rejected",
+    "::TestCompanyCreate::test_name_normalised_on_save",
+    "::TestCompanyDeactivateActivate::test_activate",
+    "::TestCompanyDeactivateActivate::test_activate_already_active",
+    "::TestCompanyDeactivateActivate::test_deactivate",
+    "::TestCompanyDeactivateActivate::test_not_found",
+    "::TestCompanyDeactivateActivate::test_repeat_deactivate_returns_current_state_without_error",
+    "::TestCompanyDetail::test_delete_not_allowed",
+    "::TestCompanyDetail::test_get_detail",
+    "::TestCompanyDetail::test_get_detail_not_found",
+    "::TestCompanyDetail::test_patch_no_changes_writes_no_audit_entry",
+    "::TestCompanyDetail::test_patch_partial_update",
+    "::TestCompanyDetail::test_put_update",
+    "::TestCompanyDetail::test_update_duplicate_name_rejected",
+    "::TestCompanyList::test_is_active_filter",
+    "::TestCompanyList::test_is_local_filter",
+    "::TestCompanyList::test_list_default_ordering_by_name",
+    "::TestCompanyList::test_ordering_by_created_at",
+    "::TestCompanyList::test_ordering_by_name_desc",
+    "::TestCompanyList::test_pagination",
+    "::TestCompanyList::test_search_name_gstin_phone",
+    "::TestCompanyRoutesReverseResolve::test_company_route_names_and_paths",
+    "::TestCompanyService::test_activate_already_active_writes_no_entry",
+    "::TestCompanyService::test_activate_inactive_writes_one_activated_entry",
+    "::TestCompanyService::test_actor_and_ip_recorded_with_request_and_none_without",
+    "::TestCompanyService::test_audit_entry_in_same_transaction_rolls_back",
+    "::TestCompanyService::test_create_writes_one_entry_with_all_seven_fields",
+    "::TestCompanyService::test_deactivate_active_writes_one_deactivated_entry",
+    "::TestCompanyService::test_deactivate_already_inactive_writes_no_entry",
+    "::TestCompanyService::test_update_each_field_writes_entry_with_before_after",
+    "::TestCompanyService::test_update_no_changes_writes_no_entry",
+    "::TestCompanyService::test_update_only_gstin_writes_entry_showing_gstin_change",
+    "::TestCompanyService::test_updated_entry_contains_all_seven_fields",
+    "::TestComputeRequestHash::test_empty_body_and_query",
+    "::TestComputeRequestHash::test_hash_different_for_different_body",
+    "::TestComputeRequestHash::test_hash_different_for_different_method",
+    "::TestComputeRequestHash::test_hash_different_for_different_path",
+    "::TestComputeRequestHash::test_hash_different_for_different_query",
+    "::TestComputeRequestHash::test_hash_handles_decimals_as_sent",
+    "::TestComputeRequestHash::test_hash_includes_method_path_body_query",
+    "::TestComputeRequestHash::test_hash_same_for_different_key_order",
+    "::TestConcurrentPurchases::test_ten_purchase_threads_same_product",
+    "::TestCosting::test_opening_average_quantises_to_4_dp",
+    "::TestCosting::test_outflow_unit_cost_is_average_before",
+    "::TestCreateOwnerCommand::test_create_owner_applies_password_validators",
+    "::TestCreateOwnerCommand::test_create_owner_refuses_second_user",
+    "::TestCreateOwnerCommand::test_create_owner_success",
+    "::TestCustomExceptionHandler::test_authentication_error_format",
+    "::TestCustomExceptionHandler::test_not_found_error_format",
+    "::TestCustomExceptionHandler::test_unexpected_error_format",
+    "::TestCustomExceptionHandler::test_validation_error_format",
+    "::TestD::test_D_from_decimal",
+    "::TestD::test_D_from_float_10_50_raises_type_error",
+    "::TestD::test_D_from_float_raises_type_error",
+    "::TestD::test_D_from_int",
+    "::TestD::test_D_from_string",
+    "::TestDecimalInResponse::test_decimal_serialized_as_string",
+    "::TestErrorCodeLiterals::test_no_error_code_string_literals_outside_errors_module",
+    "::TestExportOpenApi::test_export_openapi_writes_valid_json",
+    "::TestExtendedExceptionHandler::test_django_validation_error",
+    "::TestExtendedExceptionHandler::test_method_not_allowed",
+    "::TestExtendedExceptionHandler::test_no_stack_trace_in_any_error_response",
+    "::TestExtendedExceptionHandler::test_not_authenticated",
+    "::TestExtendedExceptionHandler::test_parse_error",
+    "::TestExtendedExceptionHandler::test_permission_denied",
+    "::TestExtendedExceptionHandler::test_throttled_keeps_retry_after",
+    "::TestExtendedExceptionHandler::test_unexpected_error_logs_traceback_and_leaks_nothing",
+    "::TestFirstEverINVRule::test_cn_ignores_series_start_number",
+    "::TestFirstEverINVRule::test_first_ever_inv_uses_series_start_number",
+    "::TestFirstEverINVRule::test_later_fy_ignores_series_start_number",
+    "::TestGstRateModel::test_create_new_rate",
+    "::TestGstRateModel::test_deactivate_rate",
+    "::TestGstRateModel::test_duplicate_rate_rejected",
+    "::TestGstRateModel::test_migration_created_only_zero_rate",
+    "::TestGstRateModel::test_rate_between_0_and_100",
+    "::TestGstRateModel::test_rate_value_cannot_be_changed",
+    "::TestGstRateValidators::test_validate_active_rate",
+    "::TestGstRateValidators::test_validate_deactivated_rate_fails",
+    "::TestGstRateValidators::test_validate_none_handling",
+    "::TestGstRateValidators::test_validate_nonexistent_rate_fails",
+    "::TestGstRateValidators::test_validate_zero_rate",
+    "::TestGstRatesAPI::test_create_duplicate_rate_rejected",
+    "::TestGstRatesAPI::test_create_gst_rate",
+    "::TestGstRatesAPI::test_get_gst_rates_list",
+    "::TestGstRatesAPI::test_get_gst_rates_returns_401_without_token",
+    "::TestGstRatesAPI::test_post_gst_rate_returns_401_without_token",
+    "::TestGstRatesAPI::test_put_gst_rate_returns_401_without_token",
+    "::TestGstRatesAPI::test_update_gst_rate_label_and_active",
+    "::TestGstRatesAPI::test_update_gst_rate_rejects_rate_change",
+    "::TestHandler500::test_api_path_returns_standard_json_when_debug_false",
+    "::TestHandler500::test_non_api_path_keeps_django_default_when_debug_false",
+    "::TestHasStockHistoryWithMovement::test_pack_change_refused_through_api_after_movement",
+    "::TestHasStockHistoryWithMovement::test_true_after_opening_and_sale_to_zero",
+    "::TestHasStockHistoryWithMovement::test_true_when_movement_exists_even_with_zero_quantity_and_null_average",
+    "::TestIdempotencyConcurrency::test_concurrency_different_keys_handler_executed_for_each",
+    "::TestIdempotencyConcurrency::test_concurrency_same_key_handler_executed_once",
+    "::TestIdempotencyDecimalStorage::test_decimal_values_stored_as_strings",
+    "::TestIdempotencyDecoratorAudit::test_replay_does_not_create_audit_entry",
+    "::TestIdempotencyDecoratorBasic::test_first_call_returns_201_and_creates_record",
+    "::TestIdempotencyDecoratorBasic::test_handler_raises_exception_stores_nothing_and_allows_retry",
+    "::TestIdempotencyDecoratorBasic::test_handler_returns_400_stores_nothing_and_allows_retry",
+    "::TestIdempotencyDecoratorBasic::test_invalid_uuid_returns_400",
+    "::TestIdempotencyDecoratorBasic::test_json_same_content_different_key_order_same_hash",
+    "::TestIdempotencyDecoratorBasic::test_missing_header_returns_400",
+    "::TestIdempotencyDecoratorBasic::test_replay_returns_identical_response_with_header",
+    "::TestIdempotencyDecoratorBasic::test_same_key_different_method_returns_409",
+    "::TestIdempotencyDecoratorBasic::test_same_key_different_path_returns_409",
+    "::TestIdempotencyDecoratorBasic::test_same_key_different_payload_returns_409",
+    "::TestIdempotencyDecoratorBasic::test_unauthenticated_call_returns_401",
+    "::TestIdempotencyDifferentUsers::test_different_users_same_key_independent",
+    "::TestIdempotencyErrorPropagation::test_database_error_propagates",
+    "::TestIdempotencyErrorPropagation::test_other_operational_error_propagates",
+    "::TestIdempotencyLockTimeout::test_handler_waits_on_different_lock_succeeds",
+    "::TestIdempotencyLockTimeout::test_lock_timeout_not_triggered_for_handler_wait",
+    "::TestIdempotencyLockTimeout::test_lock_timeout_returns_409_with_retry_after",
+    "::TestIdempotencyModel::test_model_creation",
+    "::TestIdempotencyModel::test_model_fields_and_constraints",
+    "::TestLoginAttemptModel::test_record_failed_attempt",
+    "::TestLoginAttemptModel::test_record_successful_attempt",
+    "::TestLostUpdateProtection::test_service_update_with_explicit_update_fields_keeps_stock_quantity",
+    "::TestMixedPurchaseSaleThreads::test_five_purchase_and_five_sale_threads_never_oversell",
+    "::TestNextNumberConcurrency::test_concurrency_20_threads_unique_contiguous",
+    "::TestNextNumberConcurrencyNewFY::test_concurrency_20_threads_new_fy_creation",
+    "::TestNextNumberCustomFYStartMonth::test_july_start_fy_boundary_next_number",
+    "::TestNextNumberCustomFYStartMonth::test_july_start_fy_calculation",
+    "::TestNextNumberFinancialYearBoundary::test_1_april_belongs_to_next_fy",
+    "::TestNextNumberFinancialYearBoundary::test_31_march_belongs_to_previous_fy",
+    "::TestNextNumberOutsideTransaction::test_calling_inside_transaction_works",
+    "::TestNextNumberOutsideTransaction::test_calling_outside_transaction_raises_runtime_error",
+    "::TestNextNumberPrefixValidation::test_invalid_prefix_too_long_raises_validation_error",
+    "::TestNextNumberPrefixValidation::test_invalid_prefix_with_slash_raises_validation_error",
+    "::TestNextNumberPrefixValidation::test_prefix_change_after_first_invoice_same_fy_uses_old_prefix",
+    "::TestNextNumberPrefixValidation::test_valid_prefix_uppercase_stored",
+    "::TestNextNumberRetryLimit::test_retry_stops_after_5_attempts",
+    "::TestNextNumberRollback::test_rolled_back_transaction_does_not_consume_serial",
+    "::TestNextNumberService::test_16_character_guard",
+    "::TestNextNumberService::test_calling_outside_transaction_raises",
+    "::TestNextNumberService::test_next_number_backdated_document",
+    "::TestNextNumberService::test_next_number_exact_format",
+    "::TestNextNumberService::test_next_number_financial_year_rollover",
+    "::TestNextNumberService::test_next_number_serial_continues_across_days",
+    "::TestNextNumberService::test_series_start_locked",
+    "::TestNextNumberService::test_series_start_number_custom",
+    "::TestNextNumberService::test_settings_api_rejects_series_start_number_change_when_locked",
+    "::TestNextNumberService::test_start_number_ignored_for_cn",
+    "::TestNextNumberService::test_start_number_ignored_for_next_financial_year",
+    "::TestNextNumberService::test_unknown_series_code_rejected",
+    "::TestNoAuditEntriesByStockService::test_no_audit_entry_per_movement",
+    "::TestNoGstOrHsnInStockApp::test_no_gst_rate_or_hsn_values",
+    "::TestNoNowInStockApp::test_movement_request_has_no_default_for_movement_date",
+    "::TestNoNowInStockApp::test_no_timezone_now_date_today_datetime_now_alias_in_stock_services",
+    "::TestNoNowInStockApp::test_service_uses_requested_movement_date_not_now_or_today",
+    "::TestNoTestRoutesInProduction::test_test_idempotency_endpoints_not_in_production_urls",
+    "::TestNumberSeriesModel::test_create_number_series",
+    "::TestNumberSeriesModel::test_different_financial_year_allowed",
+    "::TestNumberSeriesModel::test_unique_constraint_series_code_financial_year",
+    "::TestOpenApiParameter::test_parameter_exists_and_correct",
+    "::TestPaginationDefaults::test_defaults",
+    "::TestProductActivateDeactivateNoAudit::test_activate_product_flips_only_is_active_no_audit",
+    "::TestProductActivateDeactivateNoAudit::test_deactivate_product_flips_only_is_active_no_audit",
+    "::TestProductAuth::test_endpoints_require_authentication",
+    "::TestProductBillingReady::test_billing_ready_when_all_set",
+    "::TestProductBillingReady::test_not_billing_ready_missing_each_part",
+    "::TestProductBillingReady::test_not_billing_ready_when_rate_deactivated_later",
+    "::TestProductBillingReady::test_not_billing_ready_with_required_fields_only",
+    "::TestProductBillingReady::test_objects_billing_ready_and_not_billing_ready",
+    "::TestProductCode::test_41_character_code_rejected",
+    "::TestProductCode::test_code_uppercased_and_trimmed_on_full_clean",
+    "::TestProductCode::test_code_uppercased_and_trimmed_on_save",
+    "::TestProductCode::test_code_with_dot_rejected",
+    "::TestProductCode::test_code_with_space_rejected",
+    "::TestProductCode::test_code_with_underscore_rejected",
+    "::TestProductCode::test_duplicate_code_differing_by_case_rejected_at_database_level",
+    "::TestProductCode::test_duplicate_code_differing_by_case_rejected_on_full_clean",
+    "::TestProductCode::test_unique_code_differing_by_case_is_allowed",
+    "::TestProductCreate::test_41_character_code_rejected",
+    "::TestProductCreate::test_code_trimmed_and_uppercased_in_response",
+    "::TestProductCreate::test_create_with_all_fields",
+    "::TestProductCreate::test_create_with_only_five_fields",
+    "::TestProductCreate::test_custom_fields_must_be_dict",
+    "::TestProductCreate::test_deactivated_gst_rate_rejected_on_set",
+    "::TestProductCreate::test_duplicate_code_database_constraint_mapping",
+    "::TestProductCreate::test_duplicate_code_differing_by_case_rejected",
+    "::TestProductCreate::test_invalid_code_characters_rejected",
+    "::TestProductCreate::test_non_approved_gst_rate_rejected_on_field",
+    "::TestProductCreate::test_seeded_zero_rate_accepted",
+    "::TestProductCreate::test_stock_fields_rejected_on_create",
+    "::TestProductCreate::test_two_errors_at_once_give_validation_error_with_both_fields",
+    "::TestProductCustomFields::test_custom_fields_defaults_to_empty_dict",
+    "::TestProductCustomFields::test_custom_fields_dict_accepted",
+    "::TestProductCustomFields::test_custom_fields_list_rejected",
+    "::TestProductCustomFields::test_custom_fields_string_rejected",
+    "::TestProductDbConstraints::test_avg_buying_price_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_avg_buying_price_zero_accepted_at_database",
+    "::TestProductDbConstraints::test_gst_rate_above_100_rejected_at_database",
+    "::TestProductDbConstraints::test_gst_rate_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_gst_rate_zero_and_100_accepted_at_database",
+    "::TestProductDbConstraints::test_last_buying_price_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_last_buying_price_zero_accepted_at_database",
+    "::TestProductDbConstraints::test_min_stock_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_min_stock_zero_accepted_at_database",
+    "::TestProductDbConstraints::test_pack_size_0_001_accepted_at_database",
+    "::TestProductDbConstraints::test_pack_size_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_pack_size_zero_rejected_at_database",
+    "::TestProductDbConstraints::test_pack_unit_box_rejected_at_database",
+    "::TestProductDbConstraints::test_product_code_41_rejected_at_database",
+    "::TestProductDbConstraints::test_product_code_empty_rejected_at_database",
+    "::TestProductDbConstraints::test_product_code_length_40_accepted_at_database",
+    "::TestProductDbConstraints::test_product_code_lowercase_rejected_at_database",
+    "::TestProductDbConstraints::test_product_code_untrimmed_rejected_at_database",
+    "::TestProductDbConstraints::test_selling_price_0_01_accepted_at_database",
+    "::TestProductDbConstraints::test_selling_price_negative_rejected_at_database",
+    "::TestProductDbConstraints::test_selling_price_zero_rejected_at_database",
+    "::TestProductDeactivate::test_bulk_create_still_works",
+    "::TestProductDeactivate::test_deactivate_and_activate",
+    "::TestProductDeactivate::test_delete_raises",
+    "::TestProductDeactivate::test_queryset_delete_raises",
+    "::TestProductDeactivateActivate::test_activate",
+    "::TestProductDeactivateActivate::test_activate_already_active_writes_no_entry",
+    "::TestProductDeactivateActivate::test_deactivate",
+    "::TestProductDeactivateActivate::test_repeat_deactivate_writes_no_second_entry",
+    "::TestProductDetail::test_deactivated_rate_product_can_still_edit_other_fields",
+    "::TestProductDetail::test_delete_not_allowed",
+    "::TestProductDetail::test_detail_not_found",
+    "::TestProductDetail::test_get_detail",
+    "::TestProductDetail::test_gst_rate_hsn_price_change_shows_in_before_after",
+    "::TestProductDetail::test_patch_no_changes_writes_no_audit_entry",
+    "::TestProductDetail::test_patch_partial_update",
+    "::TestProductDetail::test_put_full_update",
+    "::TestProductDetail::test_stock_fields_rejected_on_put_and_patch",
+    "::TestProductDisplayName::test_display_name_full",
+    "::TestProductDisplayName::test_display_name_with_company",
+    "::TestProductDisplayName::test_display_name_with_sub_sub_type",
+    "::TestProductDisplayName::test_display_name_without_sub_types",
+    "::TestProductDuplicateVariants::test_find_duplicate_variants_excludes_self",
+    "::TestProductDuplicateVariants::test_find_duplicate_variants_finds_same_variant_another_code",
+    "::TestProductDuplicateVariants::test_find_duplicate_variants_ignores_different_size",
+    "::TestProductDuplicateVariants::test_find_duplicate_variants_treats_20_and_20_000_as_same",
+    "::TestProductDuplicateVariants::test_saving_duplicate_variant_is_allowed",
+    "::TestProductHsn::test_hsn_empty_accepted",
+    "::TestProductHsn::test_hsn_invalid_chars_rejected",
+    "::TestProductHsn::test_hsn_too_long_rejected",
+    "::TestProductHsn::test_hsn_too_short_rejected",
+    "::TestProductHsn::test_hsn_valid_accepted",
+    "::TestProductLabels::test_category_canonicalisation",
+    "::TestProductLabels::test_label_canonicalisation_adopts_existing_spelling",
+    "::TestProductLabels::test_new_label_spelling_is_kept_when_none_exists",
+    "::TestProductLabels::test_sequential_canonicalisation_adopts_first_stored_spelling",
+    "::TestProductLabels::test_sub_sub_type_canonicalisation",
+    "::TestProductLabels::test_sub_type_canonicalisation",
+    "::TestProductList::test_billing_ready_false_filter",
+    "::TestProductList::test_billing_ready_true_filter",
+    "::TestProductList::test_category_product_type_pack_unit_filters_are_case_insensitive_exact",
+    "::TestProductList::test_company_filter",
+    "::TestProductList::test_is_active_filter",
+    "::TestProductList::test_list_constant_query_count_independent_of_page_size",
+    "::TestProductList::test_list_default_ordering_by_product_code",
+    "::TestProductList::test_ordering_ascending_and_descending",
+    "::TestProductList::test_ordering_invalid_field",
+    "::TestProductList::test_pagination",
+    "::TestProductList::test_search_company_name_term",
+    "::TestProductList::test_search_multiple_terms_every_term_must_match",
+    "::TestProductList::test_search_single_term",
+    "::TestProductList::test_stock_status_in",
+    "::TestProductList::test_stock_status_low_qty_equals_min_stock",
+    "::TestProductList::test_stock_status_out_qty_zero",
+    "::TestProductList::test_stock_status_track_stock_false_never_low_or_out",
+    "::TestProductList::test_track_stock_filter",
+    "::TestProductLookup::test_lookup_both_or_neither_parameter_400",
+    "::TestProductLookup::test_lookup_by_code_exact",
+    "::TestProductLookup::test_lookup_code_lowercase_input",
+    "::TestProductLookup::test_lookup_code_with_spaces",
+    "::TestProductLookup::test_lookup_inactive_returned_with_is_active_false",
+    "::TestProductLookup::test_lookup_q_include_inactive",
+    "::TestProductLookup::test_lookup_q_limit_15",
+    "::TestProductLookup::test_lookup_q_ranking_order",
+    "::TestProductLookup::test_lookup_unknown_code_404",
+    "::TestProductMinStock::test_min_stock_negative_rejected",
+    "::TestProductMinStock::test_min_stock_zero_accepted",
+    "::TestProductPackChange::test_change_allowed_when_no_stock_history",
+    "::TestProductPackChange::test_change_rejected_when_avg_buying_price_set",
+    "::TestProductPackChange::test_change_rejected_when_stock_history",
+    "::TestProductPackChange::test_put_with_unchanged_pack_fields_allowed_with_history",
+    "::TestProductPackSizeAndUnit::test_pack_size_negative_rejected_at_database",
+    "::TestProductPackSizeAndUnit::test_pack_size_negative_rejected_on_model",
+    "::TestProductPackSizeAndUnit::test_pack_size_zero_rejected_at_database",
+    "::TestProductPackSizeAndUnit::test_pack_size_zero_rejected_on_model",
+    "::TestProductPackSizeAndUnit::test_unit_box_rejected_at_database",
+    "::TestProductPackSizeAndUnit::test_unit_box_rejected_on_model",
+    "::TestProductPrecision::test_decimal_field_max_digits_and_decimal_places",
+    "::TestProductPrecision::test_decimal_values_round_trip_through_database",
+    "::TestProductPrecision::test_too_many_decimals_are_rounded_not_rejected",
+    "::TestProductPricesAndGst::test_gst_rate_150_rejected_at_database",
+    "::TestProductPricesAndGst::test_gst_rate_deactivated_rejected_when_set",
+    "::TestProductPricesAndGst::test_gst_rate_not_approved_rejected",
+    "::TestProductPricesAndGst::test_gst_rate_zero_seeded_accepted",
+    "::TestProductPricesAndGst::test_product_with_deactivated_rate_can_save_other_fields",
+    "::TestProductPricesAndGst::test_selling_price_negative_rejected",
+    "::TestProductPricesAndGst::test_selling_price_null_accepted",
+    "::TestProductPricesAndGst::test_selling_price_zero_rejected",
+    "::TestProductRequiredFields::test_only_required_fields_save",
+    "::TestProductRequiredFields::test_optional_fields_can_be_left_blank",
+    "::TestProductSearchWildcards::test_filter_product_type_percent",
+    "::TestProductSearchWildcards::test_filter_sub_type_underscore",
+    "::TestProductSearchWildcards::test_lookup_q_percent",
+    "::TestProductSearchWildcards::test_lookup_q_underscore",
+    "::TestProductSearchWildcards::test_search_backslash",
+    "::TestProductSearchWildcards::test_search_company_underscore",
+    "::TestProductSearchWildcards::test_search_long_text",
+    "::TestProductSearchWildcards::test_search_percent_alone",
+    "::TestProductSearchWildcards::test_search_percent_literal",
+    "::TestProductSearchWildcards::test_search_spaces_only",
+    "::TestProductSearchWildcards::test_search_sql_injection",
+    "::TestProductSearchWildcards::test_search_underscore_alone",
+    "::TestProductSearchWildcards::test_search_underscore_literal",
+    "::TestProductService::test_audit_entry_rolls_back_with_failed_save",
+    "::TestProductService::test_create_writes_one_entry_with_all_fields",
+    "::TestProductService::test_update_no_changes_writes_no_entry",
+    "::TestProductService::test_update_writes_entry_before_after_all_fields",
+    "::TestProductStockFieldsReadOnly::test_full_clean_accepts_unchanged_stock_fields",
+    "::TestProductStockFieldsReadOnly::test_stock_fields_are_not_editable",
+    "::TestProductSuggest::test_suggest_case_insensitive_contains",
+    "::TestProductSuggest::test_suggest_category",
+    "::TestProductSuggest::test_suggest_invalid_field_400",
+    "::TestProductSuggest::test_suggest_limit_20",
+    "::TestProductSuggest::test_suggest_product_type",
+    "::TestProductSuggest::test_suggest_sub_type",
+    "::TestProductTrigramIndexes::test_index_used_for_category_icontains",
+    "::TestProductTrigramIndexes::test_index_used_for_company_name_icontains",
+    "::TestProductTrigramIndexes::test_index_used_for_product_code_icontains",
+    "::TestProductTrigramIndexes::test_index_used_for_product_type_icontains",
+    "::TestProductTrigramIndexes::test_index_used_for_sub_sub_type_icontains",
+    "::TestProductTrigramIndexes::test_index_used_for_sub_type_icontains",
+    "::TestProductTrigramIndexes::test_pg_trgm_extension_installed",
+    "::TestProductTrigramIndexes::test_trgm_index_definitions",
+    "::TestProductTrigramIndexes::test_trgm_indexes_exist",
+    "::TestPurgeIdempotencyKeysCommand::test_purge_default_30_days",
+    "::TestPurgeIdempotencyKeysCommand::test_purge_deletes_only_old_records",
+    "::TestPurgeIdempotencyKeysCommand::test_purge_zero_days_deletes_all",
+    "::TestQ2::test_already_quantized",
+    "::TestQ2::test_half_up_005",
+    "::TestQ2::test_half_up_1004",
+    "::TestQ2::test_half_up_1005",
+    "::TestQ2::test_half_up_2675",
+    "::TestQ2::test_half_up_31665",
+    "::TestQ3::test_already_quantized",
+    "::TestQ3::test_from_int",
+    "::TestQ3::test_half_up_case",
+    "::TestQ3::test_half_up_down_case",
+    "::TestQ4::test_already_quantized",
+    "::TestQ4::test_half_up_case",
+    "::TestReadinessEquivalence::test_all_combinations_agree",
+    "::TestReadinessEquivalence::test_endpoint_membership_matches_missing_for_billing",
+    "::TestReadinessList::test_company_filter",
+    "::TestReadinessList::test_company_filter_unknown_id_empty_page",
+    "::TestReadinessList::test_constant_query_count_independent_of_page_size",
+    "::TestReadinessList::test_default_ordering_by_product_code",
+    "::TestReadinessList::test_fully_ready_product_never_appears",
+    "::TestReadinessList::test_include_inactive_adds_inactive_products",
+    "::TestReadinessList::test_invalid_missing_filter",
+    "::TestReadinessList::test_items_have_expected_fields",
+    "::TestReadinessList::test_missing_filters",
+    "::TestReadinessList::test_missing_for_billing_lists",
+    "::TestReadinessList::test_only_not_ready_active_products_by_default",
+    "::TestReadinessList::test_ordering_descending",
+    "::TestReadinessList::test_ordering_invalid_field",
+    "::TestReadinessList::test_pagination",
+    "::TestReadinessList::test_product_type_and_category_filters_are_case_insensitive_exact",
+    "::TestReadinessList::test_search_company_name_term",
+    "::TestReadinessList::test_search_multi_term_every_term_must_match",
+    "::TestReadinessList::test_search_wildcard_characters_match_literally",
+    "::TestReadinessSummary::test_inactive_products_excluded_from_summary",
+    "::TestReadinessSummary::test_summary_counts_with_overlap",
+    "::TestRealLockNotAvailable::test_real_lock_not_available_detected",
+    "::TestRouteCoverage::test_all_api_v1_paths_end_with_slash",
+    "::TestRouteCoverage::test_every_api_v1_route_appears_in_openapi_schema",
+    "::TestRouteCoverage::test_spectacular_validate_passes",
+    "::TestSafeSum::test_empty_list",
+    "::TestSafeSum::test_multiple_values",
+    "::TestSafeSum::test_single_value",
+    "::TestSafeSum::test_with_strings",
+    "::TestSettingsAPI::test_decimal_values_returned_as_strings",
+    "::TestSettingsAPI::test_get_settings_returns_401_without_token",
+    "::TestSettingsAPI::test_get_settings_works",
+    "::TestSettingsAPI::test_put_settings_partial_update",
+    "::TestSettingsAPI::test_put_settings_rejects_invalid_commission",
+    "::TestSettingsAPI::test_put_settings_rejects_invalid_month",
+    "::TestSettingsAPI::test_put_settings_rejects_zero_series_start",
+    "::TestSettingsAPI::test_put_settings_returns_401_without_token",
+    "::TestSettingsAPI::test_put_settings_updates_field",
+    "::TestSpectacularAuditLog::test_spectacular_validate_passes",
+    "::TestSpectacularSchema::test_login_operation_has_request_body",
+    "::TestSpectacularSchema::test_schema_has_bearer_security_scheme",
+    "::TestSpectacularSchema::test_spectacular_validate_passes",
+    "::TestStandardPagination::test_custom_page_size_via_query",
+    "::TestStandardPagination::test_default_page_size",
+    "::TestStandardPagination::test_invalid_page_size_falls_back_to_default",
+    "::TestStandardPagination::test_max_page_size",
+    "::TestStandardPagination::test_page_query_param",
+    "::TestStandardPagination::test_page_size_capped_at_max",
+    "::TestStandardPagination::test_page_size_query_param",
+    "::TestStockFieldWriteScan::test_no_stock_field_assignments_outside_stock_service",
+    "::TestStockFieldWriteScan::test_scan_does_not_flag_comment",
+    "::TestStockFieldWriteScan::test_scan_does_not_flag_docstring",
+    "::TestStockFieldWriteScan::test_scan_does_not_flag_filter_lookup",
+    "::TestStockFieldWriteScan::test_scan_does_not_flag_plain_read",
+    "::TestStockFieldWriteScan::test_scan_flags_annotated_assignment",
+    "::TestStockFieldWriteScan::test_scan_flags_attribute_assignment",
+    "::TestStockFieldWriteScan::test_scan_flags_augmented_assignment",
+    "::TestStockFieldWriteScan::test_scan_flags_bulk_update_fields_string",
+    "::TestStockFieldWriteScan::test_scan_flags_f_expression_in_update",
+    "::TestStockFieldWriteScan::test_scan_flags_getattr_string_constant",
+    "::TestStockFieldWriteScan::test_scan_flags_keyword_arg_in_create",
+    "::TestStockFieldWriteScan::test_scan_flags_keyword_arg_in_product_constructor",
+    "::TestStockFieldWriteScan::test_scan_flags_keyword_arg_in_update",
+    "::TestStockFieldWriteScan::test_scan_flags_setattr_string_constant",
+    "::TestStockFieldWriteScan::test_scan_flags_sql_update_string",
+    "::TestStockFieldWriteScan::test_scan_flags_update_fields_string",
+    "::TestStockFieldWriteScan::test_scan_flags_value_expression_in_update",
+    "::TestStockMovementAppendOnly::test_bulk_create_works",
+    "::TestStockMovementAppendOnly::test_delete_raises",
+    "::TestStockMovementAppendOnly::test_queryset_bulk_update_blocked",
+    "::TestStockMovementAppendOnly::test_queryset_delete_blocked",
+    "::TestStockMovementAppendOnly::test_queryset_update_blocked",
+    "::TestStockMovementAppendOnly::test_raw_sql_delete_blocked_by_trigger",
+    "::TestStockMovementAppendOnly::test_raw_sql_update_blocked_by_trigger",
+    "::TestStockMovementAppendOnly::test_save_existing_row_raises",
+    "::TestStockMovementAppendOnly::test_truncate_allowed_for_test_cleanup",
+    "::TestStockMovementModel::test_avg_cost_after_must_be_null_or_non_negative",
+    "::TestStockMovementModel::test_boundary_values_accepted",
+    "::TestStockMovementModel::test_create_valid_movement",
+    "::TestStockMovementModel::test_indexes_exist",
+    "::TestStockMovementModel::test_movement_type_must_be_allowed",
+    "::TestStockMovementModel::test_quantity_nonzero_constraint",
+    "::TestStockMovementModel::test_sign_rule_inflow_positive",
+    "::TestStockMovementModel::test_sign_rule_outflow_negative",
+    "::TestStockMovementModel::test_unit_cost_must_be_null_or_non_negative",
+    "::TestStockServiceBatch::test_batch_all_or_nothing_when_later_request_fails",
+    "::TestStockServiceBatch::test_movements_returned_in_request_order",
+    "::TestStockServiceBatch::test_product_row_matches_last_movement",
+    "::TestStockServiceBatch::test_requests_for_same_product_see_each_other",
+    "::TestStockServiceBatch::test_updated_at_changes_and_other_columns_untouched",
+    "::TestStockServiceDeadlockSafe::test_reverse_lock_order_does_not_deadlock",
+    "::TestStockServiceEntryRequirement::test_called_outside_transaction_raises_runtime_error_and_writes_nothing",
+    "::TestStockServiceOpensAndSales::test_avg_never_changes_on_outflow",
+    "::TestStockServiceOpensAndSales::test_negative_stock_allowed_when_setting_on",
+    "::TestStockServiceOpensAndSales::test_negative_stock_blocked_with_insufficient_stock",
+    "::TestStockServiceOpensAndSales::test_opening_sets_quantity_and_average",
+    "::TestStockServiceOpensAndSales::test_opening_unit_cost_quantised_to_4_dp",
+    "::TestStockServiceOpensAndSales::test_sale_reduces_quantity_and_stores_cost_snapshot",
+    "::TestStockServiceOpensAndSales::test_sale_when_never_costed_keeps_nulls",
+    "::TestStockServiceOpensAndSales::test_sell_exactly_remaining_quantity_succeeds",
+    "::TestStockServiceValidation::test_adj_out_requires_reason",
+    "::TestStockServiceValidation::test_adj_out_with_reason_ok",
+    "::TestStockServiceValidation::test_fractional_quantity_accepted_when_allowed",
+    "::TestStockServiceValidation::test_fractional_quantity_refused_when_not_allowed",
+    "::TestStockServiceValidation::test_inactive_product_allowed",
+    "::TestStockServiceValidation::test_movement_date_must_be_a_date_not_datetime",
+    "::TestStockServiceValidation::test_opening_refused_when_product_already_has_movements",
+    "::TestStockServiceValidation::test_opening_refused_when_product_already_has_stock",
+    "::TestStockServiceValidation::test_opening_requires_unit_cost",
+    "::TestStockServiceValidation::test_opening_unit_cost_must_be_non_negative",
+    "::TestStockServiceValidation::test_quantity_must_be_decimal",
+    "::TestStockServiceValidation::test_quantity_must_be_greater_than_zero",
+    "::TestStockServiceValidation::test_quantity_must_have_at_most_three_decimals",
+    "::TestStockServiceValidation::test_quantity_three_decimals_accepted",
+    "::TestStockServiceValidation::test_unit_cost_rejected_on_outflow",
+    "::TestStockServiceValidation::test_unknown_product_refused",
+    "::TestStockServiceValidation::test_untracked_product_refused",
+    "::TestValidators::test_gstin_empty_allowed",
+    "::TestValidators::test_gstin_wrong_length_rejected",
+    "::TestValidators::test_gstin_wrong_pattern_rejected",
+    "::TestValidators::test_phone_empty_allowed",
+    "::TestValidators::test_phone_invalid_rejected",
+    "::TestValidators::test_phone_variants_accepted",
+    "::TestValidators::test_valid_gstin_accepted_and_uppercased",
+    "::TestWiredActions::test_change_password_creates_audit",
+    "::TestWiredActions::test_gst_rate_create_creates_audit",
+    "::TestWiredActions::test_gst_rate_update_creates_audit",
+    "::TestWiredActions::test_login_failed_creates_audit",
+    "::TestWiredActions::test_login_success_creates_audit",
+    "::TestWiredActions::test_logout_creates_audit",
+    "::TestWiredActions::test_settings_update_creates_audit",
+    "::test_adj_in_refuses_unit_cost_when_average_exists",
+    "::test_adj_in_requires_reason",
+    "::test_adj_in_requires_unit_cost_when_no_average",
+    "::test_adj_in_with_average_leaves_average_unchanged",
+    "::test_after_adjustment_in_unchanged",
+    "::test_after_adjustment_out_unchanged",
+    "::test_after_return_identical_to_after_purchase",
+    "::test_after_sale_none_stays_none",
+    "::test_after_sale_unchanged",
+    "::test_average_lies_between_old_average_and_cost",
+    "::test_batch_two_purchases_sees_running_average",
+    "::test_cancel_reversal_same_costing_as_sale_return",
+    "::test_existing_stock_without_cost_raises",
+    "::test_failing_batch_saves_nothing_and_average_unchanged",
+    "::test_failing_batch_saves_nothing_on_overflow",
+    "::test_insufficient_stock_on_purchase_return_larger_than_stock",
+    "::test_large_and_tiny_quantities",
+    "::test_last_buying_price_changes_only_on_purchase",
+    "::test_no_float_used_for_money_values",
+    "::test_non_recoverable_gst_included_in_inventory_cost",
+    "::test_opening_at_exact_max_values_accepted",
+    "::test_purchase_above_max_quantity_refused_writes_nothing",
+    "::test_purchase_into_negative_stock_takes_incoming_cost",
+    "::test_purchase_into_negative_stock_takes_incoming_cost",
+    "::test_purchase_into_zero_stock_takes_incoming_cost",
+    "::test_purchase_return_all_at_any_cost_keeps_average_no_error",
+    "::test_purchase_return_cost_exceeding_remaining_value_raises",
+    "::test_purchase_return_into_zero_stock_keeps_none_average",
+    "::test_purchase_return_returning_everything_keeps_average",
+    "::test_purchase_return_with_unit_cost",
+    "::test_purchase_return_without_unit_cost_uses_current_average",
+    "::test_purchase_return_worked_example_value",
+    "::test_purchase_to_exact_max_quantity_accepted",
+    "::test_purchase_updates_rows_and_last_buying_price",
+    "::test_random_sequences_invariants",
+    "::test_realistic_sequence_row_equals_last_movement_and_ledger_matches",
+    "::test_recompute_from_ledger_matches_product_row",
+    "::test_recoverable_gst_excluded_from_inventory_cost",
+    "::test_rejects_float_unit_cost",
+    "::test_return_at_cost_snapshot_lowers_average",
+    "::test_return_at_cost_snapshot_raises_average",
+    "::test_return_existing_stock_without_cost_raises",
+    "::test_return_into_zero_stock_takes_incoming_cost",
+    "::test_rounding_half_up_at_fifth_decimal",
+    "::test_sale_return_raises_average_and_leaves_last_buying_price",
+    "::test_stock_value_quantises_to_2_decimals",
+    "::test_unit_cost_above_max_refused_writes_nothing",
+    "::test_unit_cost_at_exact_max_accepted",
+    "::test_unit_cost_rejected_5_decimals_or_negative[bad_cost0]",
+    "::test_unit_cost_rejected_5_decimals_or_negative[bad_cost1]",
+    "::test_unit_cost_required[CANCEL_REVERSAL]",
+    "::test_unit_cost_required[PURCHASE]",
+    "::test_unit_cost_required[SALE_RETURN]",
+    "::test_verify_product_ledger_reports_mismatch_and_writes_nothing",
+    "::test_worked_example_12_1"
+  ],
+  "test_funcs": {
+    "0b2cb21f3190cb85b8a40cff4efa31732734803a2ce4486f16816d516ae9a2a7": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 56,
+      "name": "test_average_lies_between_old_average_and_cost"
+    },
+    "0b45c93a03c0edc03563490e209e79eedfff2ba32ccb08da4a0a6f25c58db9b1": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 167,
+      "name": "test_non_recoverable_gst_included_in_inventory_cost"
+    },
+    "0d06afcce6b94917d82f39347157ae9fd8183cb4bcaea4353f45dbe52c918233": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 33,
+      "name": "test_worked_example_12_1"
+    },
+    "0d6be15eb0d883005d3754de14ad576a63fb7b442502bbba5240a81c899f683a": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 144,
+      "name": "test_purchase_return_cost_exceeding_remaining_value_raises"
+    },
+    "150eafbe80f1b78342fdd2c9374a21317ee6f9ff685c62e5b7884d79caa9ca21": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 162,
+      "name": "test_stock_value_quantises_to_2_decimals"
+    },
+    "17265314d75d01c876736fbf37b2b0082296604d8cd3b4ae9e181baca4239f8c": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 120,
+      "name": "test_after_adjustment_in_unchanged"
+    },
+    "18cdf4ba21f965af9a4b681b1e59f2bbcfb1d70875b01fff37f33d29a5b43086": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 269,
+      "name": "test_purchase_return_without_unit_cost_uses_current_average"
+    },
+    "21b3d7590dd642be07d6a659262be589b49a3989e03553bc9a518fd180960571": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 191,
+      "name": "test_unit_cost_required"
+    },
+    "21e39415a51710a5356e75839c123844bb8051b1a23e93049c284699cf5f7642": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 92,
+      "name": "test_return_at_cost_snapshot_raises_average"
+    },
+    "22c1a4fc8ecc1ca327c320bbfc14ce334e0b8201c50fb0aae59f2407ad27c9c9": {
+      "file": "apps/stock/test_stock_no_float_unit.py",
+      "lineno": 59,
+      "name": "test_no_float_used_for_money_values"
+    },
+    "22f0470eeb043bda53e4e8734f513b26fbd92ad13548c2664ae95d853cd114f6": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 79,
+      "name": "test_large_and_tiny_quantities"
+    },
+    "2d45b2b403e2a7317a58d84e34ecf0915e6da78a9a56f7c13ac9c74d66605b01": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 116,
+      "name": "test_after_sale_unchanged"
+    },
+    "2f07d52661a0a63ead0f8de69ae02dd9bc8ced104d6f95e4e15510ea4b65dac0": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 127,
+      "name": "test_failing_batch_saves_nothing_on_overflow"
+    },
+    "305836df9803f75a6ffcdcf4ff50724cedc29e420439a0330073333c32cf6370": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 106,
+      "name": "test_return_into_zero_stock_takes_incoming_cost"
+    },
+    "39bd24dab483e291a3bfdbf78f1420551b28ed9ae6adad2ae2502888f40dc70b": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 362,
+      "name": "test_realistic_sequence_row_equals_last_movement_and_ledger_matches"
+    },
+    "3bff04e4a95d77831903777824f18cff473d8ecd1b45b51f5c8023fa4a6e22bf": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 70,
+      "name": "test_purchase_updates_rows_and_last_buying_price"
+    },
+    "3e7a6bb6e2b8022da5db39996a3226d7f74caabf10c71fdd8d866fa012088c09": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 212,
+      "name": "test_sale_return_raises_average_and_leaves_last_buying_price"
+    },
+    "4161a6a8b6a6038b0838a4bbfabf05abb357e6a5ebe4aedbff386bc1d6a9e294": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 174,
+      "name": "test_adj_in_with_average_leaves_average_unchanged"
+    },
+    "4675b2a39cd19f8f49837a09d76b1c7c97565e38a912b9ab322dd132d0a3f311": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 89,
+      "name": "test_last_buying_price_changes_only_on_purchase"
+    },
+    "49ebf00f635b25ad7137c043055c5447c7da22eafd55a63986bd826107e55f86": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 234,
+      "name": "test_cancel_reversal_same_costing_as_sale_return"
+    },
+    "4e542e1022044a1f7013747a86dad1055d2abc9dc6d066e17ef1603d77f97e87": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 128,
+      "name": "test_after_sale_none_stays_none"
+    },
+    "4ecbe5f04ee0d76ed2fa21264506847336561e07a5625a0b06df6672a1437cc8": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 251,
+      "name": "test_purchase_return_with_unit_cost"
+    },
+    "5024838f9038bfa2e03f59fe4cd7c01be10b4312fa9089f56a31406fa4881d7d": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 102,
+      "name": "test_unit_cost_at_exact_max_accepted"
+    },
+    "574e367266e564690aa58a4b629ab5b14655364e57992a3b1f840026075683fc": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 99,
+      "name": "test_return_at_cost_snapshot_lowers_average"
+    },
+    "579614d53ac7dc055f39bba8b98b20f246e878e6005eb75b8b30c89dcd567230": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 148,
+      "name": "test_adj_in_requires_unit_cost_when_no_average"
+    },
+    "5822725e28dd8dabf52eeb1c9a3766d5f86365f73a8f09ede92a77b36fe2e4fe": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 132,
+      "name": "test_purchase_return_worked_example_value"
+    },
+    "5a185cc72fd4246b72a385d30048c83435cba20e605f4f05067e6c741b18b875": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 397,
+      "name": "test_recompute_from_ledger_matches_product_row"
+    },
+    "66dd6bcf00a058e4df3f390912cbc1f76809d823c0545bfece88c6ac7c9824bd": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 45,
+      "name": "test_purchase_into_negative_stock_takes_incoming_cost"
+    },
+    "6e52896106f63104f08bf1416086f12ac51ef1c1a46d218eeca78c210cbe67f1": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 130,
+      "name": "test_adj_in_refuses_unit_cost_when_average_exists"
+    },
+    "7624adb612fd04474fd532aa47603fcc658d565b8772ee494470e06ab4ec3a8f": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 124,
+      "name": "test_after_adjustment_out_unchanged"
+    },
+    "76348345e660e1d5b9df639dfe9fddf91e1f6261bc2772ec81bdc773c66c5a82": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 74,
+      "name": "test_rejects_float_unit_cost"
+    },
+    "8356f53c41b1cc2061de9cdc50dc2a0608a96256bca983783a1e87069414bca3": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 114,
+      "name": "test_opening_at_exact_max_values_accepted"
+    },
+    "8ae70529e14bfa62844dc8658e5f19f72d83d06daaa7dc9aa47f310a0e484ef1": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 175,
+      "name": "test_recoverable_gst_excluded_from_inventory_cost"
+    },
+    "9927edde3ae90ece6b418b093b94d66e6e5a2b64c465ec848d0b450915115807": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 138,
+      "name": "test_purchase_return_returning_everything_keeps_average"
+    },
+    "9d10151707486c835ef37f8d6f3f4fa936c67f2f6522d30efe0fd97f17cbef0e": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 152,
+      "name": "test_purchase_return_all_at_any_cost_keeps_average_no_error"
+    },
+    "a1be39878914be278ecdfb78622f6c15970ceb3bb3b398c410441715a9d7130d": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 201,
+      "name": "test_unit_cost_rejected_5_decimals_or_negative"
+    },
+    "a291e4980060d874872eb35ac14296e3be4e148fcb8616479832c5dbee664972": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 86,
+      "name": "test_after_return_identical_to_after_purchase"
+    },
+    "a2bff8404f04fd2cc52833f08e7e346740cc7cbcece7c2dc9b7c5fc77a07765c": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 63,
+      "name": "test_rounding_half_up_at_fifth_decimal"
+    },
+    "a52f80a8a9c97be2373e650f69b47c613de47e36e331d596f1c84b4997323fac": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 411,
+      "name": "test_verify_product_ledger_reports_mismatch_and_writes_nothing"
+    },
+    "a85a46befbff16a89a3718fd2638695209b5dae3155a342832535ae106e680c7": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 284,
+      "name": "test_insufficient_stock_on_purchase_return_larger_than_stock"
+    },
+    "af3ccfc76bb332a93b964f21fcb7314b9a347b20888ff683b6e700bfe4f430d2": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 50,
+      "name": "test_purchase_above_max_quantity_refused_writes_nothing"
+    },
+    "af69029301aba0825319ae6a510e79ade7a1d9e14bd748536992f4d222af0991": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 41,
+      "name": "test_purchase_into_zero_stock_takes_incoming_cost"
+    },
+    "bd36fea4bc28b05e879552fdd739a0edf14a8bd6b48e37248b5543f212d828cd": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 319,
+      "name": "test_failing_batch_saves_nothing_and_average_unchanged"
+    },
+    "c7fe3f29260e36be89abfc46671e43837fc6094d9a11cdfd490ab030dca9e707": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 117,
+      "name": "test_adj_in_requires_reason"
+    },
+    "d84242bc454e73416d342e519545351a34ec365e698d9eaede509444f614df19": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 68,
+      "name": "test_unit_cost_above_max_refused_writes_nothing"
+    },
+    "de4f74fd2f3fd5344858e51e6b534d839edb4d3199d03ad62ffb8408f3fb1aca": {
+      "file": "apps/stock/test_costing_limits_db.py",
+      "lineno": 90,
+      "name": "test_purchase_to_exact_max_quantity_accepted"
+    },
+    "e612a81b5b13db4488e14666ef6a68313f7f7fb66943c053f8494d41050153d0": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 183,
+      "name": "test_random_sequences_invariants"
+    },
+    "eca6d49d3afabf39d71ffd58a7032ba78e9e7b7a77ae76522ad4b91b7c845261": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 49,
+      "name": "test_existing_stock_without_cost_raises"
+    },
+    "f28e09ff5640136332eafadb6866dd9c1445e854ecbed63cbdf287bfe2292d0d": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 110,
+      "name": "test_return_existing_stock_without_cost_raises"
+    },
+    "f368054d326ec7fbe4662db464bc9118bdf7cea26008cab91dde99bc6cd06fad": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 300,
+      "name": "test_batch_two_purchases_sees_running_average"
+    },
+    "f3ddf66f63e2058d4f4d8b1fc984ba4761eff9929f51bcca857f6cdf8b0f995a": {
+      "file": "apps/stock/test_costing_unit.py",
+      "lineno": 158,
+      "name": "test_purchase_return_into_zero_stock_keeps_none_average"
+    },
+    "fdbaff286b1a43970be9af2cf5ac89cf8782f293c41c4b02137ec0db4908f603": {
+      "file": "apps/stock/test_costing_db.py",
+      "lineno": 343,
+      "name": "test_purchase_into_negative_stock_takes_incoming_cost"
+    }
+  },
+  "total": 661
+}

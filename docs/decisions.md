@@ -46,3 +46,8 @@ Record every approved change to the blueprint here (date, section, decision, rea
 - 2026-11-27: only PURCHASE sets last_buying_price; purchase into zero or negative stock takes the incoming cost; purchase return is provisional (valuation pending accountant approval 13.14) and rejects a negative remaining stock value.
 - 2026-11-27: CostingNotImplementedError exception removed (nothing uses it after T-302).
 - 2026-11-27: New read-only apps/stock/selectors.py with recompute_from_ledger() and verify_product_ledger(); no schema, OpenAPI, API or serializer change.
+
+
+- 2026-11-18: T-TEST-01 split the legacy test files into test_<feature>_<kind>.py with one kind marker per file (move-only), verified by backend/tools/test_reorg_check.py (same test names and AST hashes; one documented expected change: the self-scan exclusion in TestNoGstOrHsnInStockApp).
+- 2026-11-18: backend/conftest.py fails the run if any test lacks exactly one kind marker; pytest.ini testpaths now includes "acceptance" (relative to backend/).
+- 2026-11-18: Gate 2 acceptance tests were never created; they will be written together with the Gate 3 acceptance tests at the end of Phase 3.

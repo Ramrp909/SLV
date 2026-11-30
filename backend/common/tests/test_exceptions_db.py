@@ -1,5 +1,3 @@
-"""Tests for exceptions.py - standard error format."""
-
 import pytest
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.test import TestCase
@@ -20,7 +18,7 @@ from rest_framework.test import APIRequestFactory
 from common.exceptions import custom_exception_handler
 from common.money import D
 
-pytestmark = pytest.mark.unit
+pytestmark = pytest.mark.db
 
 
 class TestCustomExceptionHandler(TestCase):

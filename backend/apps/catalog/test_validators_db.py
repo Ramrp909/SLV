@@ -3,7 +3,7 @@ from common.validators import validate_gstin, validate_phone
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-pytestmark = pytest.mark.unit
+pytestmark = pytest.mark.db
 
 
 class TestValidators(TestCase):

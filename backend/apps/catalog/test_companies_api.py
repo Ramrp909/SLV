@@ -11,11 +11,6 @@ from rest_framework.test import APIClient
 from apps.catalog.models import Company
 from apps.core.models import AuditLog
 
-pytestmark = pytest.mark.api
-
-
-User = get_user_model()
-
 LIST_URL = "/api/v1/companies/"
 
 
@@ -36,6 +31,11 @@ def _company_payload(name="Berger", phone="+91 98765 43210", gstin="06AAAPC0000Q
         "is_local": False,
         "is_active": True,
     }
+
+
+User = get_user_model()
+
+pytestmark = pytest.mark.api
 
 
 class TestCompanyCreate(TestCase):

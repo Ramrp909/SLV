@@ -57,6 +57,18 @@ def pytest_collection_modifyitems(config, items):
         )
 
 
+@pytest.fixture(autouse=True)
+def _enforce_unit_no_database(request, django_db_blocker):
+    """Block database access for tests carrying the ``unit`` marker so they
+    fail loudly if they touch the database -- including unittest.TestCase or
+    SimpleTestCase subclasses, which pytest-django does not gate by itself."""
+    if request.node.get_closest_marker("unit"):
+        with django_db_blocker.block():
+            yield
+    else:
+        yield
+
+
 OWNER_USERNAME = "test_owner"
 ACCEPTANCE_OWNER_USERNAME = "acceptance_owner"
 

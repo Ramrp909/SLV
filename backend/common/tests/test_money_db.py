@@ -1,5 +1,3 @@
-"""Tests for money.py utilities."""
-
 from decimal import Decimal
 
 import pytest
@@ -7,7 +5,7 @@ from django.test import TestCase
 
 from common.money import D, q2, q3, q4, safe_sum
 
-pytestmark = pytest.mark.unit
+pytestmark = pytest.mark.db
 
 
 class TestD(TestCase):

@@ -10,9 +10,11 @@ from decimal import Decimal
 import pytest
 from common.errors import INSUFFICIENT_STOCK, VALIDATION_ERROR
 from django.db import connection, transaction
+from django.test import TestCase
 from testsupport.factories import give_opening_stock, make_product
 
 from apps.core.models import AppSettings
+from apps.stock.costing import opening_average, outflow_unit_cost
 from apps.stock.exceptions import StockError
 from apps.stock.models import MovementType, StockMovement
 from apps.stock.selectors import recompute_from_ledger, verify_product_ledger
@@ -424,3 +426,17 @@ def test_verify_product_ledger_reports_mismatch_and_writes_nothing():
     assert result.expected_avg == Decimal("100.0000")
     # writes nothing
     assert StockMovement.objects.count() == before
+
+
+class TestCosting(TestCase):
+    """Pure costing helpers (costing.py)."""
+
+    def test_outflow_unit_cost_is_average_before(self):
+        self.assertEqual(outflow_unit_cost(Decimal("350.0000")), Decimal("350.0000"))
+
+        self.assertIsNone(outflow_unit_cost(None))
+
+    def test_opening_average_quantises_to_4_dp(self):
+        self.assertEqual(opening_average(Decimal("100.00005")), Decimal("100.0001"))
+
+        self.assertEqual(opening_average(Decimal("100")), Decimal("100.0000"))

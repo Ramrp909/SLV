@@ -98,3 +98,40 @@ an update path must pass explicit `update_fields`. Never write those fields
 anywhere else, in code or tests, except by creating fixtures through
 `StockService` or, where a test simulates stock history without the engine,
 with a queryset update and a comment.
+
+## Kind definitions (T-TEST-01b)
+
+- **unit**: needs no database and passes with the database server stopped. Enforced by
+  `backend/conftest.py`, which blocks database access for every test carrying the
+  `unit` marker (including `unittest.TestCase`/`SimpleTestCase`). Unit tests must pass
+  with the database stopped and are checked by this conftest fixture.
+- **db**: needs the database but no HTTP client and no threads. A `TransactionTestCase`
+  without threads is `db`.
+- **api**: calls URLs through a Django test client, `APIClient`, or the
+  `api_client`/`auth_client` fixtures.
+- **concurrency**: starts threads (`threading`, `concurrent.futures`, `Barrier`/`Event`
+  across threads) or deliberately holds database locks across two connections.
+- **acceptance**: cross-app gate tests in `backend/acceptance/`.
+
+A file contains classes of one kind only; a class is never split.
+
+## Test map
+
+`docs/test-map.md` lists every test file under `apps/` and `common/` with its kind,
+feature, classes, tests and lines. Regenerate it with:
+
+```
+python tools/test_map.py
+```
+
+## Reorganisation checker
+
+`backend/tools/test_reorg_check.py` is only for move-only reorganisations. Take a fresh
+baseline first (`baseline` mode) because new tests change the count, then `verify` must
+report zero missing and exit 0.
+
+## File size limit
+
+Every test file must be under 600 lines (measured with `wc -l`). Split larger files by
+class groups; a class is never split.
+

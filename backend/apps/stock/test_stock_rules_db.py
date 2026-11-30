@@ -1,6 +1,5 @@
 import ast
 from dataclasses import MISSING
-from decimal import Decimal
 from pathlib import Path
 from re import compile as re_compile
 
@@ -8,22 +7,9 @@ import pytest
 from django.test import TestCase
 from testsupport.legacy_stock import OPENING, _product
 
-from apps.stock.costing import opening_average, outflow_unit_cost
 from apps.stock.models import StockMovement
 
-pytestmark = pytest.mark.unit
-
-
-class TestCosting(TestCase):
-    """Pure costing helpers (costing.py)."""
-
-    def test_outflow_unit_cost_is_average_before(self):
-        self.assertEqual(outflow_unit_cost(Decimal("350.0000")), Decimal("350.0000"))
-        self.assertIsNone(outflow_unit_cost(None))
-
-    def test_opening_average_quantises_to_4_dp(self):
-        self.assertEqual(opening_average(Decimal("100.00005")), Decimal("100.0001"))
-        self.assertEqual(opening_average(Decimal("100")), Decimal("100.0000"))
+pytestmark = pytest.mark.db
 
 
 class TestStockFieldWriteScan(TestCase):
@@ -511,7 +497,7 @@ class TestNoGstOrHsnInStockApp(TestCase):
         bad_re = re_compile(r"gst_rate|hsn_code|IGST|CGST|SGST")
         violations = []
         for path in sorted((backend_dir / "apps" / "stock").glob("*.py")):
-            if path.name == "test_stock_costing_unit.py":
+            if path.name == Path(__file__).name:
                 continue
             text = path.read_text(encoding="utf-8")
             for match in bad_re.finditer(text):

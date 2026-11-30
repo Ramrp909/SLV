@@ -1,5 +1,3 @@
-"""OpenAPI schema, handler500 and route coverage tests."""
-
 import json
 import re
 from io import StringIO
@@ -16,34 +14,6 @@ from common.errors import INTERNAL_ERROR
 from config.urls import api_500_view
 
 pytestmark = pytest.mark.db
-
-
-OPENAPI_PATH = settings.BASE_DIR.parent / "docs" / "openapi.json"
-
-
-def _collect_routes(patterns, prefix=""):
-    """Recursively collect every route string from a URLConf."""
-    routes = []
-    for pattern in patterns:
-        route = getattr(pattern.pattern, "_route", None)
-        if route is None:
-            continue
-        full = prefix + route
-        if isinstance(pattern, URLResolver):
-            routes.extend(_collect_routes(pattern.url_patterns, full))
-        elif isinstance(pattern, URLPattern):
-            routes.append(full)
-    return routes
-
-
-def _route_to_openapi_path(route):
-    """Convert a Django route like 'api/v1/x/<int:pk>/' to '/api/v1/x/{}/'."""
-    return "/" + re.sub(r"<[^>]*>", "{}", route)
-
-
-def _normalize_path(path):
-    """Normalize path parameters so {pk} and {id} compare equal."""
-    return re.sub(r"\{[^}]*\}", "{}", path)
 
 
 class TestHandler500(TestCase):
@@ -114,3 +84,40 @@ class TestRouteCoverage(TestCase):
         out = StringIO()
         call_command("spectacular", "--validate", "--fail-on-warn", stdout=out)
         self.assertIn("openapi", out.getvalue())
+
+
+def _collect_routes(patterns, prefix=""):
+    """Recursively collect every route string from a URLConf."""
+
+    routes = []
+
+    for pattern in patterns:
+        route = getattr(pattern.pattern, "_route", None)
+
+        if route is None:
+            continue
+
+        full = prefix + route
+
+        if isinstance(pattern, URLResolver):
+            routes.extend(_collect_routes(pattern.url_patterns, full))
+
+        elif isinstance(pattern, URLPattern):
+            routes.append(full)
+
+    return routes
+
+
+def _route_to_openapi_path(route):
+    """Convert a Django route like 'api/v1/x/<int:pk>/' to '/api/v1/x/{}/'."""
+
+    return "/" + re.sub(r"<[^>]*>", "{}", route)
+
+
+OPENAPI_PATH = settings.BASE_DIR.parent / "docs" / "openapi.json"
+
+
+def _normalize_path(path):
+    """Normalize path parameters so {pk} and {id} compare equal."""
+
+    return re.sub(r"\{[^}]*\}", "{}", path)

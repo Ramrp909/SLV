@@ -604,9 +604,9 @@
   "expected_changes": {
     "TestNoGstOrHsnInStockApp": {
       "kind": "class",
-      "new_hash": "763bec8c8b8c0100af118ee3f5b1db371919f7b0a1362c313136437250e3788e",
-      "old_hash": "23585a204c8aac94778e67e4fb4b3e5d0b292c31dd74ff1662171985deb39ec7",
-      "reason": "the self-scan excluded the deleted file name test_stock_service.py; now excludes test_stock_costing_unit.py"
+      "new_hash": "6b601ec773bf19ccd428b22dbeba41bcffed528b8115a3abf08348dee73e4061",
+      "old_hash": "763bec8c8b8c0100af118ee3f5b1db371919f7b0a1362c313136437250e3788e",
+      "reason": "self-scan excluded the deleted file name test_stock_costing_unit.py; now uses Path(__file__).name so it survives renames"
     }
   },
   "helpers": {

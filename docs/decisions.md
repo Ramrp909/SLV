@@ -64,3 +64,10 @@ Record every approved change to the blueprint here (date, section, decision, rea
  - 2026-11-30: Opening stock needs no price, GST rate or HSN and is allowed for inactive products.
 
  - Edit existing files with apply_diff only (small, surgical edits). Use write_to_file only for NEW files; never rewrite an existing file with it. Run backend/tools/check_all.ps1 before reporting and paste its full output.
+
+## Phase 3 (T-303)
+- 2026-12-01: Stock adjustments use reason codes (OUT: DAMAGE, LEAKAGE, OPENED_PACK, CORRECTION, OTHER; IN: FOUND, CORRECTION, OTHER) with an optional note (required for OTHER); the movement reason text is the code or "CODE: note".
+- 2026-12-01: ADJ_IN valuation is decided by StockService: unit_cost refused when an average exists, required when none exists.
+- 2026-12-01: GET /api/v1/stock/movements/ is read-only, ordered by id (posting order) by default, with filters for product, company, type, direction, reference and date range.
+- 2026-12-01: API-level last-unit concurrency tests added; T-304 is covered by T-301, T-302 and T-303 tests.
+- 2026-12-02: Decimal text for stock endpoints is validated against a strict plain-decimal pattern before parsing (no NaN, Infinity, exponent, sign or non-ASCII digits); the movement reason text is built by one function (apps/stock/adjustment_rules.py).

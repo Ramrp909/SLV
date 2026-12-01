@@ -275,3 +275,39 @@ def test_no_movement_or_audit_after_rejected_request(api_client):
     _post(api_client, body, key)
     assert StockMovement.objects.count() == movements_before
     assert AuditLog.objects.filter(action="stock.opening_recorded").count() == audits_before
+
+
+@pytest.mark.parametrize(
+    "bad_qty", ["NaN", "Infinity", "-Infinity", "1e3", "1E-5", "+5", "٣", "10000000"]
+)
+def test_opening_quantity_hardening_rejected(api_client, bad_qty):
+    product = make_product(product_code="API-J-1")
+    movements_before = StockMovement.objects.count()
+    audits_before = AuditLog.objects.filter(action="stock.opening_recorded").count()
+    body = _valid_body(product)
+    body["quantity"] = bad_qty
+    key = "c1111111-c111-c111-c111-c11111111111"
+    response = _post(api_client, body, key)
+    assert response.status_code == status.HTTP_400_BAD_REQUEST, response.content
+    assert response.json()["code"] == "VALIDATION_ERROR"
+    assert "quantity" in response.json()["fields"]
+    assert StockMovement.objects.count() == movements_before
+    assert AuditLog.objects.filter(action="stock.opening_recorded").count() == audits_before
+
+
+@pytest.mark.parametrize(
+    "bad_cost", ["NaN", "Infinity", "-Infinity", "1e3", "1E-5", "+5", "٣", "10000000000"]
+)
+def test_opening_unit_cost_hardening_rejected(api_client, bad_cost):
+    product = make_product(product_code="API-J-2")
+    movements_before = StockMovement.objects.count()
+    audits_before = AuditLog.objects.filter(action="stock.opening_recorded").count()
+    body = _valid_body(product)
+    body["unit_cost"] = bad_cost
+    key = "c2222222-c222-c222-c222-c22222222222"
+    response = _post(api_client, body, key)
+    assert response.status_code == status.HTTP_400_BAD_REQUEST, response.content
+    assert response.json()["code"] == "VALIDATION_ERROR"
+    assert "unit_cost" in response.json()["fields"]
+    assert StockMovement.objects.count() == movements_before
+    assert AuditLog.objects.filter(action="stock.opening_recorded").count() == audits_before

@@ -2337,6 +2337,389 @@
         }
       }
     },
+    "/api/v1/stock/adjustments/": {
+      "get": {
+        "operationId": "stock_adjustments_retrieve",
+        "description": "POST /api/v1/stock/adjustments/ - record a stock adjustment (idempotent).",
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdjustmentRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "stock_adjustments_create",
+        "description": "Record an ADJ_IN or ADJ_OUT stock movement for a product.",
+        "summary": "Record a stock adjustment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Idempotency key (UUID). Required for create endpoints. Same key with same payload returns cached response. Same key with different payload returns 409.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Adjustment recorded"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "409": {
+            "description": "Conflict - insufficient stock, stock not tracked, or idempotency key reused"
+          }
+        }
+      },
+      "put": {
+        "operationId": "stock_adjustments_update",
+        "description": "POST /api/v1/stock/adjustments/ - record a stock adjustment (idempotent).",
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AdjustmentRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdjustmentRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "stock_adjustments_partial_update",
+        "description": "POST /api/v1/stock/adjustments/ - record a stock adjustment (idempotent).",
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedAdjustmentRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedAdjustmentRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedAdjustmentRequestRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdjustmentRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "stock_adjustments_destroy",
+        "description": "POST /api/v1/stock/adjustments/ - record a stock adjustment (idempotent).",
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/stock/movements/": {
+      "get": {
+        "operationId": "stockMovementsList",
+        "description": "Paginated list of stock movements. Filters: product, product_code, company, movement_type, direction, reference_type, reference_id, date_from, date_to. Ordering: id, movement_date, created_at, quantity.",
+        "summary": "List stock movements",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "company",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Filter by company id"
+          },
+          {
+            "in": "query",
+            "name": "date_from",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter movement_date on or after (ISO date)"
+          },
+          {
+            "in": "query",
+            "name": "date_to",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter movement_date on or before (ISO date)"
+          },
+          {
+            "in": "query",
+            "name": "direction",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by direction: in or out"
+          },
+          {
+            "in": "query",
+            "name": "movement_type",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by movement type"
+          },
+          {
+            "in": "query",
+            "name": "ordering",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ordering field (prefix '-' for descending)"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page number"
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page size (max 100)"
+          },
+          {
+            "in": "query",
+            "name": "product",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Filter by product id"
+          },
+          {
+            "in": "query",
+            "name": "product_code",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by product code (case-insensitive exact)"
+          },
+          {
+            "in": "query",
+            "name": "reference_id",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by reference id"
+          },
+          {
+            "in": "query",
+            "name": "reference_type",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by reference type"
+          }
+        ],
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedMovementList"
+                }
+              }
+            },
+            "description": "Paginated list of movements"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        }
+      }
+    },
+    "/api/v1/stock/movements/{id}/": {
+      "get": {
+        "operationId": "stockMovementsRetrieve",
+        "description": "GET /api/v1/stock/movements/{id}/ - single movement detail.",
+        "summary": "Get a stock movement",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Movement"
+                }
+              }
+            },
+            "description": "Movement detail"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Movement not found"
+          }
+        }
+      }
+    },
     "/api/v1/stock/opening/": {
       "get": {
         "operationId": "stock_opening_retrieve",
@@ -2547,6 +2930,80 @@
   },
   "components": {
     "schemas": {
+      "AdjustmentRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/adjustments/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "reason_code": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "unit_cost": {
+            "type": "string"
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "direction",
+          "product",
+          "quantity",
+          "reason_code"
+        ]
+      },
+      "AdjustmentRequestRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/adjustments/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "unit_cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "direction",
+          "product",
+          "quantity",
+          "reason_code"
+        ]
+      },
       "AppSettings": {
         "type": "object",
         "description": "Serializer for AppSettings - single row settings.",
@@ -3156,6 +3613,90 @@
           "username"
         ]
       },
+      "Movement": {
+        "type": "object",
+        "description": "Read-only representation of a StockMovement. Decimals rendered as strings.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "product": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "product_code": {
+            "type": "string",
+            "readOnly": true
+          },
+          "display_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "movement_type": {
+            "type": "string",
+            "readOnly": true
+          },
+          "quantity": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "unit_cost": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "qty_after": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "avg_cost_after": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "reference_type": {
+            "type": "string",
+            "readOnly": true
+          },
+          "reference_id": {
+            "type": "string",
+            "readOnly": true
+          },
+          "reason": {
+            "type": "string",
+            "readOnly": true
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "avg_cost_after",
+          "created_at",
+          "display_name",
+          "id",
+          "movement_date",
+          "movement_type",
+          "product",
+          "product_code",
+          "qty_after",
+          "quantity",
+          "reason",
+          "reference_id",
+          "reference_type",
+          "unit_cost"
+        ]
+      },
       "OpeningRequest": {
         "type": "object",
         "description": "Request validator for POST /api/v1/stock/opening/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
@@ -3281,6 +3822,37 @@
           }
         }
       },
+      "PaginatedMovementList": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Movement"
+            }
+          }
+        }
+      },
       "PaginatedProductList": {
         "type": "object",
         "required": [
@@ -3340,6 +3912,39 @@
             "items": {
               "$ref": "#/components/schemas/ReadinessItem"
             }
+          }
+        }
+      },
+      "PatchedAdjustmentRequestRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/adjustments/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "direction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "unit_cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
           }
         }
       },

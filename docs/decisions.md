@@ -51,3 +51,16 @@ Record every approved change to the blueprint here (date, section, decision, rea
 - 2026-11-18: T-TEST-01 split the legacy test files into test_<feature>_<kind>.py with one kind marker per file (move-only), verified by backend/tools/test_reorg_check.py (same test names and AST hashes; one documented expected change: the self-scan exclusion in TestNoGstOrHsnInStockApp).
 - 2026-11-18: backend/conftest.py fails the run if any test lacks exactly one kind marker; pytest.ini testpaths now includes "acceptance" (relative to backend/).
 - 2026-11-18: Gate 2 acceptance tests were never created; they will be written together with the Gate 3 acceptance tests at the end of Phase 3.
+
+- 2026-11-18: T-TEST-01b regrouped tests by feature; kinds are honest: unit means the test passes with the database stopped (enforced by conftest), concurrency means threads or locks across connections, db and api as defined in docs/testing-standard.md.
+- 2026-11-18: Run git add -A from the project root; git add . inside backend/ misses AGENTS.md and docs/.
+- 2026-11-18: Follow-ups: T-TEST-01c (move the helpers that test_catalog_company_list_api.py imports from test_catalog_readiness_api.py into backend/testsupport; move apps/core/test_urls.py out of the production package); T-TEST-02 (optional): convert the pure TestCase classes (money, costing helpers, validators, exceptions, pagination) to plain functions for a real fast unit tier.
+
+- Edit existing files with apply_diff only (small, surgical edits). Use write_to_file only for NEW files; never rewrite an existing file with it.
+
+ - 2026-11-30: Stock POST endpoints require an Idempotency-Key; quantities and unit costs are accepted as JSON strings only.
+ - 2026-11-30: Stock API movement_date is optional (default today, Asia/Kolkata), future dates are rejected (FUTURE_DATE_NOT_ALLOWED), back-dating is allowed and never reorders the ledger.
+ - 2026-11-30: INSUFFICIENT_STOCK, STOCK_NOT_TRACKED and OPENING_NOT_ALLOWED return HTTP 409.
+ - 2026-11-30: Opening stock needs no price, GST rate or HSN and is allowed for inactive products.
+
+ - Edit existing files with apply_diff only (small, surgical edits). Use write_to_file only for NEW files; never rewrite an existing file with it. Run backend/tools/check_all.ps1 before reporting and paste its full output.

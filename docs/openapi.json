@@ -2336,6 +2336,213 @@
           }
         }
       }
+    },
+    "/api/v1/stock/opening/": {
+      "get": {
+        "operationId": "stock_opening_retrieve",
+        "description": "Record the opening stock for a product that has no stock history.",
+        "summary": "Record opening stock",
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpeningRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "post": {
+        "operationId": "stock_opening_create",
+        "description": "Record the opening stock for a product that has no stock history.",
+        "summary": "Record opening stock",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Idempotency key (UUID). Required for create endpoints. Same key with same payload returns cached response. Same key with different payload returns 409.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Opening stock recorded"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "409": {
+            "description": "Conflict - opening not allowed or idempotency key reused"
+          }
+        }
+      },
+      "put": {
+        "operationId": "stock_opening_update",
+        "description": "Record the opening stock for a product that has no stock history.",
+        "summary": "Record opening stock",
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/OpeningRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpeningRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "stock_opening_partial_update",
+        "description": "Record the opening stock for a product that has no stock history.",
+        "summary": "Record opening stock",
+        "tags": [
+          "stock"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedOpeningRequestRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedOpeningRequestRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedOpeningRequestRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpeningRequest"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "stock_opening_destroy",
+        "description": "Record the opening stock for a product that has no stock history.",
+        "summary": "Record opening stock",
+        "tags": [
+          "stock"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2949,6 +3156,56 @@
           "username"
         ]
       },
+      "OpeningRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/opening/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "string"
+          },
+          "unit_cost": {
+            "type": "string"
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "product",
+          "quantity",
+          "unit_cost"
+        ]
+      },
+      "OpeningRequestRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/opening/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "product",
+          "quantity",
+          "unit_cost"
+        ]
+      },
       "PackUnitEnum": {
         "enum": [
           "LTR",
@@ -3118,6 +3375,27 @@
           },
           "is_active": {
             "type": "boolean"
+          }
+        }
+      },
+      "PatchedOpeningRequestRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/stock/opening/.\n\nQuantities and unit costs are accepted as JSON strings only - a JSON\nnumber is rejected with a clear message so no float ever enters the\nstock engine.",
+        "properties": {
+          "product": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_cost": {
+            "type": "string",
+            "minLength": 1
+          },
+          "movement_date": {
+            "type": "string",
+            "format": "date"
           }
         }
       },

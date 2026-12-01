@@ -42,7 +42,9 @@ class OpeningView(APIView):
             201: OpenApiResponse(description="Opening stock recorded"),
             400: OpenApiResponse(description="Validation error"),
             401: OpenApiResponse(description="Unauthenticated"),
-            409: OpenApiResponse(description="Conflict - opening not allowed or idempotency key reused"),
+            409: OpenApiResponse(
+                description="Conflict - opening not allowed or idempotency key reused"
+            ),
         },
         parameters=[IDEMPOTENCY_KEY_PARAMETER],
     )
@@ -81,4 +83,3 @@ class OpeningView(APIView):
 
     def delete(self, request):
         return _method_not_allowed("DELETE not allowed; use POST to record opening stock")
-

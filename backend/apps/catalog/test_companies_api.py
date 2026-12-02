@@ -87,7 +87,7 @@ class TestCompanyCreate(TestCase):
         self.client.post(LIST_URL, {"name": "Berger"}, format="json")
         response = self.client.post(LIST_URL, {"name": "berger"}, format="json")
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertEqual(response.json()["code"], "VALIDATION_ERROR")
+        self.assertEqual(response.json()["code"], "DUPLICATE_COMPANY_NAME")
 
     def test_duplicate_name_differing_by_spaces_rejected(self):
         self.client.post(LIST_URL, {"name": "Berger"}, format="json")

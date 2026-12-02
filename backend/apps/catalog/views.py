@@ -1,6 +1,7 @@
 """Views for catalog app: Company and Product."""
 
 from common.errors import (
+    DUPLICATE_COMPANY_NAME,
     DUPLICATE_PRODUCT_CODE,
     GST_RATE_NOT_APPROVED,
     METHOD_NOT_ALLOWED,
@@ -343,31 +344,34 @@ def _method_not_allowed(message):
     )
 
 
+# Business-level error codes that field validators intentionally set and that
+# the API should echo back to the client. DRF built-in codes (max_length,
+# unique, required, blank, null, invalid, ...) are not business codes and fall
+# back to VALIDATION_ERROR.
+_BUSINESS_ERROR_CODES = frozenset(
+    {
+        DUPLICATE_COMPANY_NAME,
+        DUPLICATE_PRODUCT_CODE,
+        GST_RATE_NOT_APPROVED,
+        PACK_CHANGE_NOT_ALLOWED,
+    }
+)
+
+
 def _validation_response(errors):
     fields = {}
-    specific_code = None
     for field, errors_list in errors.items():
         first = errors_list[0] if isinstance(errors_list, list) else errors_list
         fields[field] = first if isinstance(first, str) else str(first)
-        # Preserve business-level error codes set by field validators
-        # (e.g. DUPLICATE_COMPANY_NAME, GST_RATE_NOT_APPROVED). DRF's default
-        # built-in codes are not business codes and fall back to VALIDATION_ERROR.
-        if (
-            hasattr(first, "code")
-            and first.code
-            and first.code
-            not in (
-                "required",
-                "blank",
-                "null",
-                "invalid",
-                "unique",
-            )
-        ):
-            specific_code = first.code
-    code = specific_code or VALIDATION_ERROR
-    if list(fields.keys()) == ["gst_rate"]:
-        code = GST_RATE_NOT_APPROVED
+    # Only promote to a specific business code when there is a single field
+    # error carrying an explicit business code. Multi-field errors and DRF
+    # built-in codes keep the generic VALIDATION_ERROR.
+    code = VALIDATION_ERROR
+    if len(fields) == 1:
+        for errors_list in errors.values():
+            first = errors_list[0] if isinstance(errors_list, list) else errors_list
+            if hasattr(first, "code") and first.code in _BUSINESS_ERROR_CODES:
+                code = first.code
     return Response(
         {"code": code, "message": "Validation failed", "fields": fields},
         status=status.HTTP_400_BAD_REQUEST,

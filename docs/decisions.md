@@ -71,3 +71,4 @@ Record every approved change to the blueprint here (date, section, decision, rea
 - 2026-12-01: GET /api/v1/stock/movements/ is read-only, ordered by id (posting order) by default, with filters for product, company, type, direction, reference and date range.
 - 2026-12-01: API-level last-unit concurrency tests added; T-304 is covered by T-301, T-302 and T-303 tests.
 - 2026-12-02: Decimal text for stock endpoints is validated against a strict plain-decimal pattern before parsing (no NaN, Infinity, exponent, sign or non-ASCII digits); the movement reason text is built by one function (apps/stock/adjustment_rules.py).
+- 2026-12-03: Gate 2 and Gate 3 acceptance tests live in backend/acceptance (marker acceptance) and prove the gate points through the API against the test database; the weighted-average example uses StockService until the purchases API exists (Phase 4).

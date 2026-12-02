@@ -163,8 +163,19 @@ class CompanyListCreateView(APIView):
     )
     def post(self, request):
         serializer = CompanySerializer(data=request.data, context={"request": request})
-        serializer.is_valid(raise_exception=True)
-        instance = CompanyService.create_company(serializer, request)
+        try:
+            valid = serializer.is_valid()
+        except PackChangeNotAllowedError as exc:
+            return _pack_change_response(exc.field)
+        if not valid:
+            return _validation_response(serializer.errors)
+        try:
+            with transaction.atomic():
+                instance = CompanyService.create_company(serializer, request)
+        except IntegrityError:
+            return _duplicate_response()
+        except DjangoValidationError as exc:
+            return _django_validation_response(exc)
         return Response(
             CompanySerializer(instance, context={"request": request}).data,
             status=status.HTTP_201_CREATED,
@@ -334,9 +345,27 @@ def _method_not_allowed(message):
 
 def _validation_response(errors):
     fields = {}
+    specific_code = None
     for field, errors_list in errors.items():
-        fields[field] = errors_list[0] if isinstance(errors_list, list) else str(errors_list)
-    code = VALIDATION_ERROR
+        first = errors_list[0] if isinstance(errors_list, list) else errors_list
+        fields[field] = first if isinstance(first, str) else str(first)
+        # Preserve business-level error codes set by field validators
+        # (e.g. DUPLICATE_COMPANY_NAME, GST_RATE_NOT_APPROVED). DRF's default
+        # built-in codes are not business codes and fall back to VALIDATION_ERROR.
+        if (
+            hasattr(first, "code")
+            and first.code
+            and first.code
+            not in (
+                "required",
+                "blank",
+                "null",
+                "invalid",
+                "unique",
+            )
+        ):
+            specific_code = first.code
+    code = specific_code or VALIDATION_ERROR
     if list(fields.keys()) == ["gst_rate"]:
         code = GST_RATE_NOT_APPROVED
     return Response(

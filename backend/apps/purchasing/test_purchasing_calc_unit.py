@@ -132,16 +132,41 @@ def test_mixed_rates_totals():
 
 def test_purchase_totals_empty():
     totals = purchase_totals([])
-    assert totals.taxable_value == Decimal("0.00")
-    assert totals.gst_amount == Decimal("0.00")
+    for field in (
+        "taxable_value",
+        "gst_amount",
+        "cgst",
+        "sgst",
+        "igst",
+        "recoverable_gst",
+        "non_recoverable_gst",
+        "inventory_cost_total",
+        "inventory_cost_per_unit",
+        "line_total",
+    ):
+        value = getattr(totals, field)
+        assert value == Decimal("0.00"), field
+        assert value.as_tuple().exponent == -2, field
+
+
+def test_purchase_totals_igst_lines():
+    # Different-state lines: IGST carries the full GST, CGST/SGST are zero.
+    lines = [
+        _line(10, 300, 18, itc_eligible=True, same_state=False),
+        _line(2, 700, 5, itc_eligible=False, same_state=False),
+    ]
+    totals = purchase_totals(lines)
+    assert totals.taxable_value == Decimal("4400.00")
+    assert totals.gst_amount == Decimal("610.00")
     assert totals.cgst == Decimal("0.00")
     assert totals.sgst == Decimal("0.00")
-    assert totals.igst == Decimal("0.00")
-    assert totals.recoverable_gst == Decimal("0.00")
-    assert totals.non_recoverable_gst == Decimal("0.00")
-    assert totals.inventory_cost_total == Decimal("0.00")
+    assert totals.igst == Decimal("610.00")
+    assert totals.recoverable_gst == Decimal("540.00")
+    assert totals.non_recoverable_gst == Decimal("70.00")
+    assert totals.inventory_cost_total == Decimal("4470.00")
     assert totals.inventory_cost_per_unit == Decimal("0.00")
-    assert totals.line_total == Decimal("0.00")
+    assert totals.inventory_cost_per_unit.as_tuple().exponent == -2
+    assert totals.line_total == Decimal("5010.00")
 
 
 def test_unapproved_rate_raises_centralized_code():
@@ -261,3 +286,14 @@ def test_fractional_quantity_non_recoverable_cost():
     assert result.inventory_cost_total == Decimal("590.00")
     assert result.inventory_cost_per_unit == Decimal("236.0000")
     assert result.line_total == Decimal("590.00")
+
+
+def test_fractional_quantity_q4_rounding_non_terminating_division():
+    # 3 units; inventory_cost_total 100.01 / 3 = 33.33666... -> q4 rounds up to 33.3367.
+    result = purchase_line(Decimal("3"), Decimal("33.3367"), Decimal("18"), True, True, APPROVED)
+    assert result.taxable_value == Decimal("100.01")
+    assert result.gst_amount == Decimal("18.00")
+    assert result.inventory_cost_total == Decimal("100.01")
+    assert result.inventory_cost_per_unit == Decimal("33.3367")
+    assert result.inventory_cost_per_unit.as_tuple().exponent == -4
+    assert result.line_total == Decimal("118.01")

@@ -150,14 +150,14 @@ def purchase_totals(lines: list[PurchaseLineResult]) -> PurchaseLineResult:
     returned as zero.
     """
     return PurchaseLineResult(
-        taxable_value=safe_sum(line.taxable_value for line in lines),
-        gst_amount=safe_sum(line.gst_amount for line in lines),
-        cgst=safe_sum(line.cgst for line in lines),
-        sgst=safe_sum(line.sgst for line in lines),
-        igst=safe_sum(line.igst for line in lines),
-        recoverable_gst=safe_sum(line.recoverable_gst for line in lines),
-        non_recoverable_gst=safe_sum(line.non_recoverable_gst for line in lines),
-        inventory_cost_total=safe_sum(line.inventory_cost_total for line in lines),
+        taxable_value=q2(safe_sum(line.taxable_value for line in lines)),
+        gst_amount=q2(safe_sum(line.gst_amount for line in lines)),
+        cgst=q2(safe_sum(line.cgst for line in lines)),
+        sgst=q2(safe_sum(line.sgst for line in lines)),
+        igst=q2(safe_sum(line.igst for line in lines)),
+        recoverable_gst=q2(safe_sum(line.recoverable_gst for line in lines)),
+        non_recoverable_gst=q2(safe_sum(line.non_recoverable_gst for line in lines)),
+        inventory_cost_total=q2(safe_sum(line.inventory_cost_total for line in lines)),
         inventory_cost_per_unit=ZERO_MONEY,
-        line_total=safe_sum(line.line_total for line in lines),
+        line_total=q2(safe_sum(line.line_total for line in lines)),
     )

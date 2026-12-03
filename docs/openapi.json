@@ -2102,6 +2102,264 @@
         }
       }
     },
+    "/api/v1/purchases/": {
+      "get": {
+        "operationId": "purchasesList",
+        "description": "Paginated list of purchases. Filter by company.",
+        "summary": "List purchases",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "company",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Filter by company id"
+          },
+          {
+            "in": "query",
+            "name": "ordering",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ordering field (prefix '-' for descending)"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page number"
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Page size (max 100)"
+          }
+        ],
+        "tags": [
+          "purchasing"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedPurchaseList"
+                }
+              }
+            },
+            "description": "Paginated list of purchases"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          }
+        }
+      },
+      "post": {
+        "operationId": "purchasesCreate",
+        "description": "Create a purchase entry (stock in). Requires Idempotency-Key header.",
+        "summary": "Create a purchase",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Idempotency key (UUID). Required for create endpoints. Same key with same payload returns cached response. Same key with different payload returns 409.",
+            "required": true
+          }
+        ],
+        "tags": [
+          "purchasing"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseCreateRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseCreateRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PurchaseCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Purchase"
+                }
+              }
+            },
+            "description": "Purchase created"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "409": {
+            "description": "Conflict - idempotency key reused or stock rule"
+          }
+        }
+      },
+      "put": {
+        "operationId": "purchases_update",
+        "description": "GET and POST /api/v1/purchases/.",
+        "tags": [
+          "purchases"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Purchase"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "patch": {
+        "operationId": "purchases_partial_update",
+        "description": "GET and POST /api/v1/purchases/.",
+        "tags": [
+          "purchases"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Purchase"
+                }
+              }
+            },
+            "description": ""
+          }
+        }
+      },
+      "delete": {
+        "operationId": "purchases_destroy",
+        "description": "GET and POST /api/v1/purchases/.",
+        "tags": [
+          "purchases"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        }
+      }
+    },
+    "/api/v1/purchases/{id}/": {
+      "get": {
+        "operationId": "purchasesRetrieve",
+        "description": "GET /api/v1/purchases/{id}/ - single purchase detail.",
+        "summary": "Get a purchase",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "schema": {
+              "type": "integer"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "purchasing"
+        ],
+        "security": [
+          {
+            "jwtAuth": []
+          },
+          {
+            "Bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Purchase"
+                }
+              }
+            },
+            "description": "Purchase detail"
+          },
+          "401": {
+            "description": "Unauthenticated"
+          },
+          "404": {
+            "description": "Purchase not found"
+          }
+        }
+      }
+    },
     "/api/v1/settings/": {
       "get": {
         "operationId": "settings_retrieve",
@@ -3884,6 +4142,37 @@
           }
         }
       },
+      "PaginatedPurchaseList": {
+        "type": "object",
+        "required": [
+          "count",
+          "results"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "example": 123
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=4"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri",
+            "example": "http://api.example.org/accounts/?page=2"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Purchase"
+            }
+          }
+        }
+      },
       "PaginatedReadinessItemList": {
         "type": "object",
         "required": [
@@ -4082,6 +4371,15 @@
             "type": "boolean"
           }
         }
+      },
+      "PaymentStatusEnum": {
+        "enum": [
+          "UNPAID",
+          "PARTIAL",
+          "PAID"
+        ],
+        "type": "string",
+        "description": "* `UNPAID` - Unpaid\n* `PARTIAL` - Partially paid\n* `PAID` - Paid"
       },
       "PrintFormatEnum": {
         "enum": [
@@ -4425,6 +4723,359 @@
           "pack_unit",
           "product_code",
           "product_type"
+        ]
+      },
+      "Purchase": {
+        "type": "object",
+        "description": "Read-only representation of a purchase, with its lines.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "purchase_no": {
+            "type": "string",
+            "readOnly": true
+          },
+          "company": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "company_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "supplier_invoice_no": {
+            "type": "string",
+            "readOnly": true
+          },
+          "supplier_state": {
+            "type": "string",
+            "readOnly": true
+          },
+          "purchase_date": {
+            "type": "string",
+            "format": "date",
+            "readOnly": true
+          },
+          "taxable_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "cgst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "sgst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "igst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "gst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "recoverable_gst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "non_recoverable_gst_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "grand_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "paid_amount": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "payment_status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatusEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "notes": {
+            "type": "string",
+            "readOnly": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItem"
+            },
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "cgst_total",
+          "company",
+          "company_name",
+          "created_at",
+          "grand_total",
+          "gst_total",
+          "id",
+          "igst_total",
+          "items",
+          "non_recoverable_gst_total",
+          "notes",
+          "paid_amount",
+          "payment_status",
+          "purchase_date",
+          "purchase_no",
+          "recoverable_gst_total",
+          "sgst_total",
+          "supplier_invoice_no",
+          "supplier_state",
+          "taxable_total",
+          "updated_at"
+        ]
+      },
+      "PurchaseCreateRequest": {
+        "type": "object",
+        "description": "Request validator for POST /api/v1/purchases/.",
+        "properties": {
+          "company": {
+            "type": "integer"
+          },
+          "supplier_invoice_no": {
+            "type": "string",
+            "default": "",
+            "maxLength": 100
+          },
+          "supplier_state": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "purchase_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "notes": {
+            "type": "string",
+            "default": ""
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PurchaseItemRequestRequest"
+            }
+          }
+        },
+        "required": [
+          "company",
+          "items",
+          "purchase_date",
+          "supplier_state"
+        ]
+      },
+      "PurchaseItem": {
+        "type": "object",
+        "description": "Read-only representation of a purchase line. Decimals render as strings.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "product": {
+            "type": "integer",
+            "readOnly": true
+          },
+          "product_code": {
+            "type": "string",
+            "readOnly": true
+          },
+          "product_name": {
+            "type": "string",
+            "readOnly": true
+          },
+          "quantity": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,7}(?:\\.\\d{0,3})?$",
+            "readOnly": true
+          },
+          "unit_price": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "taxable_value": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "gst_rate": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,3}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "hsn_code": {
+            "type": "string",
+            "readOnly": true
+          },
+          "cgst": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "sgst": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "igst": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "gst_amount": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "itc_eligible": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "recoverable_gst": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "non_recoverable_gst": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "inventory_cost_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "inventory_cost_per_unit": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,4})?$",
+            "readOnly": true
+          },
+          "line_total": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+            "readOnly": true
+          },
+          "avg_before": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,4})?$",
+            "readOnly": true,
+            "nullable": true
+          },
+          "avg_after": {
+            "type": "string",
+            "format": "decimal",
+            "pattern": "^-?\\d{0,10}(?:\\.\\d{0,4})?$",
+            "readOnly": true,
+            "nullable": true
+          }
+        },
+        "required": [
+          "avg_after",
+          "avg_before",
+          "cgst",
+          "gst_amount",
+          "gst_rate",
+          "hsn_code",
+          "id",
+          "igst",
+          "inventory_cost_per_unit",
+          "inventory_cost_total",
+          "itc_eligible",
+          "line_total",
+          "non_recoverable_gst",
+          "product",
+          "product_code",
+          "product_name",
+          "quantity",
+          "recoverable_gst",
+          "sgst",
+          "taxable_value",
+          "unit_price"
+        ]
+      },
+      "PurchaseItemRequestRequest": {
+        "type": "object",
+        "description": "Request validator for a single purchase line.",
+        "properties": {
+          "product_id": {
+            "type": "integer"
+          },
+          "quantity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_price": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gst_rate": {
+            "type": "string"
+          },
+          "itc_eligible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "product_id",
+          "quantity",
+          "unit_price"
         ]
       },
       "ReadinessItem": {

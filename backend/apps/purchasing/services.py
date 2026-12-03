@@ -5,16 +5,23 @@ Purchase totals and per-line GST figures come from the pure
 :mod:`apps.purchasing.calc` module (T-401).
 """
 
+import uuid
 from decimal import Decimal
 
-from common.errors import GST_RATE_NOT_APPROVED, PRODUCT_NOT_BILLING_READY, VALIDATION_ERROR
+from common.errors import (
+    GST_RATE_NOT_APPROVED,
+    PAYMENT_EXCEEDS_DUE,
+    PRODUCT_NOT_BILLING_READY,
+    VALIDATION_ERROR,
+)
 from django.db import transaction
+from django.db.models import F, Sum
 
 from apps.catalog.models import Company, Product
 from apps.core.models import AppSettings, GstRate
 from apps.core.services import AuditService, next_number
 from apps.purchasing.calc import PurchaseCalcError, purchase_line, purchase_totals
-from apps.purchasing.models import Purchase, PurchaseItem
+from apps.purchasing.models import CompanyPayment, Purchase, PurchaseItem
 from apps.stock.exceptions import StockError
 from apps.stock.models import MovementType
 from apps.stock.services import MovementRequest, StockService
@@ -270,3 +277,177 @@ class PurchaseService:
             )
 
         return purchase
+
+
+class CompanyPaymentError(Exception):
+    """Business-rule error carrying a standard error code and optional fields."""
+
+    def __init__(self, code: str, message: str, fields: dict | None = None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.fields = fields or {}
+
+
+class CompanyPaymentService:
+    """Write operations for company payments (T-403).
+
+    Company dues are computed as purchases total minus payments made — there is
+    no stored dues column on Company. A payment is split across the oldest
+    unpaid purchases (by purchase_date, then id), updating each purchase's
+    paid_amount and payment_status. A payment cannot exceed the company's
+    outstanding dues (PAYMENT_EXCEEDS_DUE).
+    """
+
+    @classmethod
+    def record_payment(
+        cls,
+        *,
+        company: Company,
+        amount: Decimal,
+        payment_date,
+        mode: str,
+        reference: str,
+        note: str,
+        request,
+        idempotency_key: uuid.UUID,
+    ) -> list[CompanyPayment]:
+        """Record a company payment atomically, split across oldest unpaid purchases.
+
+        Returns the list of created CompanyPayment allocation rows. Each
+        allocation row carries its own idempotency_key (second line of defence;
+        the @idempotent decorator is the first).
+        """
+        # Validate amount before taking any lock.
+        if not amount.is_finite():
+            raise CompanyPaymentError(
+                VALIDATION_ERROR,
+                "Payment amount must be a finite number.",
+                {"amount": "must be finite"},
+            )
+        if amount <= 0:
+            raise CompanyPaymentError(
+                VALIDATION_ERROR,
+                "Payment amount must be greater than zero.",
+                {"amount": "must be greater than zero"},
+            )
+        if amount > MAX_MONEY:
+            raise CompanyPaymentError(
+                VALIDATION_ERROR,
+                "Payment amount too large.",
+                {"amount": "value too large"},
+            )
+        # Validate idempotency key before taking any lock.
+        try:
+            key_uuid = uuid.UUID(str(idempotency_key))
+        except (ValueError, TypeError, AttributeError) as err:
+            raise CompanyPaymentError(
+                VALIDATION_ERROR,
+                "Idempotency-Key must be a valid UUID.",
+                {"idempotency_key": "invalid UUID"},
+            ) from err
+
+        with transaction.atomic():
+            # Lock the company row under the transaction so concurrent payments
+            # for the same company serialise; dues are computed (not stored) so
+            # this is the only lock needed to prevent double-allocation.
+            company = Company.objects.select_for_update().get(pk=company.pk)
+            if not company.is_active:
+                raise CompanyPaymentError(
+                    VALIDATION_ERROR,
+                    "Company is not active.",
+                    {"company": str(company.id)},
+                )
+            total_purchases = Purchase.objects.filter(company=company).aggregate(
+                total=Sum("grand_total")
+            )["total"] or Decimal("0")
+            total_payments = CompanyPayment.objects.filter(company=company).aggregate(
+                total=Sum("amount")
+            )["total"] or Decimal("0")
+            outstanding_dues = total_purchases - total_payments
+
+            if amount > outstanding_dues:
+                raise CompanyPaymentError(
+                    PAYMENT_EXCEEDS_DUE,
+                    (
+                        f"Payment of {amount} exceeds outstanding dues of "
+                        f"{outstanding_dues} for company {company.name}."
+                    ),
+                    {
+                        "amount": "exceeds outstanding dues",
+                        "outstanding_dues": str(outstanding_dues),
+                    },
+                )
+
+            # Oldest unpaid purchases first; lock their rows too so the
+            # paid_amount updates below cannot race with another writer.
+            unpaid = (
+                Purchase.objects.filter(company=company)
+                .annotate(outstanding=F("grand_total") - F("paid_amount"))
+                .filter(outstanding__gt=0)
+                .order_by("purchase_date", "id")
+                .select_for_update()
+            )
+
+            remaining = amount
+            allocations: list[CompanyPayment] = []
+            for purchase in unpaid:
+                if remaining <= 0:
+                    break
+                purchase_outstanding = purchase.grand_total - purchase.paid_amount
+                allocate = min(remaining, purchase_outstanding)
+
+                cp = CompanyPayment.objects.create(
+                    company=company,
+                    purchase=purchase,
+                    amount=allocate,
+                    payment_date=payment_date,
+                    mode=mode,
+                    reference=reference or "",
+                    note=note or "",
+                    idempotency_key=uuid.uuid5(key_uuid, str(purchase.id)),
+                )
+
+                purchase.paid_amount = purchase.paid_amount + allocate
+                if purchase.paid_amount >= purchase.grand_total:
+                    purchase.payment_status = Purchase.PaymentStatus.PAID
+                else:
+                    purchase.payment_status = Purchase.PaymentStatus.PARTIAL
+                purchase.save(update_fields=["paid_amount", "payment_status", "updated_at"])
+
+                allocations.append(cp)
+                remaining -= allocate
+
+            actor = getattr(request, "user", None)
+            AuditService.record(
+                action="company_payment.created",
+                entity_type="CompanyPayment",
+                entity_id=str(allocations[0].id) if allocations else str(company.id),
+                summary=(
+                    f"Company payment of {amount} recorded for {company.name}: "
+                    f"{len(allocations)} allocation(s), {remaining} unallocated"
+                ),
+                before=None,
+                after={
+                    "company_id": company.id,
+                    "company_name": company.name,
+                    "amount": str(amount),
+                    "payment_date": str(payment_date),
+                    "mode": mode,
+                    "reference": reference,
+                    "allocations": [
+                        {
+                            "purchase_id": a.purchase_id,
+                            "purchase_no": a.purchase.purchase_no if a.purchase else None,
+                            "amount": str(a.amount),
+                        }
+                        for a in allocations
+                    ],
+                    "outstanding_dues_before": str(outstanding_dues),
+                    "outstanding_dues_after": str(outstanding_dues - amount),
+                },
+                request=request,
+                actor=actor,
+            )
+
+        return allocations

@@ -26,7 +26,14 @@ from apps.catalog.services import (
     PackChangeNotAllowedError,
     ProductService,
 )
+from apps.core.idempotency import IDEMPOTENCY_KEY_PARAMETER, idempotent
 from apps.core.models import GstRate
+from apps.purchasing.api_errors import company_payment_error_response, serializer_error_response
+from apps.purchasing.serializers import (
+    CompanyPaymentCreateSerializer,
+    CompanyPaymentSerializer,
+)
+from apps.purchasing.services import CompanyPaymentError, CompanyPaymentService
 
 ORDERING_FIELDS = {"name", "created_at", "-name", "-created_at"}
 SEARCH_FIELDS = ("name", "gstin", "phone")
@@ -986,3 +993,81 @@ class ProductSuggestView(APIView):
         qs = qs.exclude(**{f"{field}__isnull": True}).exclude(**{f"{field}": ""})
         labels = (qs.values(field).annotate(cnt=Count("id")).order_by("-cnt", field))[:20]
         return Response([item[field] for item in labels])
+
+
+class CompanyPaymentView(APIView):
+    """POST /api/v1/companies/{id}/payments/ — record a company payment.
+
+    Splits the amount across the oldest unpaid purchases (by purchase_date,
+    then id), updating each purchase's paid_amount and payment_status.
+    Requires Idempotency-Key header.
+    """
+
+    permission_classes = [IsAuthenticated]
+    serializer_class = CompanyPaymentCreateSerializer
+
+    @extend_schema(
+        operation_id="companiesPaymentsCreate",
+        tags=["catalog"],
+        summary="Record a company payment",
+        description="Record a payment to a company, split across the oldest "
+        "unpaid purchases. Requires Idempotency-Key header.",
+        request=CompanyPaymentCreateSerializer,
+        responses={
+            201: OpenApiResponse(
+                response=CompanyPaymentSerializer(many=True),
+                description="Payment allocations created",
+            ),
+            400: OpenApiResponse(description="Validation error or PAYMENT_EXCEEDS_DUE"),
+            401: OpenApiResponse(description="Unauthenticated"),
+            404: OpenApiResponse(description="Company not found"),
+            409: OpenApiResponse(description="Conflict - idempotency key reused"),
+        },
+        parameters=[IDEMPOTENCY_KEY_PARAMETER],
+    )
+    @idempotent
+    def post(self, request, pk):
+        try:
+            company = Company.objects.get(pk=pk)
+        except Company.DoesNotExist:
+            return _company_not_found()
+
+        serializer = CompanyPaymentCreateSerializer(data=request.data)
+        if not serializer.is_valid():
+            return serializer_error_response(serializer.errors)
+
+        try:
+            allocations = CompanyPaymentService.record_payment(
+                company=company,
+                amount=serializer.validated_data["amount"],
+                payment_date=serializer.validated_data["payment_date"],
+                mode=serializer.validated_data["mode"],
+                reference=serializer.validated_data["reference"],
+                note=serializer.validated_data["note"],
+                request=request,
+                idempotency_key=request.headers.get("Idempotency-Key"),
+            )
+        except CompanyPaymentError as exc:
+            http_status, body = company_payment_error_response(exc)
+            return Response(body, status=http_status)
+
+        return Response(
+            CompanyPaymentSerializer(allocations, many=True).data,
+            status=status.HTTP_201_CREATED,
+        )
+
+    @extend_schema(exclude=True)
+    def get(self, request, pk):
+        return _method_not_allowed("GET not allowed; use POST to record a payment")
+
+    @extend_schema(exclude=True)
+    def put(self, request, pk):
+        return _method_not_allowed("PUT not allowed; company payments are append-only")
+
+    @extend_schema(exclude=True)
+    def patch(self, request, pk):
+        return _method_not_allowed("PATCH not allowed; company payments are append-only")
+
+    @extend_schema(exclude=True)
+    def delete(self, request, pk):
+        return _method_not_allowed("DELETE not allowed; company payments are append-only")

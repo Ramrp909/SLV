@@ -7,6 +7,7 @@ from apps.catalog.views import (
     CompanyDeactivateView,
     CompanyDetailView,
     CompanyListCreateView,
+    CompanyPaymentView,
     ProductActivateView,
     ProductDeactivateView,
     ProductDetailView,
@@ -20,6 +21,11 @@ app_name = "catalog"
 urlpatterns = [
     path("companies/", CompanyListCreateView.as_view(), name="company-list"),
     path("companies/<int:pk>/", CompanyDetailView.as_view(), name="company-detail"),
+    path(
+        "companies/<int:pk>/payments/",
+        CompanyPaymentView.as_view(),
+        name="company-payments",
+    ),
     path(
         "companies/<int:pk>/deactivate/",
         CompanyDeactivateView.as_view(),

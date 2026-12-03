@@ -12,7 +12,7 @@ from common.money import D
 from rest_framework import serializers
 
 from apps.catalog.models import Company, Product
-from apps.purchasing.models import Purchase, PurchaseItem
+from apps.purchasing.models import CompanyPayment, Purchase, PurchaseItem
 
 _DECIMAL_TEXT = re.compile(r"^[0-9]+(\.[0-9]+)?$")
 
@@ -217,6 +217,66 @@ class PurchaseSerializer(serializers.ModelSerializer):
             "payment_status",
             "notes",
             "items",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = fields
+
+
+class CompanyPaymentCreateSerializer(serializers.Serializer):
+    """Request validator for POST /api/v1/companies/{id}/payments/.
+
+    Amount is accepted as a JSON string only (never float), matching the stock
+    and purchase API convention.
+    """
+
+    amount = serializers.CharField()
+    payment_date = serializers.DateField()
+    mode = serializers.ChoiceField(choices=["CASH", "UPI", "CARD", "BANK", "CHEQUE"])
+    reference = serializers.CharField(required=False, allow_blank=True, default="", max_length=100)
+    note = serializers.CharField(required=False, allow_blank=True, default="")
+
+    def validate_amount(self, value):
+        return _parse_decimal_string(
+            value,
+            value,
+            field="amount",
+            zero_allowed=False,
+            max_decimals=2,
+            max_integer_digits=10,
+        )
+
+    def validate(self, attrs):
+        # Reject non-string amounts (floats/numbers must be sent as JSON
+        # strings), matching the stock and purchase API convention.
+        raw_amount = self.initial_data.get("amount")
+        if not isinstance(raw_amount, str):
+            raise serializers.ValidationError({"amount": "must be sent as a JSON string"})
+        return attrs
+
+
+class CompanyPaymentSerializer(serializers.ModelSerializer):
+    """Read-only representation of a company payment allocation."""
+
+    purchase_no = serializers.CharField(
+        source="purchase.purchase_no", read_only=True, allow_null=True
+    )
+    company_name = serializers.CharField(source="company.name", read_only=True)
+
+    class Meta:
+        model = CompanyPayment
+        fields = [
+            "id",
+            "company",
+            "company_name",
+            "purchase",
+            "purchase_no",
+            "amount",
+            "payment_date",
+            "mode",
+            "reference",
+            "note",
+            "idempotency_key",
             "created_at",
             "updated_at",
         ]

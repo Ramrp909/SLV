@@ -7,6 +7,7 @@ by ``StockService``) to an HTTP status and the standard API error body.
 from common.errors import (
     GST_RATE_NOT_APPROVED,
     INSUFFICIENT_STOCK,
+    PAYMENT_EXCEEDS_DUE,
     PRODUCT_NOT_BILLING_READY,
     STOCK_NOT_TRACKED,
     VALIDATION_ERROR,
@@ -14,12 +15,12 @@ from common.errors import (
 from rest_framework import status
 from rest_framework.response import Response
 
-from apps.purchasing.services import PurchaseError
+from apps.purchasing.services import CompanyPaymentError, PurchaseError
 from apps.stock.exceptions import StockError
 
 # Stock-related errors map to HTTP 409; everything else is a 400 validation error.
 _409_CODES = frozenset({INSUFFICIENT_STOCK, STOCK_NOT_TRACKED})
-_BUSINESS_CODES = frozenset({GST_RATE_NOT_APPROVED, PRODUCT_NOT_BILLING_READY})
+_BUSINESS_CODES = frozenset({GST_RATE_NOT_APPROVED, PRODUCT_NOT_BILLING_READY, PAYMENT_EXCEEDS_DUE})
 
 
 def purchase_error_response(error: PurchaseError) -> tuple[int, dict]:
@@ -30,6 +31,18 @@ def purchase_error_response(error: PurchaseError) -> tuple[int, dict]:
     else:
         http_status = status.HTTP_400_BAD_REQUEST
         body_code = error.code if error.code in _BUSINESS_CODES else VALIDATION_ERROR
+    body = {
+        "code": body_code,
+        "message": error.message,
+        "fields": dict(error.fields or {}),
+    }
+    return http_status, body
+
+
+def company_payment_error_response(error: CompanyPaymentError) -> tuple[int, dict]:
+    """Return ``(HTTP status, standard error body)`` for a CompanyPaymentError."""
+    http_status = status.HTTP_400_BAD_REQUEST
+    body_code = error.code if error.code in _BUSINESS_CODES else VALIDATION_ERROR
     body = {
         "code": body_code,
         "message": error.message,

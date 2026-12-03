@@ -4,6 +4,7 @@ Append-only records: issued purchases are never edited or deleted; corrections
 are purchase returns or new rows.
 """
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import CheckConstraint, F, Index, Q
 
@@ -108,3 +109,62 @@ class PurchaseItem(models.Model):
 
     def __str__(self):
         return f"{self.purchase.purchase_no} x {self.product.product_code}"
+
+
+class CompanyPayment(models.Model):
+    """One payment to a company, optionally allocated to a specific purchase.
+
+    Append-only: company payments are never edited or deleted; corrections are
+    new rows. ``purchase`` is nullable so a payment can exist without being
+    allocated to a purchase (future: unallocated company credit). When a payment
+    is split across purchases, one row is created per purchase allocation.
+    ``company dues`` is computed as ``sum(purchase.grand_total) - sum(amount)``
+    across this company's payments; no dues column is stored on Company.
+    """
+
+    class PaymentMode(models.TextChoices):
+        CASH = "CASH", "Cash"
+        UPI = "UPI", "UPI"
+        CARD = "CARD", "Card"
+        BANK = "BANK", "Bank transfer"
+        CHEQUE = "CHEQUE", "Cheque"
+
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="company_payments")
+    purchase = models.ForeignKey(
+        Purchase,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="company_payments",
+    )
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    payment_date = models.DateField()
+    mode = models.CharField(max_length=10, choices=PaymentMode.choices)
+    reference = models.CharField(max_length=100, blank=True, default="")
+    note = models.TextField(blank=True, default="")
+    idempotency_key = models.UUIDField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-payment_date", "-id"]
+        indexes = [
+            Index(fields=["company", "payment_date"], name="cpay_comp_date_idx"),
+            Index(fields=["purchase"], name="cpay_purchase_idx"),
+        ]
+        constraints = [
+            CheckConstraint(check=Q(amount__gt=0), name="company_payment_amount_positive"),
+        ]
+
+    def __str__(self):
+        return f"{self.company.name} payment {self.amount} on {self.payment_date}"
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise ValidationError(
+                "Company payment is append-only; existing entries cannot be modified."
+            )
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("Company payment is append-only; entries cannot be deleted.")

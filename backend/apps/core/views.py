@@ -1,24 +1,33 @@
 """Views for core app."""
 
-from common.errors import (
-    METHOD_NOT_ALLOWED,
-    NOT_FOUND,
-    VALIDATION_ERROR,
-)
+import os
+import tempfile
+
+from common.errors import METHOD_NOT_ALLOWED, NOT_FOUND, VALIDATION_ERROR
 from common.pagination import StandardPagination
 from django.http import JsonResponse
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import status
+from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.core.models import AppSettings, AuditLog, GstRate
+from apps.core.import_pipeline import (
+    ENTITY_PRODUCTS,
+    ImportPipelineError,
+    create_import_job,
+    parse_import_file,
+    validate_product_import_with_db,
+)
+from apps.core.models import AppSettings, AuditLog, GstRate, ImportJob
 from apps.core.serializers import (
     AppSettingsSerializer,
     AuditLogSerializer,
     GstRateCreateSerializer,
     GstRateSerializer,
+    ImportValidateRequestSerializer,
+    ImportValidateResponseSerializer,
 )
 
 
@@ -52,7 +61,6 @@ def api_404_view(request, exception=None):
             },
             status=404,
         )
-    # For non-API paths, fall back to Django's default 404
     from django.shortcuts import render
 
     return render(request, "404.html", status=404)
@@ -272,4 +280,109 @@ class AuditLogView(APIView):
         return Response(
             {"code": METHOD_NOT_ALLOWED, "message": "DELETE not allowed", "fields": {}},
             status=status.HTTP_405_METHOD_NOT_ALLOWED,
+        )
+
+
+@extend_schema(
+    tags=["import"],
+    summary="Validate a product Excel import file",
+    description="Upload an .xlsx file, run parse and validation, return a preview "
+    "(valid rows, errors, warnings) and create an ImportJob with status "
+    "VALIDATED or FAILED. Idempotency-Key is not required for validate.",
+    request=ImportValidateRequestSerializer,
+    responses={
+        200: ImportValidateResponseSerializer,
+        400: OpenApiResponse(description="Validation error - missing or unreadable file"),
+        401: OpenApiResponse(description="Unauthenticated"),
+        405: OpenApiResponse(description="Method not allowed"),
+    },
+)
+class ImportProductValidateView(APIView):
+    """POST /api/v1/import/products/validate/ - upload and preview a product import.
+
+    POST only: any other method returns a clean 405 METHOD_NOT_ALLOWED.
+    Nothing is written to Company/Product/StockMovement; only an ImportJob row
+    is recorded.
+    """
+
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser, FormParser]
+    http_method_names = ["post"]
+
+    def post(self, request):
+        serializer = ImportValidateRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        uploaded = serializer.validated_data["file"]
+
+        fd, temp_path = tempfile.mkstemp(suffix=".xlsx")
+        try:
+            with os.fdopen(fd, "wb") as temp_fh:
+                for chunk in uploaded.chunks():
+                    temp_fh.write(chunk)
+            try:
+                parsed = parse_import_file(temp_path, ENTITY_PRODUCTS)
+            except ImportPipelineError as exc:
+                return Response(
+                    {
+                        "code": VALIDATION_ERROR,
+                        "message": f"Cannot read Excel file: {exc}",
+                        "fields": {},
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+        finally:
+            try:
+                os.unlink(temp_path)
+            except OSError:
+                pass
+
+        total_rows = int(parsed.get("row_count", 0) or 0)
+        parsed_rows = parsed.get("rows") or []
+
+        if not parsed.get("header_ok"):
+            header_errors = parsed.get("header_errors") or []
+            errors = [{"row": 1, "errors": {"file": header_errors}}]
+            preview = {
+                "new_products": [],
+                "updated_products": [],
+                "new_companies": [],
+                "rows": [],
+                "errors": errors,
+                "warnings": [],
+                "not_billing_ready_count": 0,
+                "valid_rows": 0,
+                "error_rows": len(errors),
+                "status": ImportJob.STATUS_FAILED,
+            }
+        else:
+            preview = validate_product_import_with_db(parsed_rows)
+
+        error_rows = len(preview.get("errors", []))
+        status_value = ImportJob.STATUS_FAILED if error_rows else ImportJob.STATUS_VALIDATED
+        job = create_import_job(
+            entity=ENTITY_PRODUCTS,
+            filename=getattr(uploaded, "name", "upload.xlsx") or "upload.xlsx",
+            total_rows=total_rows,
+            valid_rows=int(preview.get("valid_rows", 0)),
+            error_rows=error_rows,
+            errors_json=preview.get("errors", []),
+            status=status_value,
+        )
+
+        return Response(
+            {
+                "job_id": job.id,
+                "status": job.status,
+                "total_rows": total_rows,
+                "valid_rows": int(preview.get("valid_rows", 0)),
+                "error_rows": error_rows,
+                "not_billing_ready_count": int(preview.get("not_billing_ready_count", 0)),
+                "new_products": preview.get("new_products", []),
+                "updated_products": preview.get("updated_products", []),
+                "new_companies": sorted(preview.get("new_companies", [])),
+                "rows": preview.get("rows", []),
+                "errors": preview.get("errors", []),
+                "warnings": preview.get("warnings", []),
+            },
+            status=status.HTTP_200_OK,
         )

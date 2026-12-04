@@ -1562,6 +1562,60 @@
                 }
             }
         },
+        "/api/v1/import/products/validate/": {
+            "post": {
+                "operationId": "import_products_validate_create",
+                "description": "Upload an .xlsx file, run parse and validation, return a preview (valid rows, errors, warnings) and create an ImportJob with status VALIDATED or FAILED. Idempotency-Key is not required for validate.",
+                "summary": "Validate a product Excel import file",
+                "tags": [
+                    "import"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportValidateRequestRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportValidateRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImportValidateResponse"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "description": "Validation error - missing or unreadable file"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "405": {
+                        "description": "Method not allowed"
+                    }
+                }
+            }
+        },
         "/api/v1/products/": {
             "get": {
                 "operationId": "productsList",
@@ -4428,6 +4482,98 @@
                 },
                 "required": [
                     "label"
+                ]
+            },
+            "ImportValidateRequestRequest": {
+                "type": "object",
+                "description": "Request serializer for POST /api/v1/import/products/validate/.",
+                "properties": {
+                    "file": {
+                        "type": "string",
+                        "format": "binary"
+                    }
+                },
+                "required": [
+                    "file"
+                ]
+            },
+            "ImportValidateResponse": {
+                "type": "object",
+                "description": "Response serializer for POST /api/v1/import/products/validate/.",
+                "properties": {
+                    "job_id": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "total_rows": {
+                        "type": "integer"
+                    },
+                    "valid_rows": {
+                        "type": "integer"
+                    },
+                    "error_rows": {
+                        "type": "integer"
+                    },
+                    "not_billing_ready_count": {
+                        "type": "integer"
+                    },
+                    "new_products": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "updated_products": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "new_companies": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    },
+                    "warnings": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "error_rows",
+                    "errors",
+                    "job_id",
+                    "new_companies",
+                    "new_products",
+                    "not_billing_ready_count",
+                    "rows",
+                    "status",
+                    "total_rows",
+                    "updated_products",
+                    "valid_rows",
+                    "warnings"
                 ]
             },
             "LoginResponse": {

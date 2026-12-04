@@ -6,6 +6,7 @@ template columns, and returns row-wise errors plus an error report.
 Nothing is saved until a later stage commits the job.
 """
 
+import re
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
 from pathlib import Path
@@ -14,7 +15,8 @@ from typing import Any
 from openpyxl import Workbook, load_workbook
 from openpyxl.utils import get_column_letter
 
-from apps.core.models import ImportJob
+from apps.catalog.models import Company, Product
+from apps.core.models import GstRate, ImportJob
 
 MAX_ROWS = 5000
 ENTITY_PRODUCTS = "products"
@@ -49,6 +51,10 @@ REQUIRED_COLUMNS: set[str] = {
 }
 
 ALLOWED_PACK_UNITS: set[str] = {"LTR", "ML", "KG", "G", "PCS", "SET", "MTR"}
+
+# Product code pattern: 1-40 uppercase letters, digits, hyphen or slash only
+# (applied after .strip().upper()). Matches catalog.models.PRODUCT_CODE_RE.
+PRODUCT_CODE_RE = re.compile(r"^[A-Z0-9/\-]{1,40}$")
 
 # Column index (0-based) lookups
 COL_INDEX: dict[str, int] = {name: idx for idx, name in enumerate(TEMPLATE_HEADERS)}
@@ -391,6 +397,407 @@ def validate_import_rows(
             valid_rows.append(clean_row)
 
     return valid_rows, errors
+
+
+def _normalise_name(value: str | None) -> str:
+    """Trim and collapse repeated spaces in a name; empty/None -> ''."""
+    if value is None:
+        return ""
+    return " ".join(str(value).split())
+
+
+def _item_identity(product: Product) -> tuple:
+    """Normalised item identity used to match an existing product."""
+    return (
+        _normalise_name(product.company.name).lower(),
+        _normalise_name(product.product_type).lower(),
+        product.pack_size,
+        product.pack_unit,
+    )
+
+
+def _variant_identity(product: Product) -> tuple:
+    """6-tuple item identity used for duplicate-variant (check 6) detection."""
+    return (
+        _normalise_name(product.company.name).lower(),
+        _normalise_name(product.product_type).lower(),
+        _normalise_name(product.sub_type).lower(),
+        _normalise_name(product.sub_sub_type).lower(),
+        product.pack_size,
+        product.pack_unit,
+    )
+
+
+def _strip_internal(row: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a row dict without internal pipeline keys."""
+    return {k: v for k, v in row.items() if k != _EXCEL_ROW_KEY}
+
+
+def validate_product_import_with_db(
+    parsed_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """
+    DB-aware validation + preview for parsed product import rows.
+
+    Implements blueprint s15.8 checks 2-10 on top of the T-501 parse
+    (check 1 - headers/merged cells/formulas/MAX_ROWS - is handled by
+    ``parse_import_file``). Nothing is written to the database here; the
+    caller records only an ImportJob row.
+
+    Returns a dict with:
+      new_products, updated_products, new_companies, rows, errors,
+      warnings, not_billing_ready_count, valid_rows, error_rows, status
+    """
+    valid_rows: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    warnings: list[dict[str, Any]] = []
+    new_companies: set[str] = set()
+    not_billing_ready_count = 0
+
+    seen_codes: set[str] = set()
+    seen_file_identities: set[tuple] = set()
+    seen_field_spellings: dict[str, dict[str, str]] = {
+        "company": {},
+        "product_type": {},
+        "sub_type": {},
+        "sub_sub_type": {},
+    }
+
+    # Load existing DB reference data once (read-only; nothing is written).
+    existing_products = list(Product.objects.select_related("company").all())
+    existing_company_names = {
+        _normalise_name(c.name).lower(): c.name for c in Company.objects.all()
+    }
+    existing_db_identities = {_variant_identity(p) for p in existing_products}
+    active_gst_rates = set(GstRate.objects.filter(is_active=True).values_list("rate", flat=True))
+
+    for row in parsed_rows or []:
+        excel_row = row.get(_EXCEL_ROW_KEY)
+        row_errors: dict[str, list[str]] = {}
+
+        def clean_num(field: str, row: dict, excel_row: int, row_errors: dict) -> Decimal | None:
+            try:
+                return _clean_number(row.get(field), field, excel_row)
+            except ValueError as exc:
+                row_errors.setdefault(field, []).append(str(exc))
+                return None
+
+        # ---- field-level cleaning (checks 2 and 4) ----
+        code = _clean_text(row.get("product_code"))
+        company = _clean_text(row.get("company"))
+        category = _clean_text(row.get("category"))
+        product_type = _clean_text(row.get("product_type"))
+        sub_type = _clean_text(row.get("sub_type"))
+        sub_sub_type = _clean_text(row.get("sub_sub_type"))
+        pack_size_dec = clean_num("pack_size", row, excel_row, row_errors)
+        pack_unit = _clean_text(row.get("pack_unit"))
+        opening_qty_dec = clean_num("opening_qty", row, excel_row, row_errors)
+        buying_price_dec = clean_num("buying_price", row, excel_row, row_errors)
+        selling_price_dec = clean_num("selling_price", row, excel_row, row_errors)
+        gst_rate_dec = clean_num("gst_rate", row, excel_row, row_errors)
+        hsn_code = _clean_text(row.get("hsn_code"))
+        min_stock_dec = clean_num("min_stock", row, excel_row, row_errors)
+        track_stock = _clean_text(row.get("track_stock"))
+        active = _clean_text(row.get("active"))
+        description = _clean_text(row.get("description"))
+
+        # Required fields
+        for field in REQUIRED_COLUMNS:
+            if not _clean_text(row.get(field)):
+                row_errors.setdefault(field, []).append("Required field is missing.")
+
+        # product_code format + within-file uniqueness (check 5)
+        norm_code: str | None = None
+        if code:
+            norm_code = code.strip().upper()
+            if not PRODUCT_CODE_RE.match(norm_code):
+                row_errors.setdefault("product_code", []).append(
+                    "Product code must contain 1-40 uppercase letters, digits, "
+                    "hyphens or slashes only (no spaces)."
+                )
+            if norm_code in seen_codes:
+                row_errors.setdefault("product_code", []).append(
+                    "Duplicate product code within the file."
+                )
+            seen_codes.add(norm_code)
+
+        if pack_size_dec is not None and pack_size_dec <= 0:
+            row_errors.setdefault("pack_size", []).append("Must be greater than 0.")
+        if pack_unit and pack_unit not in ALLOWED_PACK_UNITS:
+            row_errors.setdefault("pack_unit", []).append(
+                f"Must be one of: {', '.join(sorted(ALLOWED_PACK_UNITS))}."
+            )
+        if opening_qty_dec is not None and opening_qty_dec < 0:
+            row_errors.setdefault("opening_qty", []).append("Must be non-negative.")
+        if buying_price_dec is not None and buying_price_dec < 0:
+            row_errors.setdefault("buying_price", []).append("Must be non-negative.")
+        if opening_qty_dec is not None and opening_qty_dec > 0 and buying_price_dec is None:
+            row_errors.setdefault("buying_price", []).append(
+                "Required when opening quantity is above 0."
+            )
+        if selling_price_dec is not None and selling_price_dec <= 0:
+            row_errors.setdefault("selling_price", []).append("Must be greater than 0.")
+        if gst_rate_dec is not None and (gst_rate_dec < 0 or gst_rate_dec > 100):
+            row_errors.setdefault("gst_rate", []).append("Must be between 0 and 100.")
+        if min_stock_dec is not None and min_stock_dec < 0:
+            row_errors.setdefault("min_stock", []).append("Must be non-negative.")
+        for field, val in (("track_stock", track_stock), ("active", active)):
+            if val is not None and val.upper() not in {"Y", "N"}:
+                row_errors.setdefault(field, []).append("Must be Y or N.")
+
+        if row_errors:
+            errors.append({"row": excel_row, "errors": row_errors})
+            continue
+
+        # ---- clean row built only when there are no field errors ----
+        clean_row: dict[str, Any] = {
+            "product_code": norm_code,
+            "company": company,
+            "category": category,
+            "product_type": product_type,
+            "sub_type": sub_type,
+            "sub_sub_type": sub_sub_type,
+            "pack_size": str(pack_size_dec) if pack_size_dec is not None else None,
+            "pack_unit": pack_unit,
+            "opening_qty": str(opening_qty_dec) if opening_qty_dec is not None else None,
+            "buying_price": (str(buying_price_dec) if buying_price_dec is not None else None),
+            "selling_price": (str(selling_price_dec) if selling_price_dec is not None else None),
+            "gst_rate": str(gst_rate_dec) if gst_rate_dec is not None else None,
+            "hsn_code": hsn_code,
+            "min_stock": str(min_stock_dec) if min_stock_dec is not None else None,
+            "track_stock": track_stock.upper() if track_stock else "Y",
+            "active": active.upper() if active else "Y",
+            "description": description,
+            "_excel_row": excel_row,
+        }
+
+        # ---- check 3: GST rate must be an approved active rate (blank passes) ----
+        if gst_rate_dec is not None:
+            if gst_rate_dec not in active_gst_rates:
+                row_errors.setdefault("gst_rate", []).append(
+                    f"GST rate {gst_rate_dec} is not an approved active rate. "
+                    "Add this rate in Settings > GST rates first."
+                )
+                errors.append({"row": excel_row, "errors": row_errors})
+                continue
+
+        # ---- check 9: not billing ready count ----
+        if selling_price_dec is None or gst_rate_dec is None or _is_blank(hsn_code):
+            not_billing_ready_count += 1
+
+        # ---- normalised values for identity / spelling checks ----
+        norm_company = _normalise_name(company)
+        norm_company_lower = norm_company.lower()
+        norm_pt = _normalise_name(product_type)
+        norm_pt_lower = norm_pt.lower()
+        norm_st = _normalise_name(sub_type)
+        norm_st_lower = norm_st.lower()
+        norm_sst = _normalise_name(sub_sub_type)
+        norm_sst_lower = norm_sst.lower()
+
+        # ---- check 8: company spelling variant + new company ----
+        company_is_new = norm_company_lower not in existing_company_names
+        if company_is_new:
+            new_companies.add(company)
+        else:
+            existing_name = existing_company_names.get(norm_company_lower)
+            if existing_name and existing_name != company:
+                warnings.append(
+                    {
+                        "row": excel_row,
+                        "field": "company",
+                        "message": (
+                            f"Company '{company}' differs only by case/spacing "
+                            f"from existing '{existing_name}'."
+                        ),
+                    }
+                )
+
+        # spelling-variant tracking for company vs earlier rows
+        prev_company = seen_field_spellings["company"].get(norm_company_lower)
+        if prev_company is not None and prev_company != company:
+            warnings.append(
+                {
+                    "row": excel_row,
+                    "field": "company",
+                    "message": (
+                        f"Company '{company}' differs only by case/spacing from "
+                        f"earlier row '{prev_company}'."
+                    ),
+                }
+            )
+        seen_field_spellings["company"].setdefault(norm_company_lower, company)
+
+        # ---- check 5: product_code vs DB (new / updated / different-item) ----
+        existing_product = None
+        if norm_code:
+            qs = Product.objects.select_related("company").filter(product_code__iexact=norm_code)
+            existing_product = qs.first()
+
+        # identity per check 5: (company, product_type, pack_size, pack_unit)
+        # Compare pack_size as Decimal so 20 matches 20.000.
+        identity_5 = (norm_company_lower, norm_pt_lower, pack_size_dec, pack_unit or "")
+
+        if existing_product:
+            ep = existing_product
+            ep_identity_5 = (
+                _normalise_name(ep.company.name).lower(),
+                _normalise_name(ep.product_type).lower(),
+                ep.pack_size,
+                ep.pack_unit,
+            )
+            if identity_5 == ep_identity_5:
+                # updated_products (master data update preview)
+                pass
+            else:
+                row_errors.setdefault("product_code", []).append(
+                    "Product code already used by a different item."
+                )
+                errors.append({"row": excel_row, "errors": row_errors})
+                continue
+        else:
+            # new product: check 6 duplicate-variant within file and vs DB
+            identity_6 = (
+                norm_company_lower,
+                norm_pt_lower,
+                norm_st_lower,
+                norm_sst_lower,
+                pack_size_dec,
+                pack_unit or "",
+            )
+            if identity_6 in seen_file_identities:
+                warnings.append(
+                    {
+                        "row": excel_row,
+                        "field": "product_code",
+                        "message": (
+                            f"Duplicate item variant under a different product code "
+                            f"'{norm_code}'."
+                        ),
+                    }
+                )
+            if identity_6 in existing_db_identities:
+                warnings.append(
+                    {
+                        "row": excel_row,
+                        "field": "product_code",
+                        "message": (
+                            f"Item variant matches an existing product under a "
+                            f"different code '{norm_code}'."
+                        ),
+                    }
+                )
+            seen_file_identities.add(identity_6)
+
+        # ---- check 7: selling below buying ----
+        if selling_price_dec is not None and buying_price_dec is not None:
+            if selling_price_dec < buying_price_dec:
+                warnings.append(
+                    {
+                        "row": excel_row,
+                        "field": "selling_price",
+                        "message": (
+                            f"Selling price {selling_price_dec} is below buying "
+                            f"price {buying_price_dec}."
+                        ),
+                    }
+                )
+        elif (
+            selling_price_dec is not None
+            and buying_price_dec is None
+            and existing_product is not None
+            and existing_product.avg_buying_price is not None
+            and selling_price_dec < existing_product.avg_buying_price
+        ):
+            warnings.append(
+                {
+                    "row": excel_row,
+                    "field": "selling_price",
+                    "message": (
+                        f"Selling price {selling_price_dec} is below existing "
+                        f"average buying price {existing_product.avg_buying_price}."
+                    ),
+                }
+            )
+
+        # ---- check 8: spelling variants for product_type/sub_type/sub_sub_type ----
+        for field_name, value, norm_val_lower in (
+            ("product_type", product_type, norm_pt_lower),
+            ("sub_type", sub_type, norm_st_lower),
+            ("sub_sub_type", sub_sub_type, norm_sst_lower),
+        ):
+            if not value:
+                continue
+            # vs earlier rows in the file (case-insensitive)
+            prev = seen_field_spellings[field_name].get(norm_val_lower)
+            if prev is not None and prev != value:
+                warnings.append(
+                    {
+                        "row": excel_row,
+                        "field": field_name,
+                        "message": (
+                            f"{field_name} '{value}' differs only by case/spacing "
+                            f"from earlier row '{prev}'."
+                        ),
+                    }
+                )
+            seen_field_spellings[field_name].setdefault(norm_val_lower, value)
+            # vs existing DB products (case-insensitive)
+            for p in existing_products:
+                db_val = getattr(p, field_name)
+                if (
+                    db_val
+                    and _normalise_name(db_val).lower() == norm_val_lower
+                    and str(db_val) != value
+                ):
+                    warnings.append(
+                        {
+                            "row": excel_row,
+                            "field": field_name,
+                            "message": (
+                                f"{field_name} '{value}' differs only by case/spacing "
+                                f"from existing '{db_val}'."
+                            ),
+                        }
+                    )
+                    break
+
+        # ---- classify as new or updated ----
+        if existing_product:
+            clean_row["_preview_kind"] = "updated"
+        else:
+            clean_row["_preview_kind"] = "new"
+
+        valid_rows.append(clean_row)
+
+    # ---- split valid rows into new_products / updated_products / rows ----
+    new_products: list[dict[str, Any]] = []
+    updated_products: list[dict[str, Any]] = []
+    rows: list[dict[str, Any]] = []
+    for r in valid_rows:
+        kind = r.pop("_preview_kind", "new")
+        stripped = _strip_internal(r)
+        rows.append(stripped)
+        if kind == "updated":
+            updated_products.append(stripped)
+        else:
+            new_products.append(stripped)
+
+    error_rows = len(errors)
+    status_value = ImportJob.STATUS_FAILED if error_rows else ImportJob.STATUS_VALIDATED
+
+    return {
+        "new_products": new_products,
+        "updated_products": updated_products,
+        "new_companies": sorted(new_companies),
+        "rows": rows,
+        "errors": errors,
+        "warnings": warnings,
+        "not_billing_ready_count": not_billing_ready_count,
+        "valid_rows": len(valid_rows),
+        "error_rows": error_rows,
+        "status": status_value,
+    }
 
 
 def build_error_report(

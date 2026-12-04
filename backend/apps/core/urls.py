@@ -7,6 +7,7 @@ from apps.core.views import (
     GstRateDetailView,
     GstRateListView,
     HealthCheckView,
+    ImportProductValidateView,
     SettingsView,
 )
 
@@ -18,4 +19,9 @@ urlpatterns = [
     path("settings/gst-rates/", GstRateListView.as_view(), name="gst-rate-list"),
     path("settings/gst-rates/<int:pk>/", GstRateDetailView.as_view(), name="gst-rate-detail"),
     path("audit-log/", AuditLogView.as_view(), name="audit-log"),
+    path(
+        "import/products/validate/",
+        ImportProductValidateView.as_view(),
+        name="import-product-validate",
+    ),
 ]

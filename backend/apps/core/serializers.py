@@ -205,3 +205,26 @@ class GstRateCreateSerializer(serializers.ModelSerializer):
             actor=actor,
         )
         return instance
+
+
+class ImportValidateRequestSerializer(serializers.Serializer):
+    """Request serializer for POST /api/v1/import/products/validate/."""
+
+    file = serializers.FileField(required=True)
+
+
+class ImportValidateResponseSerializer(serializers.Serializer):
+    """Response serializer for POST /api/v1/import/products/validate/."""
+
+    job_id = serializers.IntegerField()
+    status = serializers.CharField()
+    total_rows = serializers.IntegerField()
+    valid_rows = serializers.IntegerField()
+    error_rows = serializers.IntegerField()
+    not_billing_ready_count = serializers.IntegerField()
+    new_products = serializers.ListField(child=serializers.DictField())
+    updated_products = serializers.ListField(child=serializers.DictField())
+    new_companies = serializers.ListField(child=serializers.CharField())
+    rows = serializers.ListField(child=serializers.DictField())
+    errors = serializers.ListField(child=serializers.DictField())
+    warnings = serializers.ListField(child=serializers.DictField())

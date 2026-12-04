@@ -7,6 +7,7 @@ from apps.core.views import (
     GstRateDetailView,
     GstRateListView,
     HealthCheckView,
+    ImportProductCommitView,
     ImportProductValidateView,
     SettingsView,
 )
@@ -23,5 +24,10 @@ urlpatterns = [
         "import/products/validate/",
         ImportProductValidateView.as_view(),
         name="import-product-validate",
+    ),
+    path(
+        "import/products/commit/",
+        ImportProductCommitView.as_view(),
+        name="import-product-commit",
     ),
 ]

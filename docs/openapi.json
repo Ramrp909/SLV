@@ -1562,6 +1562,79 @@
                 }
             }
         },
+        "/api/v1/import/products/commit/": {
+            "post": {
+                "operationId": "import_products_commit_create",
+                "description": "Commit a validated product import in one transaction: creates new companies and products, creates opening stock movements through StockService, updates master data for existing codes, and writes audit entries. Requires Idempotency-Key header.",
+                "summary": "Commit a validated product import job",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Idempotency key (UUID). Required for create endpoints. Same key with same payload returns cached response. Same key with different payload returns 409.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "import"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportCommitRequestRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportCommitRequestRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ImportCommitRequestRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ImportCommitResponse"
+                                }
+                            }
+                        },
+                        "description": "Import committed"
+                    },
+                    "400": {
+                        "description": "Validation error"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "405": {
+                        "description": "Method not allowed"
+                    },
+                    "409": {
+                        "description": "Conflict - idempotency key reused"
+                    }
+                }
+            }
+        },
         "/api/v1/import/products/validate/": {
             "post": {
                 "operationId": "import_products_validate_create",
@@ -4482,6 +4555,67 @@
                 },
                 "required": [
                     "label"
+                ]
+            },
+            "ImportCommitRequestRequest": {
+                "type": "object",
+                "description": "Request serializer for POST /api/v1/import/products/commit/.",
+                "properties": {
+                    "job_id": {
+                        "type": "integer"
+                    },
+                    "clear_blank_fields": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        }
+                    }
+                },
+                "required": [
+                    "job_id",
+                    "rows"
+                ]
+            },
+            "ImportCommitResponse": {
+                "type": "object",
+                "description": "Response serializer for POST /api/v1/import/products/commit/.",
+                "properties": {
+                    "job_id": {
+                        "type": "integer"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "committed_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "created_companies": {
+                        "type": "integer"
+                    },
+                    "created_products": {
+                        "type": "integer"
+                    },
+                    "updated_products": {
+                        "type": "integer"
+                    },
+                    "created_stock_movements": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "committed_at",
+                    "created_companies",
+                    "created_products",
+                    "created_stock_movements",
+                    "job_id",
+                    "status",
+                    "updated_products"
                 ]
             },
             "ImportValidateRequestRequest": {

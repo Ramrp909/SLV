@@ -228,3 +228,23 @@ class ImportValidateResponseSerializer(serializers.Serializer):
     rows = serializers.ListField(child=serializers.DictField())
     errors = serializers.ListField(child=serializers.DictField())
     warnings = serializers.ListField(child=serializers.DictField())
+
+
+class ImportCommitRequestSerializer(serializers.Serializer):
+    """Request serializer for POST /api/v1/import/products/commit/."""
+
+    job_id = serializers.IntegerField(required=True)
+    clear_blank_fields = serializers.BooleanField(required=False, default=False)
+    rows = serializers.ListField(child=serializers.DictField(), required=True)
+
+
+class ImportCommitResponseSerializer(serializers.Serializer):
+    """Response serializer for POST /api/v1/import/products/commit/."""
+
+    job_id = serializers.IntegerField()
+    status = serializers.CharField()
+    committed_at = serializers.DateTimeField()
+    created_companies = serializers.IntegerField()
+    created_products = serializers.IntegerField()
+    updated_products = serializers.IntegerField()
+    created_stock_movements = serializers.IntegerField()

@@ -13,6 +13,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.core.idempotency import IDEMPOTENCY_KEY_PARAMETER, idempotent
 from apps.core.import_pipeline import (
     ENTITY_PRODUCTS,
     ImportPipelineError,
@@ -20,15 +21,26 @@ from apps.core.import_pipeline import (
     parse_import_file,
     validate_product_import_with_db,
 )
+from apps.core.import_service import ImportCommitError, ImportService
 from apps.core.models import AppSettings, AuditLog, GstRate, ImportJob
 from apps.core.serializers import (
     AppSettingsSerializer,
     AuditLogSerializer,
     GstRateCreateSerializer,
     GstRateSerializer,
+    ImportCommitRequestSerializer,
+    ImportCommitResponseSerializer,
     ImportValidateRequestSerializer,
     ImportValidateResponseSerializer,
 )
+from apps.stock.exceptions import StockError
+
+
+def _method_not_allowed(message: str) -> Response:
+    return Response(
+        {"code": METHOD_NOT_ALLOWED, "message": message, "fields": {}},
+        status=status.HTTP_405_METHOD_NOT_ALLOWED,
+    )
 
 
 class HealthCheckView(APIView):
@@ -386,3 +398,94 @@ class ImportProductValidateView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+@extend_schema(
+    tags=["import"],
+    summary="Commit a validated product import job",
+    description="Commit a validated product import in one transaction: creates new "
+    "companies and products, creates opening stock movements through StockService, "
+    "updates master data for existing codes, and writes audit entries. Requires "
+    "Idempotency-Key header.",
+    request=ImportCommitRequestSerializer,
+    responses={
+        200: OpenApiResponse(
+            response=ImportCommitResponseSerializer, description="Import committed"
+        ),
+        400: OpenApiResponse(description="Validation error"),
+        401: OpenApiResponse(description="Unauthenticated"),
+        405: OpenApiResponse(description="Method not allowed"),
+        409: OpenApiResponse(description="Conflict - idempotency key reused"),
+    },
+    parameters=[IDEMPOTENCY_KEY_PARAMETER],
+)
+class ImportProductCommitView(APIView):
+    """POST /api/v1/import/products/commit/ - commit a validated product import.
+
+    POST only: any other method returns a clean 405 METHOD_NOT_ALLOWED.
+    Everything runs inside a single transaction.atomic(). Idempotency-Key is
+    required; the same key with the same payload returns the original result.
+    """
+
+    permission_classes = [IsAuthenticated]
+    serializer_class = ImportCommitRequestSerializer
+    http_method_names = ["post"]
+
+    @idempotent
+    def post(self, request):
+        serializer = ImportCommitRequestSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(
+                {
+                    "code": VALIDATION_ERROR,
+                    "message": "Validation failed",
+                    "fields": {
+                        field: str(errors[0]) if isinstance(errors, list) else str(errors)
+                        for field, errors in serializer.errors.items()
+                    },
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            result = ImportService.commit_product_import(
+                job_id=serializer.validated_data["job_id"],
+                rows=serializer.validated_data["rows"],
+                clear_blank_fields=serializer.validated_data["clear_blank_fields"],
+                request=request,
+                actor=request.user,
+            )
+        except ImportCommitError as exc:
+            return Response(
+                {"code": exc.code, "message": exc.message, "fields": exc.fields},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        except StockError as exc:
+            return Response(
+                {"code": exc.code, "message": exc.message, "fields": exc.fields or {}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        except Exception as exc:  # noqa: BLE001 - stock/DB errors are rolled back by the decorator
+            return Response(
+                {
+                    "code": VALIDATION_ERROR,
+                    "message": str(exc),
+                    "fields": {},
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        return Response(
+            ImportCommitResponseSerializer(result).data,
+            status=status.HTTP_200_OK,
+        )
+
+    def get(self, request):
+        return _method_not_allowed("GET not allowed; use POST to commit an import")
+
+    def put(self, request):
+        return _method_not_allowed("PUT not allowed; use POST to commit an import")
+
+    def patch(self, request):
+        return _method_not_allowed("PATCH not allowed; use POST to commit an import")
+
+    def delete(self, request):
+        return _method_not_allowed("DELETE not allowed; use POST to commit an import")

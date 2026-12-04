@@ -6,6 +6,7 @@ from apps.catalog.views import (
     CompanyActivateView,
     CompanyDeactivateView,
     CompanyDetailView,
+    CompanyLedgerView,
     CompanyListCreateView,
     CompanyPaymentView,
     ProductActivateView,
@@ -25,6 +26,11 @@ urlpatterns = [
         "companies/<int:pk>/payments/",
         CompanyPaymentView.as_view(),
         name="company-payments",
+    ),
+    path(
+        "companies/<int:pk>/ledger/",
+        CompanyLedgerView.as_view(),
+        name="company-ledger",
     ),
     path(
         "companies/<int:pk>/deactivate/",

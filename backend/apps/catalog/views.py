@@ -30,10 +30,15 @@ from apps.core.idempotency import IDEMPOTENCY_KEY_PARAMETER, idempotent
 from apps.core.models import GstRate
 from apps.purchasing.api_errors import company_payment_error_response, serializer_error_response
 from apps.purchasing.serializers import (
+    CompanyLedgerSerializer,
     CompanyPaymentCreateSerializer,
     CompanyPaymentSerializer,
 )
-from apps.purchasing.services import CompanyPaymentError, CompanyPaymentService
+from apps.purchasing.services import (
+    CompanyLedgerService,
+    CompanyPaymentError,
+    CompanyPaymentService,
+)
 
 ORDERING_FIELDS = {"name", "created_at", "-name", "-created_at"}
 SEARCH_FIELDS = ("name", "gstin", "phone")
@@ -330,6 +335,55 @@ class CompanyActivateView(APIView):
             return _company_not_found()
         instance = CompanyService.activate_company(company, request)
         return Response(CompanySerializer(instance, context={"request": request}).data)
+
+
+class CompanyLedgerView(APIView):
+    """GET /api/v1/companies/{id}/ledger/ — company ledger (T-405).
+
+    Returns purchases, payments, purchase returns, outstanding dues, stock
+    value and (placeholder) sales and profit info for the company.
+    """
+
+    permission_classes = [IsAuthenticated]
+    serializer_class = CompanyLedgerSerializer
+
+    @extend_schema(
+        operation_id="companiesLedger",
+        tags=["catalog"],
+        summary="Get company ledger",
+        description="Purchases, payments, purchase returns, outstanding dues, "
+        "stock value and sales/profit info for the company. Unknown company "
+        "returns 404.",
+        responses={
+            200: CompanyLedgerSerializer,
+            401: OpenApiResponse(description="Unauthenticated"),
+            404: OpenApiResponse(description="Company not found"),
+        },
+    )
+    def get(self, request, pk):
+        try:
+            company = Company.objects.get(pk=pk)
+        except Company.DoesNotExist:
+            return _company_not_found()
+        ledger = CompanyLedgerService.get_ledger(company)
+        serializer = CompanyLedgerSerializer(ledger)
+        return Response(serializer.data)
+
+    @extend_schema(exclude=True)
+    def post(self, request, pk):
+        return _method_not_allowed("POST not allowed; ledger is read-only")
+
+    @extend_schema(exclude=True)
+    def put(self, request, pk):
+        return _method_not_allowed("PUT not allowed; ledger is read-only")
+
+    @extend_schema(exclude=True)
+    def patch(self, request, pk):
+        return _method_not_allowed("PATCH not allowed; ledger is read-only")
+
+    @extend_schema(exclude=True)
+    def delete(self, request, pk):
+        return _method_not_allowed("DELETE not allowed; ledger is read-only")
 
 
 # ---------------------------------------------------------------------------

@@ -14,7 +14,7 @@ from common.errors import (
     PRODUCT_NOT_BILLING_READY,
     VALIDATION_ERROR,
 )
-from common.money import q2
+from common.money import q2, q3
 from django.db import transaction
 from django.db.models import F, Sum
 
@@ -35,6 +35,7 @@ from apps.purchasing.models import (
     PurchaseReturn,
     PurchaseReturnItem,
 )
+from apps.purchasing.selectors import get_company_ledger
 from apps.stock.exceptions import StockError
 from apps.stock.models import MovementType
 from apps.stock.services import MovementRequest, StockService
@@ -864,3 +865,38 @@ class PurchaseReturnService:
             )
 
         return purchase_return
+
+
+class CompanyLedgerService:
+    """Read-only company ledger (T-405).
+
+    Company dues are computed as purchases total minus payments total minus
+    purchase returns total; no dues column is stored on Company. Stock value is
+    qty_on_hand x avg_buying_price across the company's products, where the
+    stock fields are maintained exclusively by StockService. Company-wise sales
+    and profit are not yet sourced from invoices (T-1102) and are reported as
+    zero.
+
+    The read query lives in :mod:`apps.purchasing.selectors`; this service only
+    formats the raw aggregates as strings (money q2 / q3).
+    """
+
+    @classmethod
+    def get_ledger(cls, company: Company) -> dict:
+        """Return the ledger totals for ``company`` as strings (money q2)."""
+        raw = get_company_ledger(company)
+        return {
+            "company": company.id,
+            "company_name": company.name,
+            "purchases_total": str(q2(raw["purchases_total"])),
+            "payments_total": str(q2(raw["payments_total"])),
+            "purchase_returns_total": str(q2(raw["purchase_returns_total"])),
+            "outstanding_dues": str(q2(raw["outstanding_dues"])),
+            "stock_units": str(q3(raw["stock_units"])),
+            "stock_value": str(q2(raw["stock_value"])),
+            "sales_total": str(q2(raw["sales_total"])),
+            "gross_profit": str(q2(raw["gross_profit"])),
+            "profit_after_commission": str(q2(raw["profit_after_commission"])),
+            "net_profit": str(q2(raw["net_profit"])),
+            "profit_complete": raw["profit_complete"],
+        }

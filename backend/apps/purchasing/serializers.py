@@ -444,3 +444,26 @@ class PurchaseReturnSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
         read_only_fields = fields
+
+
+class CompanyLedgerSerializer(serializers.Serializer):
+    """Read-only representation of GET /api/v1/companies/{id}/ledger/ (T-405).
+
+    All money fields are strings quantized to 2 decimals (ROUND_HALF_UP).
+    Company-wise sales and profit are not yet sourced from invoices (T-1102)
+    and are reported as zero pending that work.
+    """
+
+    company = serializers.IntegerField(read_only=True)
+    company_name = serializers.CharField(read_only=True)
+    purchases_total = serializers.CharField(read_only=True)
+    payments_total = serializers.CharField(read_only=True)
+    purchase_returns_total = serializers.CharField(read_only=True)
+    outstanding_dues = serializers.CharField(read_only=True)
+    stock_units = serializers.CharField(read_only=True)
+    stock_value = serializers.CharField(read_only=True)
+    sales_total = serializers.CharField(read_only=True)
+    gross_profit = serializers.CharField(read_only=True)
+    profit_after_commission = serializers.CharField(read_only=True)
+    net_profit = serializers.CharField(read_only=True)
+    profit_complete = serializers.BooleanField(read_only=True)

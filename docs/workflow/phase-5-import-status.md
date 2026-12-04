@@ -1,0 +1,13 @@
+# Phase 5 — Import (Excel Import) Status
+
+Gate 5: your own Excel file imports through Swagger with a preview, and opening stock appears in stock movements.
+
+| Task | Title | Depends on | Status | Report | Findings | Approved |
+|------|-------|------------|--------|--------|----------|----------|
+| T-501 | Import framework (parser/validator/report) | Phase 4 (T-401..T-405 approved) | review | docs/workflow/reports/T-501-report.md | — | — |
+| T-502 | Validate/preview endpoint (Swagger) | T-501 | pending | — | — | — |
+| T-503 | Commit import (products + opening stock via StockService) | T-502 | pending | — | — | — |
+| T-504 | Template download + Excel export | T-503 | pending | — | — | — |
+
+Status values: `pending` \| `in-progress` \| `review` \| `changes-requested` \| `approved` \| `blocked`.
+Rule: a new Agent Manager session starts only when the prior task is `approved`.

@@ -364,3 +364,59 @@ def series_start_locked() -> bool:
     in settings can no longer be changed.
     """
     return NumberSeries.objects.filter(series_code="INV").exists()
+
+
+class ImportJob(models.Model):
+    """
+    Import job record for Excel imports (products, customers, brokers, employees, opening-stock).
+
+    Tracks upload, validation and commit state per job. Nothing is committed
+    until the job is validated and explicitly committed.
+    """
+
+    STATUS_VALIDATED = "VALIDATED"
+    STATUS_COMMITTED = "COMMITTED"
+    STATUS_FAILED = "FAILED"
+
+    STATUS_CHOICES = [
+        (STATUS_VALIDATED, "Validated"),
+        (STATUS_COMMITTED, "Committed"),
+        (STATUS_FAILED, "Failed"),
+    ]
+
+    ENTITY_PRODUCTS = "products"
+    ENTITY_CUSTOMERS = "customers"
+    ENTITY_BROKERS = "brokers"
+    ENTITY_EMPLOYEES = "employees"
+    ENTITY_OPENING_STOCK = "opening-stock"
+
+    ENTITY_CHOICES = [
+        (ENTITY_PRODUCTS, "Products"),
+        (ENTITY_CUSTOMERS, "Customers"),
+        (ENTITY_BROKERS, "Brokers"),
+        (ENTITY_EMPLOYEES, "Employees"),
+        (ENTITY_OPENING_STOCK, "Opening Stock"),
+    ]
+
+    entity = models.CharField(max_length=50, choices=ENTITY_CHOICES)
+    filename = models.CharField(max_length=500)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_FAILED)
+    total_rows = models.PositiveIntegerField(default=0)
+    valid_rows = models.PositiveIntegerField(default=0)
+    error_rows = models.PositiveIntegerField(default=0)
+    errors_json = models.JSONField(null=True, blank=True)
+    committed_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["entity", "status"]),
+            models.Index(fields=["created_at"]),
+        ]
+        verbose_name = "Import Job"
+        verbose_name_plural = "Import Jobs"
+
+    def __str__(self):
+        return f"ImportJob({self.entity}, {self.filename}, {self.status})"

@@ -2186,6 +2186,264 @@
                 }
             }
         },
+        "/api/v1/purchase-returns/": {
+            "get": {
+                "operationId": "purchaseReturnsList",
+                "description": "Paginated list of purchase returns. Filter by company.",
+                "summary": "List purchase returns",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "company",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Filter by company id"
+                    },
+                    {
+                        "in": "query",
+                        "name": "ordering",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Ordering field (prefix '-' for descending)"
+                    },
+                    {
+                        "in": "query",
+                        "name": "page",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Page number"
+                    },
+                    {
+                        "in": "query",
+                        "name": "page_size",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Page size (max 100)"
+                    }
+                ],
+                "tags": [
+                    "purchasing"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PaginatedPurchaseReturnList"
+                                }
+                            }
+                        },
+                        "description": "Paginated list of purchase returns"
+                    },
+                    "400": {
+                        "description": "Validation error"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "purchaseReturnsCreate",
+                "description": "Return stock to a company with GST reversed. Requires Idempotency-Key header.",
+                "summary": "Create a purchase return",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Idempotency-Key",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Idempotency key (UUID). Required for create endpoints. Same key with same payload returns cached response. Same key with different payload returns 409.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "purchasing"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PurchaseReturnCreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PurchaseReturnCreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PurchaseReturnCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PurchaseReturn"
+                                }
+                            }
+                        },
+                        "description": "Purchase return created"
+                    },
+                    "400": {
+                        "description": "Validation error"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "409": {
+                        "description": "Conflict - idempotency key reused or stock rule"
+                    }
+                }
+            },
+            "put": {
+                "operationId": "purchase_returns_update",
+                "description": "GET and POST /api/v1/purchase-returns/.",
+                "tags": [
+                    "purchase-returns"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PurchaseReturn"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "purchase_returns_partial_update",
+                "description": "GET and POST /api/v1/purchase-returns/.",
+                "tags": [
+                    "purchase-returns"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PurchaseReturn"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "delete": {
+                "operationId": "purchase_returns_destroy",
+                "description": "GET and POST /api/v1/purchase-returns/.",
+                "tags": [
+                    "purchase-returns"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/purchase-returns/{id}/": {
+            "get": {
+                "operationId": "purchaseReturnsRetrieve",
+                "description": "GET /api/v1/purchase-returns/{id}/ - single purchase return detail.",
+                "summary": "Get a purchase return",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "purchasing"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/PurchaseReturn"
+                                }
+                            }
+                        },
+                        "description": "Purchase return detail"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "404": {
+                        "description": "Purchase return not found"
+                    }
+                }
+            }
+        },
         "/api/v1/purchases/": {
             "get": {
                 "operationId": "purchasesList",
@@ -4395,6 +4653,37 @@
                     }
                 }
             },
+            "PaginatedPurchaseReturnList": {
+                "type": "object",
+                "required": [
+                    "count",
+                    "results"
+                ],
+                "properties": {
+                    "count": {
+                        "type": "integer",
+                        "example": 123
+                    },
+                    "next": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "uri",
+                        "example": "http://api.example.org/accounts/?page=4"
+                    },
+                    "previous": {
+                        "type": "string",
+                        "nullable": true,
+                        "format": "uri",
+                        "example": "http://api.example.org/accounts/?page=2"
+                    },
+                    "results": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PurchaseReturn"
+                        }
+                    }
+                }
+            },
             "PaginatedReadinessItemList": {
                 "type": "object",
                 "required": [
@@ -5298,6 +5587,256 @@
                     "product_id",
                     "quantity",
                     "unit_price"
+                ]
+            },
+            "PurchaseReturn": {
+                "type": "object",
+                "description": "Read-only representation of a purchase return, with its lines.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "return_no": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "company": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "company_name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "purchase": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "return_date": {
+                        "type": "string",
+                        "format": "date",
+                        "readOnly": true
+                    },
+                    "reason": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "taxable_total": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "gst_total": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "recoverable_gst_reversed": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "non_recoverable_gst_reversed": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "total": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "notes": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PurchaseReturnItem"
+                        },
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "company",
+                    "company_name",
+                    "created_at",
+                    "gst_total",
+                    "id",
+                    "items",
+                    "non_recoverable_gst_reversed",
+                    "notes",
+                    "purchase",
+                    "reason",
+                    "recoverable_gst_reversed",
+                    "return_date",
+                    "return_no",
+                    "taxable_total",
+                    "total",
+                    "updated_at"
+                ]
+            },
+            "PurchaseReturnCreateRequest": {
+                "type": "object",
+                "description": "Request validator for POST /api/v1/purchase-returns/.",
+                "properties": {
+                    "company": {
+                        "type": "integer"
+                    },
+                    "return_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PurchaseReturnItemRequestRequest"
+                        }
+                    }
+                },
+                "required": [
+                    "company",
+                    "items",
+                    "return_date"
+                ]
+            },
+            "PurchaseReturnItem": {
+                "type": "object",
+                "description": "Read-only representation of a purchase-return line. Decimals render as strings.",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "purchase_return": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "product": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "product_code": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "product_name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "purchase_item_id": {
+                        "type": "integer",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,7}(?:\\.\\d{0,3})?$",
+                        "readOnly": true
+                    },
+                    "unit_price": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "taxable_value": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "gst_amount": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "valuation_cost_per_unit": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,4})?$",
+                        "readOnly": true
+                    },
+                    "line_total": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$",
+                        "readOnly": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "gst_amount",
+                    "id",
+                    "line_total",
+                    "product",
+                    "product_code",
+                    "product_name",
+                    "purchase_item_id",
+                    "purchase_return",
+                    "quantity",
+                    "taxable_value",
+                    "unit_price",
+                    "valuation_cost_per_unit"
+                ]
+            },
+            "PurchaseReturnItemRequestRequest": {
+                "type": "object",
+                "description": "Request validator for a single purchase-return line.",
+                "properties": {
+                    "product_id": {
+                        "type": "integer"
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "purchase_item_id": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "unit_price": {
+                        "type": "string"
+                    },
+                    "gst_rate": {
+                        "type": "string"
+                    },
+                    "itc_eligible": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "product_id",
+                    "quantity"
                 ]
             },
             "ReadinessItem": {

@@ -12,7 +12,13 @@ from common.money import D
 from rest_framework import serializers
 
 from apps.catalog.models import Company, Product
-from apps.purchasing.models import CompanyPayment, Purchase, PurchaseItem
+from apps.purchasing.models import (
+    CompanyPayment,
+    Purchase,
+    PurchaseItem,
+    PurchaseReturn,
+    PurchaseReturnItem,
+)
 
 _DECIMAL_TEXT = re.compile(r"^[0-9]+(\.[0-9]+)?$")
 
@@ -277,6 +283,163 @@ class CompanyPaymentSerializer(serializers.ModelSerializer):
             "reference",
             "note",
             "idempotency_key",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = fields
+
+
+class PurchaseReturnItemRequestSerializer(serializers.Serializer):
+    """Request validator for a single purchase-return line."""
+
+    product_id = serializers.IntegerField()
+    quantity = serializers.CharField()
+    purchase_item_id = serializers.IntegerField(required=False, allow_null=True, default=None)
+    unit_price = serializers.CharField(required=False, allow_blank=True, default=None)
+    gst_rate = serializers.CharField(required=False, allow_blank=True, default=None)
+    itc_eligible = serializers.BooleanField(required=False, default=None)
+
+    def validate_product_id(self, value):
+        try:
+            product = Product.objects.get(pk=value)
+        except Product.DoesNotExist:
+            raise serializers.ValidationError("Unknown product.", code=VALIDATION_ERROR) from None
+        if not product.is_active:
+            raise serializers.ValidationError("Product is not active.", code=VALIDATION_ERROR)
+        return value
+
+    def validate_quantity(self, value):
+        return _parse_decimal_string(
+            value,
+            value,
+            field="quantity",
+            zero_allowed=False,
+            max_decimals=3,
+            max_integer_digits=7,
+        )
+
+    def validate_unit_price(self, value):
+        if value is None or value == "":
+            return None
+        return _parse_decimal_string(
+            value,
+            value,
+            field="unit_price",
+            zero_allowed=True,
+            max_decimals=2,
+            max_integer_digits=10,
+        )
+
+    def validate_gst_rate(self, value):
+        if value is None or value == "":
+            return None
+        return _parse_decimal_string(
+            value,
+            value,
+            field="gst_rate",
+            zero_allowed=True,
+            max_decimals=2,
+        )
+
+
+class PurchaseReturnCreateSerializer(serializers.Serializer):
+    """Request validator for POST /api/v1/purchase-returns/."""
+
+    company = serializers.IntegerField()
+    return_date = serializers.DateField()
+    reason = serializers.CharField(required=False, allow_blank=True, default="")
+    items = serializers.ListField(child=PurchaseReturnItemRequestSerializer(), allow_empty=False)
+
+    def validate_company(self, value):
+        try:
+            company = Company.objects.get(pk=value)
+        except Company.DoesNotExist:
+            raise serializers.ValidationError("Unknown company.", code=VALIDATION_ERROR) from None
+        if not company.is_active:
+            raise serializers.ValidationError("Company is not active.", code=VALIDATION_ERROR)
+        return company
+
+    def validate_items(self, value):
+        raw_items = self.initial_data.get("items", [])
+        if not isinstance(raw_items, list):
+            raise serializers.ValidationError("items must be a list")
+        for idx, raw_item in enumerate(raw_items):
+            if not isinstance(raw_item, dict):
+                raise serializers.ValidationError({"items": f"items[{idx}] must be an object"})
+            if not isinstance(raw_item.get("quantity"), str):
+                raise serializers.ValidationError(
+                    {"items": f"items[{idx}].quantity must be sent as a JSON string"}
+                )
+            raw_pi = raw_item.get("purchase_item_id")
+            if isinstance(raw_pi, bool) or (raw_pi is not None and not isinstance(raw_pi, int)):
+                raise serializers.ValidationError(
+                    {"items": f"items[{idx}].purchase_item_id must be an integer"}
+                )
+            raw_up = raw_item.get("unit_price")
+            if raw_up not in (None, "") and not isinstance(raw_up, str):
+                raise serializers.ValidationError(
+                    {"items": f"items[{idx}].unit_price must be sent as a JSON string"}
+                )
+            raw_rate = raw_item.get("gst_rate")
+            if raw_rate not in (None, "") and not isinstance(raw_rate, str):
+                raise serializers.ValidationError(
+                    {"items": f"items[{idx}].gst_rate must be sent as a JSON string"}
+                )
+        return value
+
+
+class PurchaseReturnItemSerializer(serializers.ModelSerializer):
+    """Read-only representation of a purchase-return line. Decimals render as strings."""
+
+    product_code = serializers.CharField(source="product.product_code", read_only=True)
+    product_name = serializers.CharField(source="product.product_type", read_only=True)
+    purchase_item_id = serializers.IntegerField(
+        source="purchase_item.id", read_only=True, allow_null=True
+    )
+
+    class Meta:
+        model = PurchaseReturnItem
+        fields = [
+            "id",
+            "purchase_return",
+            "product",
+            "product_code",
+            "product_name",
+            "purchase_item_id",
+            "quantity",
+            "unit_price",
+            "taxable_value",
+            "gst_amount",
+            "valuation_cost_per_unit",
+            "line_total",
+            "created_at",
+        ]
+        read_only_fields = fields
+
+
+class PurchaseReturnSerializer(serializers.ModelSerializer):
+    """Read-only representation of a purchase return, with its lines."""
+
+    company_name = serializers.CharField(source="company.name", read_only=True)
+    items = PurchaseReturnItemSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = PurchaseReturn
+        fields = [
+            "id",
+            "return_no",
+            "company",
+            "company_name",
+            "purchase",
+            "return_date",
+            "reason",
+            "taxable_total",
+            "gst_total",
+            "recoverable_gst_reversed",
+            "non_recoverable_gst_reversed",
+            "total",
+            "notes",
+            "items",
             "created_at",
             "updated_at",
         ]

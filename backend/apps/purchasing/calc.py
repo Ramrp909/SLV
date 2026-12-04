@@ -161,3 +161,115 @@ def purchase_totals(lines: list[PurchaseLineResult]) -> PurchaseLineResult:
         inventory_cost_per_unit=ZERO_MONEY,
         line_total=q2(safe_sum(line.line_total for line in lines)),
     )
+
+
+@dataclass(frozen=True)
+class PurchaseReturnLineResult:
+    """Every stored figure for a single purchase-return line.
+
+    GST is reversed in proportion to the returned quantity (blueprint 6.9/6.10).
+    The valuation cost per unit is the inventory cost of the purchase line being
+    returned (provisional rule, open item 13.14); the running average is
+    recalculated by ``apps.stock.costing.after_purchase_return`` through
+    StockService for movement type ``PURCHASE_RETURN``.
+    """
+
+    taxable_value: Decimal
+    gst_amount: Decimal
+    recoverable_gst: Decimal
+    non_recoverable_gst: Decimal
+    line_total: Decimal
+    valuation_cost_per_unit: Decimal
+
+
+def purchase_return_line(
+    *,
+    quantity: Decimal,
+    line_taxable_value: Decimal,
+    line_gst_amount: Decimal,
+    line_recoverable_gst: Decimal,
+    line_non_recoverable_gst: Decimal,
+    line_quantity: Decimal,
+    valuation_cost_per_unit: Decimal,
+) -> PurchaseReturnLineResult:
+    """Reverse a purchase line's GST and value in proportion to ``quantity``.
+
+    ``quantity`` must be positive and not exceed ``line_quantity`` (the
+    originally purchased quantity). Each figure is quantised to 2 decimals with
+    ROUND_HALF_UP; the valuation cost is passed through as-is (it is already a
+    q4 inventory cost).
+    """
+    quantity = _require_finite(D(quantity), "quantity")
+    line_taxable_value = _require_finite(D(line_taxable_value), "line_taxable_value")
+    line_gst_amount = _require_finite(D(line_gst_amount), "line_gst_amount")
+    line_recoverable_gst = _require_finite(D(line_recoverable_gst), "line_recoverable_gst")
+    line_non_recoverable_gst = _require_finite(
+        D(line_non_recoverable_gst), "line_non_recoverable_gst"
+    )
+    line_quantity = _require_finite(D(line_quantity), "line_quantity")
+    valuation_cost_per_unit = _require_finite(D(valuation_cost_per_unit), "valuation_cost_per_unit")
+
+    if quantity <= 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "quantity must be positive",
+            {"quantity": "must be positive"},
+        )
+    if line_quantity <= 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "line quantity must be positive",
+            {"line_quantity": "must be positive"},
+        )
+    if quantity > line_quantity:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "return quantity cannot exceed the purchased quantity",
+            {"quantity": "exceeds purchased quantity"},
+        )
+    if valuation_cost_per_unit < 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "valuation cost must not be negative",
+            {"valuation_cost_per_unit": "must not be negative"},
+        )
+    if line_taxable_value < 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "line taxable value must not be negative",
+            {"line_taxable_value": "must not be negative"},
+        )
+    if line_gst_amount < 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "line GST amount must not be negative",
+            {"line_gst_amount": "must not be negative"},
+        )
+    if line_recoverable_gst < 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "line recoverable GST must not be negative",
+            {"line_recoverable_gst": "must not be negative"},
+        )
+    if line_non_recoverable_gst < 0:
+        raise PurchaseCalcError(
+            VALIDATION_ERROR,
+            "line non-recoverable GST must not be negative",
+            {"line_non_recoverable_gst": "must not be negative"},
+        )
+
+    proportion = quantity / line_quantity
+    taxable_value = q2(line_taxable_value * proportion)
+    gst_amount = q2(line_gst_amount * proportion)
+    recoverable_gst = q2(line_recoverable_gst * proportion)
+    non_recoverable_gst = q2(line_non_recoverable_gst * proportion)
+    line_total = q2(taxable_value + gst_amount)
+
+    return PurchaseReturnLineResult(
+        taxable_value=taxable_value,
+        gst_amount=gst_amount,
+        recoverable_gst=recoverable_gst,
+        non_recoverable_gst=non_recoverable_gst,
+        line_total=line_total,
+        valuation_cost_per_unit=valuation_cost_per_unit,
+    )

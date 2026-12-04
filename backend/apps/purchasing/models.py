@@ -111,6 +111,120 @@ class PurchaseItem(models.Model):
         return f"{self.purchase.purchase_no} x {self.product.product_code}"
 
 
+class PurchaseReturn(models.Model):
+    """One purchase return: stock returned to a company with GST reversed.
+
+    Blueprints 6.9, 6.10 and 7.3 (purchase_returns). Numbered from the ``PR``
+    series. Amounts reduce the company's computed dues (see
+    ``CompanyPaymentService``). Append-only: issued returns are never edited or
+    deleted; corrections are new rows.
+    """
+
+    return_no = models.CharField(max_length=20, unique=True)
+    idempotency_key = models.UUIDField(unique=True)
+    purchase = models.ForeignKey(
+        Purchase,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="purchase_returns",
+    )
+    company = models.ForeignKey(Company, on_delete=models.PROTECT, related_name="purchase_returns")
+    return_date = models.DateField()
+    reason = models.TextField(blank=True, default="")
+    taxable_total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    gst_total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    recoverable_gst_reversed = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    non_recoverable_gst_reversed = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    notes = models.TextField(blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-return_date", "-id"]
+        indexes = [
+            Index(fields=["company", "return_date"], name="pur_ret_comp_date_idx"),
+        ]
+        constraints = [
+            CheckConstraint(check=Q(total__gte=0), name="purchase_return_total_nonnegative"),
+        ]
+
+    def __str__(self):
+        return self.return_no
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise ValidationError(
+                "Purchase return is append-only; existing entries cannot be modified."
+            )
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("Purchase return is append-only; entries cannot be deleted.")
+
+
+class PurchaseReturnItem(models.Model):
+    """One line of a purchase return.
+
+    ``valuation_cost_per_unit`` is the inventory cost of the returned purchase
+    line (provisional rule, open item 13.14) or the current average cost when no
+    purchase line is referenced. Stock leaves at this cost via
+    ``StockService`` with movement type ``PURCHASE_RETURN``.
+    """
+
+    purchase_return = models.ForeignKey(
+        PurchaseReturn,
+        on_delete=models.PROTECT,
+        related_name="items",
+        db_column="return_id",
+    )
+    product = models.ForeignKey(
+        Product, on_delete=models.PROTECT, related_name="purchase_return_items"
+    )
+    purchase_item = models.ForeignKey(
+        PurchaseItem,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="purchase_return_items",
+    )
+    quantity = models.DecimalField(max_digits=10, decimal_places=3)
+    unit_price = models.DecimalField(max_digits=12, decimal_places=2)
+    taxable_value = models.DecimalField(max_digits=12, decimal_places=2)
+    gst_amount = models.DecimalField(max_digits=12, decimal_places=2)
+    valuation_cost_per_unit = models.DecimalField(max_digits=14, decimal_places=4)
+    line_total = models.DecimalField(max_digits=12, decimal_places=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+        indexes = [
+            Index(fields=["purchase_return", "id"], name="pur_ret_item_ret_idx"),
+            Index(fields=["product"], name="pur_ret_item_prod_idx"),
+            Index(fields=["purchase_item"], name="pur_ret_item_pi_idx"),
+        ]
+        constraints = [
+            CheckConstraint(check=Q(quantity__gt=0), name="purchase_return_item_quantity_positive"),
+            CheckConstraint(
+                check=Q(unit_price__gte=0), name="purchase_return_item_unit_price_nonnegative"
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.purchase_return.return_no} x {self.product.product_code}"
+
+    def save(self, *args, **kwargs):
+        if self.pk is not None:
+            raise ValidationError(
+                "Purchase return item is append-only; existing entries cannot be modified."
+            )
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("Purchase return item is append-only; entries cannot be deleted.")
+
+
 class CompanyPayment(models.Model):
     """One payment to a company, optionally allocated to a specific purchase.
 

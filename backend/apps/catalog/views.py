@@ -9,12 +9,15 @@ from common.errors import (
     PACK_CHANGE_NOT_ALLOWED,
     VALIDATION_ERROR,
 )
+from common.excel import ExcelExporter
 from common.pagination import StandardPagination
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Exists, F, OuterRef, Q
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import status
+from rest_framework.negotiation import DefaultContentNegotiation
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -27,6 +30,7 @@ from apps.catalog.services import (
     ProductService,
 )
 from apps.core.idempotency import IDEMPOTENCY_KEY_PARAMETER, idempotent
+from apps.core.import_pipeline import TEMPLATE_HEADERS
 from apps.core.models import GstRate
 from apps.purchasing.api_errors import company_payment_error_response, serializer_error_response
 from apps.purchasing.serializers import (
@@ -1125,3 +1129,148 @@ class CompanyPaymentView(APIView):
     @extend_schema(exclude=True)
     def delete(self, request, pk):
         return _method_not_allowed("DELETE not allowed; company payments are append-only")
+
+
+# ---------------------------------------------------------------------------
+# Product export
+# ---------------------------------------------------------------------------
+
+
+def _product_export_row(product: Product) -> list:
+    """Build one template-aligned row from a product's current master data.
+
+    Stock columns (opening_qty, buying_price) read the StockService-managed
+    quantities (qty_on_hand, avg_buying_price) and are never written through
+    Product.save().
+    """
+    return [
+        product.product_code,
+        product.company.name,
+        product.category,
+        product.product_type,
+        product.sub_type,
+        product.sub_sub_type,
+        product.pack_size,
+        product.pack_unit,
+        product.qty_on_hand,
+        product.avg_buying_price,
+        product.selling_price,
+        product.gst_rate,
+        product.hsn_code,
+        product.min_stock,
+        "Y" if product.track_stock else "N",
+        "Y" if product.is_active else "N",
+        product.description,
+    ]
+
+
+class _ExportContentNegotiator(DefaultContentNegotiation):
+    """Content negotiator for the product export endpoint.
+
+    Ignores the ``?format=`` query param entirely. DRF's default URL format
+    override reads ``?format=`` and filters renderers by it, which would raise
+    406 for ``?format=xlsx`` because xlsx is not a renderer format. This endpoint
+    owns ``format`` for export-format validation and returns a FileResponse, so
+    content negotiation is irrelevant here.
+    """
+
+    def select_renderer(self, request, renderers, format_suffix=None):
+        return renderers[0], renderers[0].media_type
+
+
+@extend_schema(
+    tags=["catalog"],
+    summary="Export all products to Excel",
+    description="GET /api/v1/products/export/?format=xlsx - exports every product "
+    "(honouring the same list filters as /api/v1/products/) to an .xlsx workbook "
+    "whose 'Products' sheet uses the import template headers. The optional "
+    "``format`` query param defaults to ``xlsx``; any other value is rejected "
+    "with 400 VALIDATION_ERROR.",
+    parameters=[
+        OpenApiParameter(
+            name="format",
+            type=str,
+            description='Export format (default "xlsx"; only "xlsx" is supported).',
+        ),
+        OpenApiParameter(name="company", type=int, description="Company id (exact)."),
+        OpenApiParameter(name="category", type=str, description="Case-insensitive exact category."),
+        OpenApiParameter(
+            name="product_type", type=str, description="Case-insensitive exact product type."
+        ),
+        OpenApiParameter(name="sub_type", type=str, description="Case-insensitive exact sub type."),
+        OpenApiParameter(
+            name="sub_sub_type", type=str, description="Case-insensitive exact sub-sub type."
+        ),
+        OpenApiParameter(
+            name="pack_unit", type=str, description="Case-insensitive exact pack unit."
+        ),
+        OpenApiParameter(name="is_active", type=bool, description="Filter by active flag."),
+        OpenApiParameter(name="track_stock", type=bool, description="Filter by track_stock flag."),
+        OpenApiParameter(
+            name="billing_ready", type=bool, description="Filter by billing readiness."
+        ),
+        OpenApiParameter(
+            name="stock_status",
+            type=str,
+            description="in: qty_on_hand>0; low: 0<qty_on_hand<=min_stock with track_stock; out: track_stock and qty_on_hand<=0.",
+        ),
+        OpenApiParameter(name="search", type=str, description="Space-separated search terms."),
+        OpenApiParameter(
+            name="ordering",
+            type=str,
+            description="product_code, product_type, sub_type, created_at, qty_on_hand, selling_price (prefix '-' for desc).",
+        ),
+    ],
+    responses={
+        200: OpenApiResponse(response=OpenApiTypes.BINARY, description="Excel export file"),
+        400: OpenApiResponse(description="Validation error (invalid format or filter)"),
+        401: OpenApiResponse(description="Unauthenticated"),
+        405: OpenApiResponse(description="Method not allowed"),
+    },
+)
+class ProductExportView(APIView):
+    """GET /api/v1/products/export/?format=xlsx - export products to Excel."""
+
+    permission_classes = [IsAuthenticated]
+    http_method_names = ["get", "post", "put", "patch", "delete"]
+
+    def get_content_negotiator(self):
+        return _ExportContentNegotiator()
+
+    def get(self, request):
+        fmt = request.query_params.get("format", "xlsx")
+        if fmt != "xlsx":
+            return Response(
+                {
+                    "code": VALIDATION_ERROR,
+                    "message": 'Unsupported export format. Only "xlsx" is supported.',
+                    "fields": {"format": f"Invalid format: {fmt!r}"},
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        queryset, error = _build_product_queryset(request)
+        if error:
+            return error
+
+        exporter = ExcelExporter()
+        exporter.add_sheet(
+            "Products", list(TEMPLATE_HEADERS), [_product_export_row(p) for p in queryset]
+        )
+        return exporter.to_file_response("product-export.xlsx")
+
+    @extend_schema(exclude=True)
+    def post(self, request):
+        return _method_not_allowed("POST not allowed; use GET to export products")
+
+    @extend_schema(exclude=True)
+    def put(self, request):
+        return _method_not_allowed("PUT not allowed; use GET to export products")
+
+    @extend_schema(exclude=True)
+    def patch(self, request):
+        return _method_not_allowed("PATCH not allowed; use GET to export products")
+
+    @extend_schema(exclude=True)
+    def delete(self, request):
+        return _method_not_allowed("DELETE not allowed; use GET to export products")

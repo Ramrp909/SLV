@@ -4,8 +4,11 @@ import os
 import tempfile
 
 from common.errors import METHOD_NOT_ALLOWED, NOT_FOUND, VALIDATION_ERROR
+from common.excel import XLSX_CONTENT_TYPE
 from common.pagination import StandardPagination
-from django.http import JsonResponse
+from django.conf import settings
+from django.http import FileResponse, JsonResponse
+from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import status
 from rest_framework.parsers import FormParser, MultiPartParser
@@ -489,3 +492,60 @@ class ImportProductCommitView(APIView):
 
     def delete(self, request):
         return _method_not_allowed("DELETE not allowed; use POST to commit an import")
+
+
+_TEMPLATE_PATH = settings.BASE_DIR.parent / "docs" / "templates" / "product-import-template.xlsx"
+
+
+@extend_schema(
+    tags=["import"],
+    summary="Download the blank product import Excel template",
+    description="GET /api/v1/import/products/template/ - serves the real template "
+    "workbook (docs/templates/product-import-template.xlsx) whose 'Products' "
+    "sheet row 1 matches the import template headers exactly.",
+    responses={
+        200: OpenApiResponse(response=OpenApiTypes.BINARY, description="Excel template file"),
+        401: OpenApiResponse(description="Unauthenticated"),
+        404: OpenApiResponse(description="Template file not found"),
+        405: OpenApiResponse(description="Method not allowed"),
+    },
+)
+class ImportProductTemplateView(APIView):
+    """GET /api/v1/import/products/template/ - download the blank product import template."""
+
+    permission_classes = [IsAuthenticated]
+    http_method_names = ["get", "post", "put", "patch", "delete"]
+
+    def get(self, request):
+        if not _TEMPLATE_PATH.exists():
+            return Response(
+                {
+                    "code": NOT_FOUND,
+                    "message": "Import template file not found",
+                    "fields": {},
+                },
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        response = FileResponse(
+            _TEMPLATE_PATH.open("rb"),
+            as_attachment=True,
+            filename="product-import-template.xlsx",
+        )
+        response["Content-Type"] = XLSX_CONTENT_TYPE
+        return response
+
+    @extend_schema(exclude=True)
+    def post(self, request):
+        return _method_not_allowed("POST not allowed; use GET to download the template")
+
+    @extend_schema(exclude=True)
+    def put(self, request):
+        return _method_not_allowed("PUT not allowed; use GET to download the template")
+
+    @extend_schema(exclude=True)
+    def patch(self, request):
+        return _method_not_allowed("PATCH not allowed; use GET to download the template")
+
+    @extend_schema(exclude=True)
+    def delete(self, request):
+        return _method_not_allowed("DELETE not allowed; use GET to download the template")

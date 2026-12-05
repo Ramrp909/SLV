@@ -1635,6 +1635,46 @@
                 }
             }
         },
+        "/api/v1/import/products/template/": {
+            "get": {
+                "operationId": "import_products_template_retrieve",
+                "description": "GET /api/v1/import/products/template/ - serves the real template workbook (docs/templates/product-import-template.xlsx) whose 'Products' sheet row 1 matches the import template headers exactly.",
+                "summary": "Download the blank product import Excel template",
+                "tags": [
+                    "import"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": "Excel template file"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "404": {
+                        "description": "Template file not found"
+                    },
+                    "405": {
+                        "description": "Method not allowed"
+                    }
+                }
+            }
+        },
         "/api/v1/import/products/validate/": {
             "post": {
                 "operationId": "import_products_validate_create",
@@ -2240,6 +2280,152 @@
                     },
                     "404": {
                         "description": "Product not found"
+                    }
+                }
+            }
+        },
+        "/api/v1/products/export/": {
+            "get": {
+                "operationId": "products_export_retrieve",
+                "description": "GET /api/v1/products/export/?format=xlsx - exports every product (honouring the same list filters as /api/v1/products/) to an .xlsx workbook whose 'Products' sheet uses the import template headers. The optional ``format`` query param defaults to ``xlsx``; any other value is rejected with 400 VALIDATION_ERROR.",
+                "summary": "Export all products to Excel",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "billing_ready",
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "description": "Filter by billing readiness."
+                    },
+                    {
+                        "in": "query",
+                        "name": "category",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Case-insensitive exact category."
+                    },
+                    {
+                        "in": "query",
+                        "name": "company",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Company id (exact)."
+                    },
+                    {
+                        "in": "query",
+                        "name": "format",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Export format (default \"xlsx\"; only \"xlsx\" is supported)."
+                    },
+                    {
+                        "in": "query",
+                        "name": "is_active",
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "description": "Filter by active flag."
+                    },
+                    {
+                        "in": "query",
+                        "name": "ordering",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "product_code, product_type, sub_type, created_at, qty_on_hand, selling_price (prefix '-' for desc)."
+                    },
+                    {
+                        "in": "query",
+                        "name": "pack_unit",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Case-insensitive exact pack unit."
+                    },
+                    {
+                        "in": "query",
+                        "name": "product_type",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Case-insensitive exact product type."
+                    },
+                    {
+                        "in": "query",
+                        "name": "search",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Space-separated search terms."
+                    },
+                    {
+                        "in": "query",
+                        "name": "stock_status",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "in: qty_on_hand>0; low: 0<qty_on_hand<=min_stock with track_stock; out: track_stock and qty_on_hand<=0."
+                    },
+                    {
+                        "in": "query",
+                        "name": "sub_sub_type",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Case-insensitive exact sub-sub type."
+                    },
+                    {
+                        "in": "query",
+                        "name": "sub_type",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Case-insensitive exact sub type."
+                    },
+                    {
+                        "in": "query",
+                        "name": "track_stock",
+                        "schema": {
+                            "type": "boolean"
+                        },
+                        "description": "Filter by track_stock flag."
+                    }
+                ],
+                "tags": [
+                    "catalog"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "Bearer": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": "Excel export file"
+                    },
+                    "400": {
+                        "description": "Validation error (invalid format or filter)"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    },
+                    "405": {
+                        "description": "Method not allowed"
                     }
                 }
             }

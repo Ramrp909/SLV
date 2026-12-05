@@ -12,6 +12,7 @@ from apps.catalog.views import (
     ProductActivateView,
     ProductDeactivateView,
     ProductDetailView,
+    ProductExportView,
     ProductListCreateView,
     ProductLookupView,
     ProductSuggestView,
@@ -56,4 +57,5 @@ urlpatterns = [
     ),
     path("products/lookup/", ProductLookupView.as_view(), name="product-lookup"),
     path("products/suggest/", ProductSuggestView.as_view(), name="product-suggest"),
+    path("products/export/", ProductExportView.as_view(), name="product-export"),
 ]

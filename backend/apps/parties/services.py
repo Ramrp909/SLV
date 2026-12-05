@@ -1,9 +1,9 @@
-"""Services for parties app: Customer write operations with audit."""
+"""Services for parties app: Customer and Broker write operations with audit."""
 
 from django.db import transaction
 
 from apps.core.services import AuditService
-from apps.parties.models import Customer
+from apps.parties.models import Broker, Customer
 
 
 def _actor(request):
@@ -41,6 +41,18 @@ def gstin_state_code_warning(gstin, state_code) -> str | None:
     if gstin[:2] != str(state_code).strip().upper():
         return "GSTIN state code does not match the selected state code."
     return None
+
+
+def _broker_snapshot(instance: Broker) -> dict:
+    return {
+        "name": instance.name,
+        "phone": instance.phone,
+        "address": instance.address,
+        "default_commission_percent": str(instance.default_commission_percent),
+        "joined_on": instance.joined_on.isoformat() if instance.joined_on else None,
+        "notes": instance.notes,
+        "is_active": instance.is_active,
+    }
 
 
 class CustomerService:
@@ -140,6 +152,107 @@ class CustomerService:
                 entity_type="Customer",
                 entity_id=str(instance.pk),
                 summary=f"Customer activated: {instance.name}",
+                before=before,
+                after={"is_active": True},
+                request=request,
+                actor=_actor(request),
+            )
+        return instance
+
+
+class BrokerService:
+    """Write operations for Broker with audit entries in the same transaction."""
+
+    AUDIT_FIELDS = [
+        "name",
+        "phone",
+        "address",
+        "default_commission_percent",
+        "joined_on",
+        "notes",
+        "is_active",
+    ]
+
+    @classmethod
+    def create_broker(cls, serializer, request):
+        """Create a broker and record broker.created audit entry."""
+        with transaction.atomic():
+            instance = serializer.save()
+            AuditService.record(
+                action="broker.created",
+                entity_type="Broker",
+                entity_id=str(instance.pk),
+                summary=f"Broker created: {instance.name}",
+                before=None,
+                after=_broker_snapshot(instance),
+                request=request,
+                actor=_actor(request),
+            )
+        return instance
+
+    @classmethod
+    def update_broker(cls, instance, serializer, request):
+        """Update a broker; record broker.updated only if something changed."""
+        validated_data = serializer.validated_data or {}
+        if not validated_data:
+            return instance
+
+        before = {field: getattr(instance, field) for field in validated_data.keys()}
+        with transaction.atomic():
+            for field, value in validated_data.items():
+                setattr(instance, field, value)
+            update_fields = sorted(set(validated_data) | {"updated_at"})
+            instance.save(update_fields=update_fields)
+            after = {field: getattr(instance, field) for field in validated_data.keys()}
+            if before == after:
+                return instance
+            AuditService.record(
+                action="broker.updated",
+                entity_type="Broker",
+                entity_id=str(instance.pk),
+                summary=f"Broker updated: {instance.name}",
+                before=before,
+                after=after,
+                request=request,
+                actor=_actor(request),
+            )
+        return instance
+
+    @classmethod
+    def deactivate_broker(cls, instance: Broker, request):
+        """Deactivate a broker; repeat calls are no-ops without new audit entries."""
+        if not instance.is_active:
+            return instance
+        before = {"is_active": instance.is_active}
+        with transaction.atomic():
+            instance.is_active = False
+            instance.save(update_fields=["is_active", "updated_at"])
+            AuditService.record(
+                action="broker.deactivated",
+                entity_type="Broker",
+                entity_id=str(instance.pk),
+                summary=f"Broker deactivated: {instance.name}",
+                before=before,
+                after={"is_active": False},
+                request=request,
+                actor=_actor(request),
+            )
+        return instance
+
+    @classmethod
+    def activate_broker(cls, instance: Broker, request):
+        """Activate a broker; repeat calls are no-ops without new audit entries."""
+        if instance.is_active:
+            return instance
+        before = {"is_active": instance.is_active}
+        with transaction.atomic():
+            instance.is_active = True
+            instance.save(update_fields=["is_active", "updated_at"])
+            AuditService.record(
+                action="broker.activated",
+                entity_type="Broker",
+                entity_id=str(instance.pk),
+                summary=f"Broker activated: {instance.name}",
                 before=before,
                 after={"is_active": True},
                 request=request,

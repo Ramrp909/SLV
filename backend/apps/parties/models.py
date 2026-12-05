@@ -1,4 +1,6 @@
-"""Models for parties app: Customer (and later Broker)."""
+"""Models for parties app: Customer and Broker."""
+
+from decimal import Decimal
 
 from common.validators import normalize_gstin, normalize_phone
 from django.core.exceptions import ValidationError
@@ -82,3 +84,63 @@ class Customer(models.Model):
     def save(self, *args, **kwargs):
         self.clean()
         super().save(*args, **kwargs)
+
+
+class BrokerQuerySet(models.QuerySet):
+    def delete(self):
+        raise ValidationError("Brokers are deactivated, never deleted.")
+
+
+class BrokerManager(models.Manager.from_queryset(BrokerQuerySet)):
+    pass
+
+
+class Broker(models.Model):
+    """
+    A broker of the paint shop (blueprint sections 6.7 and 7.3).
+
+    Brokers are deactivated, never deleted. Inactive brokers cannot be
+    selected on new invoices (enforced later in billing, phase 8).
+    """
+
+    name = models.CharField(max_length=200)
+    phone = models.CharField(max_length=20, db_index=True)
+    address = models.TextField(blank=True, null=True)
+    default_commission_percent = models.DecimalField(
+        max_digits=5, decimal_places=2, default=Decimal("10.00")
+    )
+    joined_on = models.DateField(blank=True, null=True)
+    notes = models.TextField(blank=True, null=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["name"]
+        indexes = [
+            models.Index(fields=["is_active"]),
+        ]
+        constraints = [
+            models.CheckConstraint(
+                check=Q(default_commission_percent__gte=0) & Q(default_commission_percent__lte=100),
+                name="broker_default_commission_percent_0_to_100",
+            ),
+        ]
+
+    objects = BrokerManager()
+
+    def __str__(self):
+        return self.name
+
+    def clean(self):
+        if self.name:
+            self.name = _normalise_name(self.name)
+        if self.phone:
+            self.phone = normalize_phone(self.phone)
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError("Brokers are deactivated, never deleted.")
